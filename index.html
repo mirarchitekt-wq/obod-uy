@@ -217,7 +217,11 @@ label.f{display:block;font-weight:650;font-size:14px;margin:14px 0 6px}
 .chat{display:flex;flex-direction:column;gap:6px;min-height:42vh;padding:12px;background:var(--pan);border-radius:18px}
 .msg{max-width:82%;padding:9px 13px;border-radius:16px 16px 16px 4px;font-size:15px;background:var(--card);border:1px solid var(--line)}
 .msg.me{background:var(--brand);color:var(--on);border-color:var(--brand);margin-left:auto;border-radius:16px 16px 4px 16px}
-.msg small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.msg small{display:block;font-size:11px;opacity:.7;margin-top:2px;text-align:right}.msg{word-break:break-word;white-space:pre-wrap}
+.tick{letter-spacing:-3px;margin-left:3px}.tick.rd{color:#fff;opacity:1;font-weight:700}
+.typing{font-size:13px;color:var(--mut);font-style:italic;padding:2px 6px}
+.chpv{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chmeta{display:grid;justify-items:end;gap:4px;color:var(--mut)}.chmeta small{font-size:11.5px}
+.ubadge{background:var(--acc);color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 6px}.pc.unr b{font-weight:800}.pc.unr .chpv{color:var(--ink);font-weight:600}
 .cform{display:flex;gap:6px;margin-top:8px;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--bg);padding:6px 0}
 @media(min-width:900px){.cform{bottom:0}}
 
@@ -572,9 +576,13 @@ const BASE=genBase();
 
 /* ================= state ================= */
 const DEF={ban:[],cban:[],mod:{},refd:[],cfg:{},adm:null,staff:[{n:'Bosh admin (siz)',r:'admin'},{n:'Dilnoza R.',r:'mod'},{n:'Akmal T.',r:'acc'},{n:'Sevara N.',r:'op'}],promo:[],adst:{},adoff:[],views:{},log:[],disp:[],shown:[],client:null,lang:null,vil:'nam',tum:'Chust tumani',cat:'',q:'',cert:0,sort:'near',fav:[],cmp:[],chats:{},deals:{},ads:[],added:[],me:null,rat:{},meet:{},exam:0,cred:0,open:[],ref:[],pass:{}};
-let S;
+let S;const RTO={};
 const KEY='obod_s';
-const load=d=>{let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}S={...DEF,...(d&&d.vil?d:x||{})};S.pass=S.pass||{};if(!RG[S.vil])S.vil='nam'};
+const load=d=>{let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}S={...DEF,...(d&&d.vil?d:x||{})};S.pass=S.pass||{};if(!S.rd){S.rd={};for(const k in S.chats)S.rd[k]=S.chats[k].length}if(!RG[S.vil])S.vil='nam'};
+const unr=id=>{const m=S.chats[id]||[];let n=0;for(let i=(S.rd||{})[id]||0;i<m.length;i++)if(!m[i].me)n++;return n};
+const nUnr=()=>Object.keys(S.chats).filter(byId).filter(id=>unr(id)>0).length;
+const hm=ts=>{if(!ts)return '';const d=new Date(ts),n=new Date();const p=x=>String(x).padStart(2,'0');return d.toDateString()===n.toDateString()?p(d.getHours())+':'+p(d.getMinutes()):p(d.getDate())+'.'+p(d.getMonth()+1)};
+const lastAt=id=>{const m=S.chats[id]||[];for(let i=m.length-1;i>=0;i--)if(m[i].at)return m[i].at;return 0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pros=()=>[...S.added,...BASE].filter(p=>!(S.ban||[]).includes(p.id)&&!((S.cfg||{}).newmod&&p.added&&!p.apr&&!(S.me&&S.me.pid===p.id)));
 const byId=id=>allPros().find(p=>p.id===id);
@@ -669,11 +677,11 @@ const priceSec=()=>`<div class="sh"><h2>${esc(t('pr_t'))}</h2></div><p class="no
 <div><div class="box" style="background:var(--acct);border:0"><b>${esc(t('pass_t'))}</b><p style="font-size:14.5px;margin-top:6px">${esc(t('pass_s'))}</p><p style="font-size:14.5px;margin-top:8px">${esc(t('pr_why'))}</p></div>
 <div class="box" style="margin-top:10px"><table>${t('pr2').map(([a,b])=>`<tr><td>${esc(a)}</td><td style="text-align:right"><b style="color:${/^(Bepul|Бесплатно|Free|0%)/.test(b)?'var(--ok)':'var(--brand)'}">${esc(b)}</b></td></tr>`).join('')}</table></div></div></div>${exSec()}`;
 const gate=p=>sub(backL('#pro-'+esc(p.id),dn(p)),`<div class="empty">${ic('lock')}<p style="margin-bottom:12px">${esc(t('pass_need',{c:catN(p.c)}))}</p><div style="max-width:420px;margin:0 auto">${passBtn(p.c)}</div></div>`);
-V.chats=()=>{const ids=Object.keys(S.chats).filter(byId);return sub(`<h1>${esc(t('chats_t'))}</h1>`,ids.length?`<div style="display:grid;gap:8px;margin-top:14px">${ids.map(id=>{const p=byId(id),m=S.chats[id],lm=m[m.length-1];return `<a class="pc" href="#chat-${esc(id)}">${avatar(p)}<div><b>${esc(dn(p))}</b><small>${esc(lm?lm.t:'')}</small></div><div>${ic('chev')}</div></a>`}).join('')}</div>`:`<div class="empty">${ic('chat')}<p>${esc(t('chats_e'))}</p><a class="btn" href="#search" style="margin-top:12px">${esc(t('nav_search'))}</a></div>`)};
+V.chats=()=>{const ids=Object.keys(S.chats).filter(byId).sort((a,b)=>lastAt(b)-lastAt(a));return sub(`<h1>${esc(t('chats_t'))}</h1>`,ids.length?`<div style="display:grid;gap:8px;margin-top:14px">${ids.map(id=>{const p=byId(id),m=S.chats[id],lm=m[m.length-1];const u=unr(id);return `<a class="pc${u?' unr':''}" href="#chat-${esc(id)}">${avatar(p)}<div style="min-width:0"><b>${esc(dn(p))}</b><small class="chpv">${lm&&lm.me?esc(t('you'))+': ':''}${esc(lm?lm.t:'')}</small></div><div class="chmeta"><small>${esc(hm(lastAt(id)))}</small>${u?`<span class="ubadge">${u}</span>`:ic('chev')}</div></a>`}).join('')}</div>`:S.role==='pro'?`<div class="empty">${ic('chat')}<p>${esc(t('chats_ep'))}</p><a class="btn" href="#jobs" style="margin-top:12px">${esc(t('nav_jobs'))}</a></div>`:`<div class="empty">${ic('chat')}<p>${esc(t('chats_e'))}</p><a class="btn" href="#search" style="margin-top:12px">${esc(t('nav_search'))}</a></div>`)};
 
-V.chat=id=>{const p=byId(id);if(!p)return V.chats();if(!hasP(p))return gate(p);const m=S.chats[id]||[{me:0,t:t('hello')}];
+V.chat=id=>{const p=byId(id);if(!p)return V.chats();if(!hasP(p))return gate(p);const m=S.chats[id]||[{me:0,t:t('hello')}];if(S.chats[id]&&(S.rd[id]||0)<m.length){S.rd[id]=m.length;save()}
  return sub(backL('#chats',t('chats_t')),`<a class="pc" href="#pro-${esc(p.id)}" style="margin-bottom:10px;box-shadow:none">${avatar(p)}<div><b>${esc(dn(p))}</b><small>${esc(catN(p.c))} · ${esc(t('resp',{n:p.rs}))}</small></div><div>${ic('chev')}</div></a>
- ${verified()?`<p class="note" style="margin-bottom:8px;display:flex;gap:6px;align-items:center"><span style="color:var(--ok)">${ic('shield')}</span>${esc(t('id_seen'))}</p>`:''}<div class="chat" id="chatbox">${m.map(x=>`<div class="msg ${x.me?'me':''}">${esc(x.t)}</div>`).join('')}</div>
+ ${verified()?`<p class="note" style="margin-bottom:8px;display:flex;gap:6px;align-items:center"><span style="color:var(--ok)">${ic('shield')}</span>${esc(t('id_seen'))}</p>`:''}<div class="chat" id="chatbox">${m.map((x,i)=>`<div class="msg ${x.me?'me':''}">${esc(x.t)}${x.at?`<small>${esc(hm(x.at))}${x.me?` <span class="tick${m.slice(i+1).some(y=>!y.me)?' rd':''}" aria-label="${esc(t(m.slice(i+1).some(y=>!y.me)?'read':'sent'))}">${m.slice(i+1).some(y=>!y.me)?'✓✓':'✓'}</span>`:''}</small>`:''}</div>`).join('')}<div class="typing" id="typing" hidden>${esc(t('typing'))}</div></div>
  <form class="cform" id="cf"><input class="inp" id="ci" placeholder="${esc(t('chat_ph'))}" autocomplete="off"><button class="btn" aria-label="${esc(t('send'))}">${esc(t('send'))}</button></form>
  `)};
 
@@ -902,6 +910,9 @@ ad_ti:'Заголовок',ad_ti_ph:'Например: Строим дом по�
 ad_ok:'Реклама отправлена на модерацию',ad_need:'Напишите заголовок',ad_only:'Чтобы дать рекламу, сначала зарегистрируйтесь как мастер или фирма',ad_rule:'В рекламе нельзя указывать телефон, адрес и другие сайты: клиент переходит в профиль.',
 ad_pr_t:'Цены на рекламу',ad_pr_s:'Карусель на главной. До 8 объявлений одновременно.',ad_mine:'Моя реклама',ad_st_mod:'На модерации',ad_st_on:'Активна',ad_st_off:'Остановлена',ad_st_end:'Срок истёк',
 ad_adm:'Реклама',ad_adm_s:'Одобрение, остановка и результаты',ad_ok_b:'Одобрить',ad_off_b:'Остановить',ad_on_b:'Включить',ad_views:'показов',ad_clk:'кликов',ad_inc:'Доход от рекламы в месяц (активные)',ad_until:'до {d}'});
+Object.assign(L.uz,{"chats_ep":"Hali suhbat yo'q. Mijoz taklifingizni tanlasa, u sizga shu yerda yozadi.","you": "Siz", "sent": "Yuborildi", "read": "O'qildi", "typing": "yozmoqda…", "too_long": "Xabar juda uzun (1000 belgigacha)"});
+Object.assign(L.ru,{"chats_ep":"Пока нет переписки. Когда клиент выберет ваше предложение, он напишет вам здесь.","you": "Вы", "sent": "Отправлено", "read": "Прочитано", "typing": "печатает…", "too_long": "Сообщение слишком длинное (до 1000 символов)"});
+Object.assign(L.en,{"chats_ep":"No conversations yet. When a client picks your offer, they will message you here.","you": "You", "sent": "Sent", "read": "Read", "typing": "typing…", "too_long": "Message is too long (max 1000 characters)"});
 Object.assign(L.en,{ad_lbl:'Ad',ad_vid:'Video',ad_more:'View profile',ad_buy:'Advertise',ad_your:'Your ad could be here',ad_your_s:'Seen by thousands of people building a home',
 ad_t:'Home page ads',ad_s:'A rotating spot for firms and builders: image or video, linking straight to your profile.',ad_reg:'Region',ad_all:'All Uzbekistan',ad_one:'{r} only',ad_per:'Period',ad_w:'1 week',ad_m:'1 month',
 ad_ti:'Headline',ad_ti_ph:'E.g. Turnkey house building',ad_tx:'Short text',ad_tx_ph:'E.g. 10-year warranty, free design',ad_med:'Image or video',ad_img:'Upload image',ad_vurl:'Video link (mp4)',ad_go:'Pay {p} sum and send for review',
@@ -1005,7 +1016,7 @@ function render(top){
  $('#app').innerHTML=((S.cfg||{}).maint&&RT!=='admin'?`<div class="wrap"><p class="amaint">⚠ ${esc(t('A_maint'))}</p></div>`:'')+V[RT](ARG);
  const nav=S.adm&&RT==='admin'?[['admin','grid',t('A_tabs').dash],['home','home',t('nav_home')],['me','user',t('nav_me')]]:S.role==='pro'?[['home','home',t('nav_home')],['jobs','search',t('nav_jobs')],['works','camera',t('nav_works')],['chats','chat',t('nav_chats')],['me','user',t('nav_me')]]:[['home','home',t('nav_home')],['search','search',t('nav_search')],['post','plus',t('nav_post')],['chats','chat',t('nav_chats')],['me','user',t('nav_me')]];
  const cur=(S.role==='pro'?{pro:'jobs',chat:'chats',deal:'me',join:'me',post:'jobs'}:{pro:'search',compare:'search',chat:'chats',deal:'me',join:'me',admin:'me',works:'me'})[RT]||RT;
- const nC=Object.keys(S.chats).length;
+ const nC=nUnr();
  $('#bnav').innerHTML=nav.map(([k,i,n])=>`<a href="#${k}" class="${k==='post'?'plus':''}" ${cur===k?'aria-current="page"':''}>${ic(i)}<span>${esc(n)}</span>${k==='chats'&&nC?`<span class="dot">${nC}</span>`:''}</a>`).join('');
  $('#tnav').innerHTML=nav.map(([k,i,n])=>`<a href="#${k}" ${cur===k?'aria-current="page"':''}>${esc(n)}${k==='chats'&&nC?`<span class="dot">${nC}</span>`:''}</a>`).join('');
  $('#locb').innerHTML=`${ic('pin')}<span>${esc(locName())}</span>`;$('#locb').dataset.loc='';
@@ -1130,7 +1141,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if(b=c('[data-pc]')){PD.c=b.dataset.pc;keepPD();render();return}
  if(b=c('[data-pw]')){PD.when=+b.dataset.pw;keepPD();render();return}
  if(b=c('[data-pb]')){PD.bud=+b.dataset.pb;keepPD();render();return}
- if(b=c('[data-opick]')){const[aid,pid]=b.dataset.opick.split('|');const a=S.ads.find(x=>x.id===aid);if(a){a.pick=pid;logC(pid,'offer');if(!S.chats[pid])S.chats[pid]=[{me:0,t:t('hello')},{me:1,t:a.title}];save();go('chat-'+pid)}return}
+ if(b=c('[data-opick]')){const[aid,pid]=b.dataset.opick.split('|');const a=S.ads.find(x=>x.id===aid);if(a){a.pick=pid;logC(pid,'offer');if(!S.chats[pid]){S.chats[pid]=[{me:0,t:t('hello'),at:Date.now()},{me:1,t:a.title,at:Date.now()}];S.rd[pid]=2}save();go('chat-'+pid)}return}
  if(b=c('[data-jty]')){keepJD();JD.ty=b.dataset.jty;JD.name=JD.ty==='f'?'':undefined;render();return}
  if(b=c('[data-jcat]')){keepJD();const k=b.dataset.jcat;JD.cs=JD.cs.includes(k)?JD.cs.filter(x=>x!==k):[...JD.cs,k];render();return}
  if(b=c('[data-pm2]')){keepJD();PM=b.dataset.pm2;render();return}
@@ -1165,8 +1176,8 @@ function bindView(){
  on('afv','change',e=>{AF=e.target.value;render()});on('afc','change',e=>{ACF=e.target.value;render()});
  on('hs','submit',e=>{e.preventDefault();const q=$('#hq').value.trim();S.q=q;S.cat=q?guessCat(q):'';if(S.cat)S.q='';save();go('search')});
  on('sf','submit',e=>{e.preventDefault();const q=$('#sq').value.trim();S.cat=q?guessCat(q):'';S.q=S.cat?'':q;save();render()});
- on('cf','submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;const id=ARG;const m=S.chats[id]||(S.chats[id]=[{me:0,t:t('hello')}]);m.push({me:1,t:v});logC(id,'chat');{const pp=byId(id);if(pp)logView(pp,'chat')}save();render();$('#ci').focus();
-  setTimeout(()=>{const p=byId(id);if(!p)return;const r=t('reps');m.push({me:0,t:r[(m.length>>1)%r.length]});save();if(RT==='chat'&&ARG===id){render();$('#ci')?.focus()}},1300)});
+ on('cf','submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;const id=ARG;const m=S.chats[id]||(S.chats[id]=[{me:0,t:t('hello')}]);if(v.length>1000)return toast(t('too_long'));m.push({me:1,t:v,at:Date.now()});S.rd[id]=m.length;logC(id,'chat');{const pp=byId(id);if(pp)logView(pp,'chat')}save();render();$('#ci').focus();
+  const ty=$('#typing');if(ty)ty.hidden=false;$('#chatbox')?.lastElementChild?.scrollIntoView({block:'nearest'});clearTimeout(RTO[id]);RTO[id]=setTimeout(()=>{const p=byId(id);if(!p)return;const r=t('reps');m.push({me:0,t:r[(m.length>>1)%r.length],at:Date.now()});const open=RT==='chat'&&ARG===id&&!document.hidden;if(open)S.rd[id]=m.length;save();if(RT==='chat'||RT==='chats'||open){const keep=$('#ci')?.value||'';render();const ci=$('#ci');if(ci){ci.value=keep;ci.focus()}}else render()},1300)});
  on('pf','submit',e=>{e.preventDefault();keepPD();if(!(PD.title||'').trim()){toast(t('need_title'));$('#pt').focus();return}
   const cand=pros().filter(p=>p.c===PD.c&&p.s&&tier(p)<3).sort((a,b)=>tier(a)-tier(b)||b.s-a.s).slice(0,4);const base=[3e6,2.5e7,8e7][PD.bud]||1e7;
   const of=cand.map((p,i)=>({p:p.id,a:Math.round(base*(0.85+((p.s*7+i*13)%30)/100)/50000)*50000}));
