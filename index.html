@@ -553,6 +553,8 @@ const LN=["Karimov","Rahimov","Tursunov","Aliyev","Yusupov","Ergashev","Qodirov"
 const FIRMN={arx:['Loyiha Markazi','Arxitektura','Reja Studio','Plan Byuro'],qur:['Qurilish','Mustahkam Bino','Imorat Servis','Poydevor'],diz:['Dizayn Uy','Interyer Studio','Ganch Dizayn']};
 const PRICE={arx:[2500000,4500000,'prj'],qur:[0,0,null],diz:[60000,120000,'m2'],gis:[0,0,null],bet:[0,0,null],suv:[25000,45000,'m2'],pli:[55000,90000,'m2'],san:[60000,120000,'call'],ele:[25000,40000,'pt'],tom:[55000,90000,'m2'],pay:[0,0,null],dur:[0,0,null]};
 const RV=["Ishni o'z vaqtida topshirdi, hammasi kelishilgandek.","Narxi adolatli, sifat yaxshi. Yana chaqiraman.","Bosqichma-bosqich rasm yuborib turdi, uzoqdan ham kuzatdim.","Biroz kechikdi, lekin natija a'lo.","Toza ishlaydi, chiqindini o'zi olib ketdi.","Maslahatlari foydali bo'ldi, materialni arzonroq topishga yordam berdi.","Loyihani tez tayyorladi, o'zgartirishlarni ham hisobga oldi."];
+const RV_RU=["Сдал работу вовремя, всё как договаривались.","Цена честная, качество хорошее. Позову ещё.","Присылал фото по этапам, следил даже издалека.","Немного задержал, но результат отличный.","Работает чисто, мусор вывез сам.","Дал полезные советы, помог найти материал дешевле.","Быстро сделал проект и учёл все правки."];
+const RV_EN=["Finished on time, everything as agreed.","Fair price, good quality. Will hire again.","Sent photos at every stage, I could follow from afar.","A little late, but the result is excellent.","Works cleanly, took the debris away himself.","Useful advice, helped find cheaper materials.","Prepared the design fast and took all changes into account."];
 const RVN=["Aziza","Bahodir","Shahnoza","Kamol","Umida","Lochin","Mohira","Sanjar","Gulchehra","Tohir"];
 const AVC=['#FFE3A3','#CDEBE8','#F7D3C4','#DCE6F5','#E6E0F5','#D7EFD2'];
 function genBase(){const out=[];REG.forEach((r,ri)=>{const R=rng(ri*977+13),pick=a=>a[Math.floor(R()*a.length)];
@@ -651,7 +653,7 @@ V.pro=id=>{const p=byId(id);if(!p)return V.search();const[r,rc]=rating(p),[li]=l
  ${p.s?'':`<div class="box" style="margin-top:10px;background:var(--pan)"><b>${esc(t('exam_t'))}</b><p class="note" style="margin-top:4px">${esc(t('cert_why'))}</p>${mine?(S.exam?`<p class="ok" style="margin-top:8px">${esc(t('exam_ok'))}</p>`:`<button class="btn sm" data-exam style="margin-top:10px">${esc(t('exam_b'))}</button>`):''}</div>`}
  <h2 style="font-size:20px;margin:22px 0 10px">${esc(t('pf_t'))}</h2>
  ${worksPub(p)}${mine?`<a class="btn o sm" href="#works" style="margin-top:10px">${ic('camera')}${esc(t('w_link'))}</a>`:''}${p.j>0&&!p.added&&!(p.works||[]).length?`<div class="pf">${PF.map((f,i)=>`<figure>${f(...PFC[(i+(p.av||0))%3])}<figcaption>${esc(t('pf')[i])}</figcaption></figure>`).join('')}</div>`:`<p class="note">—</p>`}
- ${p.s&&!p.added?`<h2 style="font-size:20px;margin:22px 0 4px">${esc(t('rv_t'))}</h2>${p.rv.map((x,i)=>`<div class="rv"><b>${esc(RVN[p.rn[i]])}</b> <span class="star">${'★'.repeat(5-(i===2&&p.rt<4.6?1:0))}</span><p>${esc(RV[x])}</p></div>`).join('')}`:''}
+ ${p.s&&!p.added?`<h2 style="font-size:20px;margin:22px 0 4px">${esc(t('rv_t'))}</h2>${p.rv.map((x,i)=>`<div class="rv"><b>${esc(RVN[p.rn[i]])}</b> <span class="star">${'★'.repeat(5-(i===2&&p.rt<4.6?1:0))}</span><p>${esc((LANG==='ru'?RV_RU:LANG==='en'?RV_EN:RV)[x])}</p></div>`).join('')}`:''}
  <p class="note" style="margin-top:14px">${esc(t('sample'))}</p>
  </div><div class="stick"><div class="box ${mine?'mybox':''}">
  ${mine?`<p class="ok" style="margin-bottom:10px">${esc(t('mine'))}</p>`:''}
@@ -754,6 +756,8 @@ Object.assign(L.uz,{jb_t:"Mijozlarning e'lonlari",jb_s:"Yo'nalishingiz va hududi
 jb_ti:{arx:'Uy loyihasi kerak',qur:"Uy qurish, kalit topshirish",diz:'Interyer dizayn loyihasi',gis:"G'isht terish",bet:'Poydevor quyish',suv:'Devor suvoq',pli:'Hammom va oshxona plitkasi',san:'Santexnika almashtirish',ele:'Elektr simlarini yangilash',tom:'Tom yopish',pay:'Darvoza payvandlash',dur:'Eshik va rom yasash'}});
 Object.assign(L.ru,{jb_t:'Заявки клиентов',jb_s:'Новые работы по вашему направлению и региону. Номер клиента скрыт: вы отправляете предложение в приложении, клиент выбирает сам.',jb_reg:'Чтобы отправлять предложения, зарегистрируйтесь как мастер или фирма',jb_off:'Отправить предложение',jb_sent:'Предложение отправлено',jb_pr:'Ваша цена (сум)',jb_tx:'Короткий комментарий',jb_go:'Отправить',jb_need:'Укажите цену',jb_all:'Все направления',jb_mine:'Мои направления',jb_e:'Пока нет подходящих заявок',jb_when:['На этой неделе','В этом месяце','Позже'],
 jb_ti:{arx:'Нужен проект дома',qur:'Строительство дома под ключ',diz:'Дизайн-проект интерьера',gis:'Кладка кирпича',bet:'Заливка фундамента',suv:'Штукатурка стен',pli:'Плитка в ванной и кухне',san:'Замена сантехники',ele:'Замена проводки',tom:'Кровля',pay:'Сварка ворот',dur:'Двери и окна'}});
+Object.assign(L.en,{jb_t:'Client requests',jb_s:'New jobs in your field and region. The client\'s number is hidden: you send an offer in the app, the client chooses.',jb_reg:'Register as a builder or firm to send offers',jb_off:'Send offer',jb_sent:'Offer sent',jb_pr:'Your price (UZS)',jb_tx:'Short note',jb_go:'Send',jb_need:'Enter a price',jb_all:'All fields',jb_mine:'My fields',jb_e:'No matching requests yet',jb_when:['This week','This month','Later'],
+jb_ti:{arx:'House design needed',qur:'Turnkey house building',diz:'Interior design project',gis:'Bricklaying',bet:'Foundation pouring',suv:'Wall plastering',pli:'Bathroom and kitchen tiles',san:'Plumbing replacement',ele:'Rewiring',tom:'Roofing',pay:'Gate welding',dur:'Doors and window frames'}});
 let JB=null,JF='mine',JOB='';
 const jobsDB=()=>{if(JB)return JB;let h=777;const R=()=>(h=(h*1103515245+12345)%2147483648)/2147483648,now=Date.now();
  return JB=Array.from({length:320},(_,i)=>{const r=REG[(i*5+Math.floor(i/14))%REG.length],c=CATK[i%CATK.length];R();return{id:'j'+i,c,v:r.k,d:r.d[Math.floor(R()*r.d.length)],w:Math.floor(R()*3),ar:c==='qur'||c==='arx'?120+Math.floor(R()*200):10+Math.floor(R()*80),n:Math.floor(R()*6),ts:now-Math.floor(R()*6*864e5)-i*6e5,cl:RVN[i%RVN.length]}})};
@@ -788,6 +792,18 @@ A_pr_t:'Редактирование цен и тарифов',A_pr_s:'Изме�
 A_sf_t:'Сотрудники и роли',A_sf_add:'Добавить сотрудника',A_sf_n:'Имя',A_perm:'Доступ',A_del:'Удалить',
 A_set_t:'Настройки платформы',A_set_maint:'Режим техработ (клиенты видят предупреждение)',A_set_auto:'Автомодерация: скрывать телефоны и ссылки',A_set_new:'Новые исполнители видны только после одобрения',A_set_sup:'Телефон поддержки',A_set_rst:'Очистить демо-данные',A_maint:'На платформе идут технические работы. Некоторые функции могут временно не работать.',
 A_noacc:'Этот раздел закрыт для вашей роли',A_set_demo:'Тестовый (демо) режим: видны демо-кнопки и пояснения',rl_t:'Кто вы?',rl_cli:'Клиент',rl_cli_s:'Строю или ремонтирую дом, нужен мастер или фирма',rl_pro:'Мастер или фирма',rl_pro_s:'Хочу разместить работы и найти клиентов',rl_top:'Я мастер или фирма',rl_toc:'Перейти в режим клиента',nav_jobs:'Заявки',nav_works:'Портфолио',A_ty:{pass:'Доступ',sub:'Подписка',reg:'Регистрация',ad:'Реклама',com:'Комиссия'}});
+Object.assign(L.en,{A_t:'Control panel',A_login:'Admin sign-in',A_login_s:'For platform staff only. Choose a role and enter the PIN.',A_pin:'PIN',A_pin_demo:'Demo PIN: 2026',A_in:'Sign in',A_out:'Sign out',A_bad:'Wrong PIN',A_role:'Role',
+A_tabs:{dash:'Overview',pro:'Builders',cli:'Clients',mod:'Moderation',pay:'Payments',disp:'Disputes & log',price:'Prices',reg:'Regions',staff:'Staff',set:'Settings'},
+A_roles:{admin:'Head admin',mod:'Moderator',acc:'Accountant',op:'Operator'},
+A_k_pro:'Builders',A_k_act:'Active subscriptions',A_k_cli:'Clients',A_k_rev:'Revenue (30 days)',A_k_mod:'In moderation',A_k_disp:'Open disputes',A_src:'Revenue sources (30 days)',A_src_k:{pass:'Client 5-day access',sub:'Builder subscriptions',reg:'Registration',ad:'Ads',com:'Contract commission'},
+A_days:'Revenue, last 14 days',A_last:'Recent activity',A_q:'Search: name, ID, district',A_all:'All',A_st:'Status',A_ok:'Active',A_ban:'Blocked',A_exp:'Subscription expired',A_bl:'Block',A_unbl:'Unblock',A_ext:'+30 days',A_open:'Open',A_cert:'Certified',A_shown:'Showing {m} of {n}',
+A_cl_h:['Client','Region','MyID','Passes','Paid','Date',''],A_pr_h:['Builder','Field','Region','Score','Subscription',''],
+A_m_works:'Portfolio works',A_m_rev:'Reviews',A_m_ads:'Ads',A_m_flag:'Auto-filter: phone or link found',A_m_okb:'Approve',A_m_rej:'Reject',A_m_empty:'Queue is empty',A_m_done:'Reviewed',
+A_p_h:['Date','Who','Type','Amount','Method','Status',''],A_p_ok:'Paid',A_p_ref:'Refunded',A_p_rb:'Refund',A_p_tot:'Total received',A_p_reft:'Refunded',A_p_exp:'Download CSV',A_p_rq:'Refund requests',
+A_pr_t:'Edit prices and plans',A_pr_s:'Changes apply in the app right away.',A_pr_pass:'Client: 5-day access',A_pr_u:'Builder: monthly',A_pr_f:'Firm: monthly',A_pr_reg:'One-time registration (builder / firm)',A_pr_ad:'Ads (region week/month, nationwide week/month)',A_pr_com:'Contract commission, %',A_save:'Save',A_saved:'Saved',A_def:'Restore default prices',
+A_sf_t:'Staff and roles',A_sf_add:'Add staff member',A_sf_n:'Name',A_perm:'Access',A_del:'Remove',
+A_set_t:'Platform settings',A_set_maint:'Maintenance mode (clients see a notice)',A_set_auto:'Auto-moderation: hide phones and links',A_set_new:'New builders appear only after admin approval',A_set_sup:'Support phone',A_set_rst:'Clear demo data',A_maint:'Maintenance in progress. Some features may be temporarily unavailable.',
+A_noacc:'This section is closed for your role',A_set_demo:'Test (demo) mode: demo buttons and notes are visible',A_ty:{pass:'Access',sub:'Subscription',reg:'Registration',ad:'Ad',com:'Commission'}});
 const PERM={admin:['dash','pro','cli','mod','pay','disp','price','reg','staff','set'],mod:['dash','pro','mod','disp'],acc:['dash','pay','price'],op:['dash','pro','cli','disp']};
 let DEFP=null,COM=5;
 const DEMO=()=>!!(S&&S.cfg&&S.cfg.demo)||/[?&]demo\b/.test(location.search);
@@ -974,7 +990,17 @@ const HERO=`<svg viewBox="0 0 420 300" role="img" aria-label="Obod.uy"><defs><cl
 /* ================= router & render ================= */
 let RT='home',ARG='';
 function route(){const h=(location.hash||'#home').slice(1);const i=h.indexOf('-');RT=i<0?h:h.slice(0,i);ARG=i<0?'':h.slice(i+1);if(!V[RT]){RT='home';ARG=''}render(true)}
+const REGN={ru:{tsh:'г. Ташкент',tsv:'Ташкентская обл.',and:'Андижан',nam:'Наманган',sam:'Самарканд',bux:'Бухара',nav:'Навои',qas:'Кашкадарья',sur:'Сурхандарья',jiz:'Джизак',sir:'Сырдарья',xor:'Хорезм',fer:'Фергана',qqr:'Каракалпакстан'},
+en:{tsh:'Tashkent city',tsv:'Tashkent region',and:'Andijan',nam:'Namangan',sam:'Samarkand',bux:'Bukhara',nav:'Navoi',qas:'Kashkadarya',sur:'Surkhandarya',jiz:'Jizzakh',sir:'Syrdarya',xor:'Khorezm',fer:'Fergana',qqr:'Karakalpakstan'}};
+
+const TRM=[["sh","ш"],["ch","ч"],["o'","у"],["oʻ","у"],["g'","г"],["gʻ","г"],["yo","ё"],["yu","ю"],["ya","я"],["ye","е"],["ts","ц"],["a","а"],["b","б"],["d","д"],["e","е"],["f","ф"],["g","г"],["h","х"],["i","и"],["j","дж"],["k","к"],["l","л"],["m","м"],["n","н"],["o","о"],["p","п"],["q","к"],["r","р"],["s","с"],["t","т"],["u","у"],["v","в"],["x","х"],["y","й"],["z","з"],["'",""],["ʼ",""]];
+const trl=w=>{let o='',i=0;const lw=w.toLowerCase();while(i<w.length){if(i===0||/[\s-]/.test(w[i-1])){if(lw[i]==='e'){o+=w[i]===w[i].toUpperCase()?'Э':'э';i++;continue}}let hit=0;for(const[a,b]of TRM){if(lw.startsWith(a,i)){const up=w[i]!==lw[i];o+=up?b[0].toUpperCase()+b.slice(1):b;i+=a.length;hit=1;break}}if(!hit){o+=w[i];i++}}return o};
+let DRX=null;const drx=()=>{if(DRX)return DRX;const set=new Set();REG.forEach(r=>[...r.d,r.c].forEach(d=>{if(!d)return;set.add(d);set.add(d.replace(/ (tumani|shahri)$/,''))}));const l=[...set].filter(x=>x.length>2).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return DRX=new RegExp('(^|[^A-Za-zʻ\'])('+l.join('|')+')(?![A-Za-zʻ\'])','g')};
+const dLoc=d=>{const m=d.match(/^(.*) (tumani|shahri)$/);if(LANG==='ru')return m?(m[2]==='tumani'?trl(m[1])+' район':'г. '+trl(m[1])):trl(d);if(LANG==='en')return m?m[1]+(m[2]==='tumani'?' district':' city'):d;return d};
+function locDom(root){if(LANG==='uz'||!root)return;const rx=drx(),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('[data-noloc],.chatm,.msg'))return 2;return /[A-Za-z]/.test(n.nodeValue)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{rx.lastIndex=0;if(!rx.test(n.nodeValue))return;const p=n.parentElement;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,(_,a,b)=>a+dLoc(b))})}
 function render(top){
+ REG.forEach(r=>{r.nu=r.nu||r.n;r.n=(REGN[LANG]||{})[r.k]||r.nu});
  document.documentElement.lang=LANG;
  $('#app').innerHTML=((S.cfg||{}).maint&&RT!=='admin'?`<div class="wrap"><p class="amaint">⚠ ${esc(t('A_maint'))}</p></div>`:'')+V[RT](ARG);
  const nav=S.adm&&RT==='admin'?[['admin','grid',t('A_tabs').dash],['home','home',t('nav_home')],['me','user',t('nav_me')]]:S.role==='pro'?[['home','home',t('nav_home')],['jobs','search',t('nav_jobs')],['works','camera',t('nav_works')],['chats','chat',t('nav_chats')],['me','user',t('nav_me')]]:[['home','home',t('nav_home')],['search','search',t('nav_search')],['post','plus',t('nav_post')],['chats','chat',t('nav_chats')],['me','user',t('nav_me')]];
@@ -988,7 +1014,7 @@ function render(top){
  $('#cmpb').innerHTML=S.cmp.length&&RT!=='compare'?`<a class="btn cmpbar" href="#compare">${ic('cmp')}${esc(t('cmp_bar',{n:S.cmp.length}))}</a>`:'';
  document.title=RT==='home'?'Obod.uy':`${$('h1')?.textContent||''} · Obod.uy`;
  if(top)scrollTo(0,0);
- bindView();adInit();
+ bindView();adInit();locDom($('#app'));locDom($('#locb'));
  if(RT==='chat'){const cb=$('#chatbox');cb&&cb.lastElementChild?.scrollIntoView({block:'nearest'})}
 }
 let tt;const toast=m=>{const x=$('#toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,2800)};
@@ -999,7 +1025,8 @@ let SV=null,FIRST=false,PASSC='arx',PM='Click';
 function openSheet(kind){$('#ov').hidden=false;sheet(kind);setTimeout(()=>{($('#lq')||$('#shb button'))?.focus()},30)}
 function closeSheet(){if(SK==='myid'&&!verified()){toast(t('id_need'));return}$('#ov').hidden=true;SV=null;SK='';if(!verified()&&S.lang)setTimeout(()=>{if($('#ov').hidden)openSheet('myid')},0)}
 let SK='';
-function sheet(kind){
+function sheet(kind){sheet0(kind);locDom($('#shb'))}
+function sheet0(kind){
  SK=kind;$('#shx').style.visibility=kind==='myid'&&!verified()?'hidden':'';if(kind==='myid'){$('#sht').textContent=t('id_t');$('#shb').innerHTML=idSheet();return}
  if(kind==='dir'){const p=myP(),f=mFee(p.ty||'u',DIRC);$('#sht').textContent=t('dir_t');$('#shb').innerHTML=`<div class="pc" style="box-shadow:none;margin-bottom:10px"><div class="av" style="background:var(--tint);color:var(--brand)">${ic(DIRC)}</div><div><b>${esc(catN(DIRC))}</b><small>${esc(t('ty')[p.ty||'u'])}</small></div><div class="sc"><b>${fmtN(f)}</b><br><small>${esc(t('sum'))}</small></div></div><p>${esc(t('dir_s'))}</p><table style="margin-top:8px"><tr><td>${esc(t('sum_next'))}</td><td style="text-align:right"><b>${fmtN((p.sub?p.sub.m:0)+f)} ${esc(t('sum'))}</b></td></tr></table><label class="f">${esc(t('pay_m'))}</label><div class="chips">${['Click','Payme','Uzcard / Humo'].map(m=>`<button class="chip" data-pm3="${m}" aria-pressed="${PM===m}">${m}</button>`).join('')}</div><button class="btn a w" data-dirgo style="margin-top:14px">${esc(t('dir_go',{p:fmtN(f)}))}</button><p class="note" style="margin-top:8px">${DEMO()?esc(t('pay_note')):''}</p>`;return}
  if(kind==='adbuy'){const p=myP();$('#sht').textContent=t('ad_t');const sum=ADP[AD.reg][AD.per];
@@ -1026,7 +1053,7 @@ function sheet(kind){
  $('#sht').textContent=t('loc_t');
  const q=($('#lq')?.value||'').trim().toLowerCase();
  let body=`<input class="inp" id="lq" type="search" placeholder="${esc(t('loc_s'))}" value="${esc(q)}" autocomplete="off" style="margin-bottom:8px">`;
- if(q){const hits=REG.flatMap(r=>r.d.filter(d=>d.toLowerCase().includes(q)).map(d=>[r,d])).slice(0,40);body+=hits.map(([r,d])=>`<button class="li" data-pt="${r.k}|${esc(d)}">${esc(d)}<small>${esc(r.n)}</small></button>`).join('')||`<p class="note">—</p>`}
+ if(q){const hits=REG.flatMap(r=>r.d.filter(d=>d.toLowerCase().includes(q)||dLoc(d).toLowerCase().includes(q)).map(d=>[r,d])).slice(0,40);body+=hits.map(([r,d])=>`<button class="li" data-pt="${r.k}|${esc(d)}">${esc(d)}<small>${esc(r.n)}</small></button>`).join('')||`<p class="note">—</p>`}
  else if(SV){const r=RG[SV];body+=`<button class="li" data-sv="" style="color:var(--brand)">${ic('back')} ${esc(t('back'))}<small></small></button><p style="font-weight:750;margin:12px 4px 4px">${esc(r.n)}</p>`+r.d.map(d=>`<button class="li" data-pt="${r.k}|${esc(d)}" aria-pressed="${S.vil===r.k&&S.tum===d}">${esc(d)}${d===r.c?`<small>${esc(t('tier')[1])}</small>`:''}</button>`).join('')}
  else body+=REG.map(r=>`<button class="li" data-sv="${r.k}" aria-pressed="${S.vil===r.k}">${esc(r.n)}<small>${r.d.length} ${ic('chev').replace('class="i"','class="i" style="width:16px;height:16px;vertical-align:-3px"')}</small></button>`).join('');
  const keep=document.activeElement&&document.activeElement.id==='lq';
@@ -1194,8 +1221,8 @@ const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
  and=/android/i.test(ua),inapp=/Telegram|Instagram|FBAN|FBAV|Line\//i.test(ua)||(ios&&/CriOS|FxiOS|EdgiOS|YaBrowser/i.test(ua)),
  safari=ios&&!inapp&&/Safari/i.test(ua);
-let lang='uz';try{lang=(JSON.parse(localStorage.getItem('obod_s'))||{}).lang||'uz'}catch(e){}
-const T={uz:{t:"Obod.uy ilovasini o'rnating",s:"Bosh ekranda, to'liq ekranda, internetsiz ham",go:"O'rnatish",ht:"iPhone'ga o'rnatish",
+let lang=document.documentElement.lang||'uz';try{lang=(JSON.parse(localStorage.getItem('obod_s'))||{}).lang||lang}catch(e){}
+const TT={uz:{t:"Obod.uy ilovasini o'rnating",s:"Bosh ekranda, to'liq ekranda, internetsiz ham",go:"O'rnatish",ht:"iPhone'ga o'rnatish",
  l:["Pastdagi <b>«Поделиться»</b> tugmasini bosing "+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',"Ro'yxatdan <b>«На экран «Домой»»</b> ni tanlang","<b>«Добавить»</b> ni bosing"],
  sf:"Avval havolani Safari'da oching",sfl:["Havolani nusxalang (pastdagi tugma)","<b>Safari</b>'ni oching va manzil qatoriga qo'ying","Keyin «Поделиться» → «На экран «Домой»»"],cp:"Havolani nusxalash",cpd:"Nusxalandi ✓",
  at:"Android'ga o'rnatish",al:["<b>Chrome</b>: yuqoridagi <b>⋮</b> menyuni oching va <b>«Ilovani o'rnatish»</b> ni bosing","<b>Samsung Internet</b>: pastdagi <b>≡</b> menyuni oching, <b>«Sahifa qo'shish»</b> → <b>«Ilovalar ekrani»</b> (yoki <b>«Bosh ekran»</b>) ni tanlang","Obod.uy ikonkasi telefon ekranida paydo bo'ladi"],ok:"Tushunarli"},
@@ -1206,9 +1233,9 @@ const T={uz:{t:"Obod.uy ilovasini o'rnating",s:"Bosh ekranda, to'liq ekranda, in
  en:{t:"Install the Obod.uy app",s:"Home screen, full screen, works offline",go:"Install",ht:"Install on iPhone",
  l:["Tap <b>Share</b> at the bottom "+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',"Choose <b>Add to Home Screen</b>","Tap <b>Add</b>"],
  sf:"Open this link in Safari first",sfl:["Copy the link (button below)","Open <b>Safari</b> and paste it","Then Share → Add to Home Screen"],cp:"Copy link",cpd:"Copied ✓",
- at:"Install on Android",al:["<b>Chrome</b>: menu <b>⋮</b> → <b>Install app</b>","<b>Samsung Internet</b>: menu <b>≡</b> → <b>Add page to</b> → <b>Apps screen</b> or <b>Home screen</b>","The Obod.uy icon appears on your phone"],ok:"Got it"}}[lang]||{};
+ at:"Install on Android",al:["<b>Chrome</b>: menu <b>⋮</b> → <b>Install app</b>","<b>Samsung Internet</b>: menu <b>≡</b> → <b>Add page to</b> → <b>Apps screen</b> or <b>Home screen</b>","The Obod.uy icon appears on your phone"],ok:"Got it"}};let T=TT[lang]||TT.uz;
 const $=i=>document.getElementById(i),ib=$('ib'),ih=$('ih');let dp=null;
-$('ibt').textContent=T.t;$('ibs').textContent=T.s;$('ibgo').textContent=T.go;$('ihok').textContent=T.ok;$('ihcp').textContent=T.cp;
+const txt=()=>{$('ibt').textContent=T.t;$('ibs').textContent=T.s;$('ibgo').textContent=T.go;$('ihok').textContent=T.ok;$('ihcp').textContent=T.cp};txt();new MutationObserver(()=>{const l=document.documentElement.lang;if(TT[l]&&TT[l]!==T){T=TT[l];txt();ih.style.display='none'}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 const help=(t,l,cp,arrow)=>{$('iht').textContent=t;$('ihl').innerHTML=l.map((x,i)=>`<li><b class="n">${i+1}</b><span>${x}</span></li>`).join('');$('ihcp').hidden=!cp;$('iha').style.display=arrow?'':'none';ih.style.display='flex'};
 const show=()=>{try{if(Date.now()-(+localStorage.getItem('obod_ib')||0)<2*864e5)return}catch(e){}ib.style.display='flex'};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show()});
