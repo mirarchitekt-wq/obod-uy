@@ -73,11 +73,32 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .hsearch input{flex:1;border:0;background:none;color:#122023;font-size:16px;padding:0 10px;min-height:46px;outline:none}
 .hsearch button{border:0;background:var(--acc);color:#fff;border-radius:12px;min-height:46px;padding:0 16px;font-weight:700;display:flex;align-items:center;gap:6px}
 .hloc{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.1);color:#fff;border-radius:999px;min-height:40px;padding:0 14px 0 10px;font-weight:600;font-size:14.5px}
-.hart{display:none}
+.hart{display:block;min-width:0}
+.adw{position:relative}
+.adc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0/.25);aspect-ratio:16/10;background:#0F4B4E}
+.adc::-webkit-scrollbar{display:none}
+.ads{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden;color:#fff;text-decoration:none;display:block}
+.ads>svg,.ads .adsc,.ads img,.ads video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adsc svg{width:100%;height:100%}
+.kb{animation:kb 9s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.adsw{transform-origin:240px 40px;animation:sw 4s ease-in-out infinite alternate}@keyframes sw{from{transform:rotate(-6deg)}to{transform:rotate(8deg)}}
+.ads::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0/0) 30%,rgb(0 0 0/.72))}
+.adl{position:absolute;top:12px;left:12px;z-index:2;background:rgb(0 0 0/.45);backdrop-filter:blur(4px);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.adt{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:grid;gap:2px}
+.adt small{font-size:12.5px;font-weight:700;color:#FFD9A8;text-transform:uppercase;letter-spacing:.06em}
+.adt b{font-size:clamp(18px,4.6vw,24px);line-height:1.15}
+.adt em{font-style:normal;font-size:14px;color:#E3F1F1}
+.adt i{font-style:normal;font-weight:700;font-size:14px;margin-top:6px;display:inline-block;background:#C8491F;border-radius:10px;padding:7px 12px;justify-self:start}
+.ads.you{background:repeating-linear-gradient(135deg,#0F4B4E 0 18px,#0B6E73 18px 36px)}
+.ads.you::after{background:rgb(0 0 0/.15)}
+.add{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.add button{width:8px;height:8px;border-radius:99px;border:0;background:rgb(255 255 255/.4);padding:0;min-height:0;transition:width .2s}
+.add button[aria-current]{width:22px;background:#fff}
+@media(prefers-reduced-motion:reduce){.kb,.adsw{animation:none}}
 .hstats{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px}
 .hstats div b{display:block;font-size:26px;font-weight:800;line-height:1}
 .hstats div span{font-size:13px;color:#BFE3E0}
-@media(min-width:760px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;padding-block:40px}.hart{display:block}}
+@media(min-width:760px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;padding-block:40px}}
 .hart svg{width:100%;height:auto;display:block}
 
 /* sections */
@@ -531,7 +552,7 @@ function genBase(){const out=[];REG.forEach((r,ri)=>{const R=rng(ri*977+13),pick
 const BASE=genBase();
 
 /* ================= state ================= */
-const DEF={views:{},log:[],disp:[],shown:[],client:null,lang:null,vil:'nam',tum:'Chust tumani',cat:'',q:'',cert:0,sort:'near',fav:[],cmp:[],chats:{},deals:{},ads:[],added:[],me:null,rat:{},meet:{},exam:0,cred:0,open:[],ref:[],pass:{}};
+const DEF={promo:[],adst:{},adoff:[],views:{},log:[],disp:[],shown:[],client:null,lang:null,vil:'nam',tum:'Chust tumani',cat:'',q:'',cert:0,sort:'near',fav:[],cmp:[],chats:{},deals:{},ads:[],added:[],me:null,rat:{},meet:{},exam:0,cred:0,open:[],ref:[],pass:{}};
 let S;
 const KEY='obod_s';
 const load=d=>{let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}S={...DEF,...(d&&d.vil?d:x||{})};S.pass=S.pass||{};if(!RG[S.vil])S.vil='nam'};
@@ -581,11 +602,11 @@ V.home=()=>{const top=pros().filter(p=>p.s&&tier(p)<3).sort((a,b)=>tier(a)-tier(
  <form class="hsearch" id="hs" role="search"><input id="hq" type="search" placeholder="${esc(t('search_ph'))}" aria-label="${esc(t('nav_search'))}" autocomplete="off"><button>${ic('search')}<span>${esc(t('find'))}</span></button></form>
  <button class="hloc" data-loc type="button">${ic('pin')}${esc(locName())}</button>
  <div class="hstats"><div><b>${fmtN(all.length)}</b><span>${esc(t('st_pro'))}</span></div><div><b>${fmtN(all.filter(p=>p.s).length)}</b><span>${esc(t('st_cert'))}</span></div><div><b>${NDIST}</b><span>${esc(t('st_dist'))}</span></div></div></div>
- <div class="hart">${HERO}</div></div></section>
+ <div class="hart">${adBlock()}</div></div></section>
  <section class="sec"><div class="wrap"><div class="sh"><h2>${esc(t('cats_t'))}</h2></div><div class="cats">${CATK.map(c=>catTile(c)).join('')}</div></div></section>
  <section class="sec alt"><div class="wrap"><div class="sh"><h2>${esc(t('near_t'))}</h2><a href="#search">${esc(t('all'))} →</a></div><p class="note" style="margin:-6px 0 12px">${ic('pin').replace('class="i"','class="i" style="width:15px;height:15px;vertical-align:-2px"')} ${esc(locName())}</p><div class="grid">${top.map(card).join('')||`<p class="note">${esc(t('none'))}</p>`}</div></div></section>
  <section class="sec"><div class="wrap"><div class="sh"><h2>${esc(t('how_t'))}</h2></div><div class="how">${t('how').map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div></div></section>
- <section class="sec alt" id="narx"><div class="wrap">${priceSec()}</div></section>
+ <section class="sec alt" id="narx"><div class="wrap">${priceSec()}${adPriceBox()}</div></section>
  <section class="sec"><div class="wrap"><div class="join"><div><h2>${esc(t('join_t'))}</h2><p style="margin-top:6px">${esc(t('join_s'))}</p></div><a class="btn a" href="#join">${esc(t('join_b'))}</a></div></div></section>
  <section class="sec alt"><div class="wrap"><div class="sh"><h2>${esc(t('reg_t'))}</h2></div><p class="note" style="margin:-6px 0 10px">${esc(t('reg_s'))}</p>${reg.map(({r,n})=>`<button class="bar" data-vil="${r.k}" style="width:100%;border:0;background:none;text-align:left;color:inherit;min-height:36px"><span>${esc(r.n)}</span><i><b style="width:${Math.round(n/mx*100)}%"></b></i><em>${n}</em></button>`).join('')}</div></section>
  <p class="demo">${esc(t('sample'))}</p>`};
@@ -701,7 +722,7 @@ V.me=()=>{const favs=S.fav.map(byId).filter(Boolean),deals=Object.entries(S.deal
 
 V.admin=()=>{const all=pros();const rows=REG.map(r=>{const l=all.filter(p=>p.v===r.k),cov=r.d.filter(d=>l.some(p=>p.t.includes(d))).length;return{r,n:l.length,c:l.filter(p=>p.s).length,cov:Math.round(cov/r.d.length*100)}});
  return sub(backL('#me',t('me_t'))+`<h1>${esc(t('adm_t'))}</h1><p class="lead">${esc(t('adm_s'))}</p>`,`
- ${exSec()}<div class="kv" style="margin-top:14px"><div><span>${esc(t('st_pro'))}</span><b style="font-size:24px">${fmtN(all.length)}</b></div><div><span>${esc(t('st_cert'))}</span><b style="font-size:24px">${fmtN(all.filter(p=>p.s).length)}</b></div><div><span>${esc(t('st_dist'))}</span><b style="font-size:24px">${NDIST}</b></div><div><span>${esc(t('cov'))}</span><b style="font-size:24px">${Math.round(rows.reduce((a,x)=>a+x.cov*x.r.d.length,0)/NDIST)}%</b></div></div>
+ ${exSec()}${adAdmin()}<div class="kv" style="margin-top:14px"><div><span>${esc(t('st_pro'))}</span><b style="font-size:24px">${fmtN(all.length)}</b></div><div><span>${esc(t('st_cert'))}</span><b style="font-size:24px">${fmtN(all.filter(p=>p.s).length)}</b></div><div><span>${esc(t('st_dist'))}</span><b style="font-size:24px">${NDIST}</b></div><div><span>${esc(t('cov'))}</span><b style="font-size:24px">${Math.round(rows.reduce((a,x)=>a+x.cov*x.r.d.length,0)/NDIST)}%</b></div></div>
  <div class="two" style="margin-top:18px"><div class="box"><b>${esc(t('adm_log'))}</b><p class="note" style="margin-bottom:6px">${esc(t('adm_log_s'))}</p>${(S.log||[]).length?logList(S.log.slice(0,30),1):`<p class="note">${esc(t('log_e'))}</p>`}</div>
  <div class="box"><b>${esc(t('adm_disp'))}</b>${(S.disp||[]).length?(S.disp).map((d,i)=>{const p=byId(d.p);return p?`<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(d.cl)} → ${esc(p.n)}</b><small>${ftm(d.ts)} · ${esc(catN(p.c))}</small></div>${d.st?`<span class="ok">✓</span>`:`<button class="btn sm" data-res="${i}">${esc(t('adm_res'))}</button>`}</div>`:''}).join(''):`<p class="note" style="margin-top:6px">${esc(t('adm_disp_e'))}</p>`}</div></div>
  <div class="two" style="margin-top:18px"><div class="box"><b>${esc(t('cov'))}</b><p class="note" style="margin-bottom:8px">${esc(t('cov_s'))}</p>${rows.sort((a,b)=>a.cov-b.cov).map(x=>`<div class="bar"><span>${esc(x.r.n)}</span><i><b style="width:${x.cov}%;${x.cov<30?'background:var(--acc)':''}"></b></i><em>${x.cov}%</em></div>`).join('')}
@@ -722,6 +743,76 @@ Object.assign(L.ru,{w_t:'Портфолио и мои работы',w_s:'Отд�
 Object.assign(L.en,{w_t:'Portfolio and my work',w_s:'A separate section for each trade. Posting work opens once that trade’s subscription is paid.',w_none:'To post work, first sign up as a tradesperson or firm.',w_open:'Open',w_lock:'Locked: {p} UZS/mo',w_unlock:'Unlock for {p} UZS',w_add:'Add a job',w_ti:'Job title',w_ti_ph:'e.g. two-storey house, Chust',w_ar:'Area, m²',w_yr:'Year',w_ds:'District',w_tx:'Description',w_tx_ph:'What was done, materials, time…',w_ph:'Photos (before / after), up to 6',w_go:'Post the job',w_ok:'Job posted and sent for moderation',w_need:'Enter a title and add at least 1 photo',w_cnt:'{n} jobs',w_e:'No jobs in this trade yet.',w_del:'Delete',w_mod:'A moderator checks photos for phone numbers, addresses or someone else’s work.',dir_t:'Unlock a trade',dir_s:'Monthly subscription to post work in this trade and be visible to clients. From next month it is added to your total.',dir_go:'Pay {p} UZS',dir_ok:'Trade unlocked: you can post work now',w_link:'Portfolio and my work'});
 let WC=null,WF=[],DIRC=null;
 const myP=()=>S.me&&byId(S.me.pid);
+Object.assign(L.uz,{ad_lbl:'Reklama',ad_vid:'Video',ad_more:'Profilni ko\'rish',ad_buy:'Reklama berish',ad_your:'Sizning reklamangiz shu yerda',ad_your_s:'Bosh sahifada minglab uy quruvchilarga ko\'rinadi',
+ad_t:'Bosh sahifada reklama',ad_s:'Firma va ustalar uchun aylanib turadigan reklama joyi: rasm yoki video, profilingizga to\'g\'ridan-to\'g\'ri havola.',ad_reg:'Hudud',ad_all:'Butun respublika',ad_one:'Faqat {r}',ad_per:'Muddat',ad_w:'1 hafta',ad_m:'1 oy',
+ad_ti:'Sarlavha',ad_ti_ph:'Masalan: Uy qurish kalit topshirish bilan',ad_tx:'Qisqa matn',ad_tx_ph:'Masalan: 10 yil kafolat, bepul loyiha',ad_med:'Rasm yoki video',ad_img:'Rasm yuklash',ad_vurl:'Video havolasi (mp4)',ad_go:'{p} so\'m to\'lash va moderatsiyaga yuborish',
+ad_ok:'Reklama moderatsiyaga yuborildi',ad_need:'Sarlavhani yozing',ad_only:'Reklama berish uchun avval usta yoki firma bo\'lib ro\'yxatdan o\'ting',ad_rule:'Reklamada telefon, manzil va boshqa saytlar ko\'rsatilmaydi: mijoz profilga o\'tadi.',
+ad_pr_t:'Reklama narxlari',ad_pr_s:'Bosh sahifadagi aylanuvchi blok. Bir vaqtda 8 tagacha reklama.',ad_mine:'Mening reklamalarim',ad_st_mod:'Moderatsiyada',ad_st_on:'Faol',ad_st_off:'To\'xtatilgan',ad_st_end:'Muddati tugagan',
+ad_adm:'Reklamalar',ad_adm_s:'Tasdiqlash, to\'xtatish va natijalar',ad_ok_b:'Tasdiqlash',ad_off_b:'To\'xtatish',ad_on_b:'Yoqish',ad_views:'ko\'rish',ad_clk:'bosish',ad_inc:'Oylik reklama daromadi (faol)',ad_until:'{d} gacha'});
+Object.assign(L.ru,{ad_lbl:'Реклама',ad_vid:'Видео',ad_more:'Смотреть профиль',ad_buy:'Разместить рекламу',ad_your:'Здесь может быть ваша реклама',ad_your_s:'Её увидят тысячи людей, которые строят дом',
+ad_t:'Реклама на главной',ad_s:'Карусель для фирм и мастеров: фото или видео, переход прямо в ваш профиль.',ad_reg:'Регион',ad_all:'Весь Узбекистан',ad_one:'Только {r}',ad_per:'Срок',ad_w:'1 неделя',ad_m:'1 месяц',
+ad_ti:'Заголовок',ad_ti_ph:'Например: Строим дом под ключ',ad_tx:'Короткий текст',ad_tx_ph:'Например: гарантия 10 лет, проект бесплатно',ad_med:'Фото или видео',ad_img:'Загрузить фото',ad_vurl:'Ссылка на видео (mp4)',ad_go:'Оплатить {p} сум и отправить на модерацию',
+ad_ok:'Реклама отправлена на модерацию',ad_need:'Напишите заголовок',ad_only:'Чтобы дать рекламу, сначала зарегистрируйтесь как мастер или фирма',ad_rule:'В рекламе нельзя указывать телефон, адрес и другие сайты: клиент переходит в профиль.',
+ad_pr_t:'Цены на рекламу',ad_pr_s:'Карусель на главной. До 8 объявлений одновременно.',ad_mine:'Моя реклама',ad_st_mod:'На модерации',ad_st_on:'Активна',ad_st_off:'Остановлена',ad_st_end:'Срок истёк',
+ad_adm:'Реклама',ad_adm_s:'Одобрение, остановка и результаты',ad_ok_b:'Одобрить',ad_off_b:'Остановить',ad_on_b:'Включить',ad_views:'показов',ad_clk:'кликов',ad_inc:'Доход от рекламы в месяц (активные)',ad_until:'до {d}'});
+Object.assign(L.en,{ad_lbl:'Ad',ad_vid:'Video',ad_more:'View profile',ad_buy:'Advertise',ad_your:'Your ad could be here',ad_your_s:'Seen by thousands of people building a home',
+ad_t:'Home page ads',ad_s:'A rotating spot for firms and builders: image or video, linking straight to your profile.',ad_reg:'Region',ad_all:'All Uzbekistan',ad_one:'{r} only',ad_per:'Period',ad_w:'1 week',ad_m:'1 month',
+ad_ti:'Headline',ad_ti_ph:'E.g. Turnkey house building',ad_tx:'Short text',ad_tx_ph:'E.g. 10-year warranty, free design',ad_med:'Image or video',ad_img:'Upload image',ad_vurl:'Video link (mp4)',ad_go:'Pay {p} sum and send for review',
+ad_ok:'Ad sent for review',ad_need:'Write a headline',ad_only:'Register as a builder or firm first to advertise',ad_rule:'Ads may not show phone numbers, addresses or other sites: clients go to your profile.',
+ad_pr_t:'Ad prices',ad_pr_s:'Rotating block on the home page. Up to 8 ads at a time.',ad_mine:'My ads',ad_st_mod:'In review',ad_st_on:'Active',ad_st_off:'Paused',ad_st_end:'Expired',
+ad_adm:'Ads',ad_adm_s:'Approve, pause and results',ad_ok_b:'Approve',ad_off_b:'Pause',ad_on_b:'Resume',ad_views:'views',ad_clk:'clicks',ad_inc:'Monthly ad revenue (active)',ad_until:'until {d}'});
+const ADP={one:{w:190000,m:590000},all:{w:490000,m:1490000}};
+const AD_SCN=[
+ ['#0B6E73','#0F4B4E','house'],['#7A3B1C','#C8491F','crane'],['#24405E','#3F6E9C','plan'],['#5B4A2E','#A07D45','interior'],['#2F5D3A','#4E8C5A','roof']];
+const adScene=(k,anim)=>{const W='#fff',B='#F3E3C8',A='#C8491F',Y='#F4C430';
+ const S={house:`<rect x="70" y="120" width="150" height="110" fill="${B}"/><path d="M58 124 145 62l87 62z" fill="${A}"/><rect x="128" y="170" width="34" height="60" rx="17" fill="#0B6E73"/><rect x="88" y="142" width="26" height="24" fill="#BFE3E8"/><rect x="176" y="142" width="26" height="24" fill="#BFE3E8"/><rect x="250" y="150" width="90" height="80" fill="${B}" opacity=".85"/><path d="M244 154l51-38 51 38z" fill="${A}" opacity=".85"/>`,
+ crane:`<rect x="60" y="150" width="120" height="80" fill="${B}"/><g fill="none" stroke="${W}" stroke-width="3" opacity=".9"><path d="M60 150h120M60 175h120M60 200h120M90 150v80M120 150v80M150 150v80"/></g><g ${anim?'class="adsw"':''}><path d="M240 230V40M240 40h110M240 40l-60 0" stroke="${Y}" stroke-width="7" fill="none"/><path d="M330 40v50" stroke="${W}" stroke-width="2"/><rect x="318" y="90" width="24" height="16" fill="${A}"/></g><rect x="226" y="222" width="28" height="10" fill="${Y}"/>`,
+ plan:`<rect x="60" y="50" width="300" height="180" rx="8" fill="#F5F9FC"/><g stroke="#24405E" stroke-width="3" fill="none"><rect x="85" y="75" width="250" height="130"/><path d="M85 140h110M195 75v130M265 140v65M195 140h40"/></g><g stroke="${A}" stroke-width="2"><path d="M85 218h250M85 212v12M335 212v12"/></g><circle cx="300" cy="100" r="14" fill="${Y}"/>`,
+ interior:`<rect x="40" y="40" width="340" height="190" fill="#EFE4D2"/><rect x="40" y="185" width="340" height="45" fill="#B58A5A"/><rect x="80" y="135" width="140" height="50" rx="10" fill="#0B6E73"/><rect x="80" y="120" width="40" height="30" rx="8" fill="#0F8A90"/><rect x="250" y="70" width="80" height="60" fill="#fff" stroke="${A}" stroke-width="4"/><path d="M290 40v20" stroke="#333"/><circle cx="290" cy="64" r="10" fill="${Y}"/>`,
+ roof:`<path d="M50 230 210 90l160 140z" fill="${A}"/><g stroke="#8E2F12" stroke-width="3">${[0,1,2,3,4].map(i=>`<path d="M${90+i*15} ${200-i*22}h${240-i*30}"/>`).join('')}</g><rect x="250" y="80" width="18" height="40" fill="#7a2a10"/><circle cx="340" cy="60" r="22" fill="${Y}"/>`};
+ return `<svg viewBox="0 0 420 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S[k]||S.house}<rect y="230" width="420" height="30" fill="rgb(0 0 0/.18)"/></svg>`};
+const AD_DEMO=()=>{const fs=pros().filter(p=>FIRM.includes(p.c));const pick=(c,i)=>(fs.filter(p=>p.c===c)[i]||fs[i]||{}).id;
+ return [
+ {id:'d1',b:'Zamin Qurilish',ti:{uz:'Uyingizni kalit topshirish bilan quramiz',ru:'Построим дом под ключ',en:'Turnkey house building'},tx:{uz:'Loyiha bepul · 10 yil kafolat',ru:'Проект бесплатно · гарантия 10 лет',en:'Free design · 10-year warranty'},sc:0,vid:1,pid:pick('qur',0),reg:'all'},
+ {id:'d2',b:'Ravon Loyiha',ti:{uz:'Uy loyihasi 14 kunda',ru:'Проект дома за 14 дней',en:'House design in 14 days'},tx:{uz:'3D vizualizatsiya va ShNK bo\'yicha chizmalar',ru:'3D-визуализация и чертежи по ШНК',en:'3D renders and code-compliant drawings'},sc:2,pid:pick('arx',0),reg:'all'},
+ {id:'d3',b:'Baland Kran Servis',ti:{uz:'Karkas va monolit ishlari',ru:'Каркас и монолит',en:'Frame and monolithic works'},tx:{uz:'O\'z texnikamiz bilan, muddatida',ru:'Своя техника, точно в срок',en:'Own machinery, on time'},sc:1,vid:1,pid:pick('qur',1),reg:'all'},
+ {id:'d4',b:'Ko\'shk Interyer',ti:{uz:'Milliy uslubda zamonaviy interyer',ru:'Современный интерьер в национальном стиле',en:'Modern interiors, national style'},tx:{uz:'Ganch, yog\'och o\'ymakorligi, dizayn loyihasi',ru:'Ганч, резьба по дереву, дизайн-проект',en:'Ganch, wood carving, design project'},sc:3,pid:pick('diz',0),reg:'all'},
+ {id:'d5',b:'Mustahkam Tom',ti:{uz:'Tom yopish: 5 yil kafolat',ru:'Кровля с гарантией 5 лет',en:'Roofing with 5-year warranty'},tx:{uz:'Metallocherepitsa, profnastil, ondulin',ru:'Металлочерепица, профнастил, ондулин',en:'Metal tiles, profiled sheet, ondulin'},sc:4,vid:1,pid:pick('tom',0)||pick('qur',2),reg:'all'}]};
+const adList=()=>{const now=Date.now(),own=(S.promo||[]).filter(a=>a.st==='on'&&a.until>now&&(a.reg==='all'||a.reg===S.vil));return [...own,...AD_DEMO().filter(a=>!(S.adoff||[]).includes(a.id))].slice(0,8)};
+const adTxt=(a,k)=>typeof a[k]==='object'?(a[k][LANG]||a[k].uz):a[k]||'';
+const adSlide=(a,i)=>{const [c1,c2]=AD_SCN[a.sc||0]||AD_SCN[0];
+ const media=a.vurl?`<video src="${esc(a.vurl)}" muted autoplay loop playsinline preload="metadata"></video>`:a.img?`<img src="${esc(a.img)}" alt="" class="${a.vid?'kb':''}">`:`<div class="adsc ${a.vid?'kb':''}">${adScene(AD_SCN[a.sc||0][2],a.vid)}</div>`;
+ return `<a class="ads" href="#pro-${esc(a.pid||'')}" data-adc="${esc(a.id)}" style="background:linear-gradient(135deg,${c1},${c2})" aria-roledescription="slide" aria-label="${i+1}">
+ ${media}<span class="adl">${esc(t('ad_lbl'))}${a.vid||a.vurl?` · ▶ ${esc(t('ad_vid'))}`:''}</span>
+ <span class="adt"><small>${esc(a.b)}</small><b>${esc(adTxt(a,'ti'))}</b><em>${esc(adTxt(a,'tx'))}</em><i>${esc(t('ad_more'))} →</i></span></a>`};
+const adBlock=()=>{const l=adList();return `<div class="adw"><div class="adc" id="adc">${l.map(adSlide).join('')}
+ <a class="ads you" href="#works" data-adbuyl><span class="adt"><small>Obod.uy</small><b>${esc(t('ad_your'))}</b><em>${esc(t('ad_your_s'))} · ${esc(t('ad_pr_s').split('.')[0])}</em><i>${esc(t('ad_buy'))} →</i></span></a></div>
+ <div class="add" id="add">${[...l,0].map((_,i)=>`<button aria-label="${i+1}" data-adi="${i}" ${i?'':'aria-current="true"'}></button>`).join('')}</div></div>`};
+let ADT=null;
+function adInit(){clearInterval(ADT);const c=$('#adc');if(!c)return;const n=c.children.length,dots=[...$$('#add button')];let hold=0;
+ const idx=()=>Math.round(c.scrollLeft/c.clientWidth);
+ const mark=()=>{const i=idx();dots.forEach((d,k)=>d.toggleAttribute('aria-current',k===i));const el=c.children[i];if(el&&el.dataset.adc){S.adst=S.adst||{};const s=S.adst[el.dataset.adc]=S.adst[el.dataset.adc]||{v:0,c:0};if(!el._seen){el._seen=1;s.v++;saveQ()}}};
+ c.addEventListener('scroll',()=>{clearTimeout(c._t);c._t=setTimeout(mark,120)},{passive:true});
+ ['pointerdown','touchstart','mouseenter'].forEach(e=>c.addEventListener(e,()=>{hold=Date.now()},{passive:true}));
+ dots.forEach(d=>d.addEventListener('click',()=>{hold=Date.now();c.scrollTo({left:c.clientWidth*+d.dataset.adi,behavior:'smooth'})}));
+ mark();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ ADT=setInterval(()=>{if(!document.body.contains(c)){clearInterval(ADT);return}if(Date.now()-hold<7000||document.hidden)return;const i=(idx()+1)%n;c.scrollTo({left:c.clientWidth*i,behavior:i?'smooth':'auto'})},5000)}
+let SQT=null;const saveQ=()=>{clearTimeout(SQT);SQT=setTimeout(save,800)};
+const adPriceBox=()=>`<div class="box" style="margin-top:16px"><b style="font-size:17px">${esc(t('ad_pr_t'))}</b><p class="note" style="margin:4px 0 10px">${esc(t('ad_pr_s'))}</p><div class="scroll"><table><tr><th>${esc(t('ad_reg'))}</th><th>${esc(t('ad_w'))}</th><th>${esc(t('ad_m'))}</th></tr>
+ <tr><td>${esc(t('ad_one',{r:t('ad_reg').toLowerCase()==='region'?'1 region':'1 viloyat'}))}</td><td>${fmtN(ADP.one.w)}</td><td>${fmtN(ADP.one.m)}</td></tr><tr><td>${esc(t('ad_all'))}</td><td>${fmtN(ADP.all.w)}</td><td>${fmtN(ADP.all.m)}</td></tr></table></div>
+ <a class="btn o sm" href="#works" data-adbuyl style="margin-top:12px">${esc(t('ad_buy'))}</a></div>`;
+let AD={reg:'one',per:'m',img:'',vurl:''};
+const adStat=a=>{const s=(S.adst||{})[a.id]||{v:0,c:0};return `${fmtN(s.v)} ${esc(t('ad_views'))} · ${fmtN(s.c)} ${esc(t('ad_clk'))}`};
+const adStLbl=a=>a.st==='mod'?t('ad_st_mod'):a.until<Date.now()?t('ad_st_end'):a.st==='on'?t('ad_st_on'):t('ad_st_off');
+const adMine=()=>{const p=myP();const l=(S.promo||[]).filter(a=>p&&a.pid===p.id);return `<div class="box" style="margin-top:16px"><b style="font-size:17px">${esc(t('ad_t'))}</b><p class="note" style="margin:4px 0 10px">${esc(t('ad_s'))}</p>
+ ${l.map(a=>`<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(a.ti)}</b><small>${esc(adStLbl(a))} · ${esc(t('ad_until',{d:new Date(a.until).toLocaleDateString('ru-RU')}))} · ${adStat(a)}</small></div></div>`).join('')}
+ <button class="btn a" data-adbuy type="button" style="margin-top:10px">${esc(t('ad_buy'))}</button></div>`};
+const adAdmin=()=>{const l=S.promo||[],D=AD_DEMO(),off=S.adoff||[];const inc=l.filter(a=>a.st==='on'&&a.until>Date.now()).reduce((s,a)=>s+(a.per==='w'?a.sum*4.3:a.sum),0)+D.filter(a=>!off.includes(a.id)).length*ADP.all.m;
+ return `<div class="box" style="margin-top:18px"><b>${esc(t('ad_adm'))}</b><p class="note" style="margin-bottom:8px">${esc(t('ad_adm_s'))} · ${esc(t('ad_inc'))}: <b>${fmtN(Math.round(inc))} ${esc(t('sum'))}</b></p>
+ ${[...l.map(a=>({a,dm:0})),...D.map(a=>({a:{...a,ti:adTxt(a,'ti'),st:off.includes(a.id)?'off':'on',until:Date.now()+20*864e5,reg:'all'},dm:1}))].map(({a,dm})=>`<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(a.b)}: ${esc(a.ti)}</b><small>${esc(a.reg==='all'?t('ad_all'):(RG[a.reg]||{}).n||'')} · ${esc(adStLbl(a))} · ${adStat(a)}${dm?' · demo':''}</small></div>
+ ${a.st==='mod'?`<button class="btn sm a" data-adok="${esc(a.id)}">${esc(t('ad_ok_b'))}</button>`:a.st==='on'?`<button class="btn sm" data-adoff="${esc(a.id)}">${esc(t('ad_off_b'))}</button>`:a.until>Date.now()?`<button class="btn sm" data-adon="${esc(a.id)}">${esc(t('ad_on_b'))}</button>`:''}</div>`).join('')}</div>`};
+
+const adKeep=()=>{const a=$('#adti'),x=$('#adtx'),u=$('#advu');if(a)AD.ti=a.value;if(x)AD.tx=x.value;if(u)AD.vurl=u.value.trim()};
 const shrink=f=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);r(c.toDataURL('image/jpeg',.7))};im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
 const workCard=(w,own)=>`<div class="box" style="margin-top:10px"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>${esc(w.ti)}</b><p class="note">${[w.ar?w.ar+' m²':'',w.yr||'',w.d?shortD(w.d):''].filter(Boolean).map(esc).join(' · ')}</p></div>${own?`<button class="lnk" data-wdel="${esc(w.id)}" style="color:var(--bad)">${esc(t('w_del'))}</button>`:''}</div>${w.tx?`<p style="font-size:14.5px;margin-top:6px">${esc(w.tx)}</p>`:''}<div class="thumbs">${(w.ph||[]).map(u=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)?`<img src="${u}" alt="" style="width:110px;height:84px">`:'').join('')}</div></div>`;
 const worksPub=p=>{const ws=p.works||[];if(!ws.length)return '';const cs=[...new Set(ws.map(w=>w.c))];return cs.map(c=>`<p style="font-weight:700;margin-top:12px">${esc(catN(c))} <span class="note">· ${esc(t('w_cnt',{n:ws.filter(w=>w.c===c).length}))}</span></p>${ws.filter(w=>w.c===c).map(w=>workCard(w,0)).join('')}`).join('')};
@@ -729,7 +820,7 @@ V.works=()=>{const p=myP();if(!p)return sub(`<h1>${esc(t('w_t'))}</h1>`,`<div cl
  const ty=p.ty||'u',own=p.cs||[p.c],r=RG[p.v],ws=p.works||[];if(!WC)WC=own[0];
  const tabs=CATK.map(c=>{const o=own.includes(c);return `<button class="cat" data-wc="${c}" aria-pressed="${WC===c}" style="${o?'':'opacity:.75'}"><i>${ic(c)}</i><span>${esc(catN(c))}<small>${o?esc(t('w_open'))+' · '+esc(t('w_cnt',{n:ws.filter(w=>w.c===c).length})):esc(t('w_lock',{p:fmtN(mFee(ty,c))}))}</small></span></button>`}).join('');
  const open=own.includes(WC);
- return sub(backL('#me',t('me_t'))+`<h1>${esc(t('w_t'))}</h1><p class="lead">${esc(t('w_s'))}</p>`,`<div class="cats" style="margin-top:14px">${tabs}</div>
+ return sub(backL('#me',t('me_t'))+`<h1>${esc(t('w_t'))}</h1><p class="lead">${esc(t('w_s'))}</p>`,`<div class="cats" style="margin-top:14px">${tabs}</div>${adMine()}
  <div class="two" style="margin-top:16px"><div>${open?`<form id="wf" class="box" novalidate><b style="font-size:17px">${esc(t('w_add'))}: ${esc(catN(WC))}</b>
  <label class="f" for="wt">${esc(t('w_ti'))}</label><input class="inp" id="wt" placeholder="${esc(t('w_ti_ph'))}">
  <div class="g2"><div><label class="f" for="wa">${esc(t('w_ar'))}</label><input class="inp" id="wa" type="number" min="0" inputmode="numeric"></div><div><label class="f" for="wy">${esc(t('w_yr'))}</label><input class="inp" id="wy" type="number" min="1980" max="2100" value="${new Date().getFullYear()}"></div></div>
@@ -766,7 +857,7 @@ function render(top){
  $('#cmpb').innerHTML=S.cmp.length&&RT!=='compare'?`<a class="btn cmpbar" href="#compare">${ic('cmp')}${esc(t('cmp_bar',{n:S.cmp.length}))}</a>`:'';
  document.title=RT==='home'?'Obod.uy':`${$('h1')?.textContent||''} · Obod.uy`;
  if(top)scrollTo(0,0);
- bindView();
+ bindView();adInit();
  if(RT==='chat'){const cb=$('#chatbox');cb&&cb.lastElementChild?.scrollIntoView({block:'nearest'})}
 }
 let tt;const toast=m=>{const x=$('#toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,2800)};
@@ -780,6 +871,18 @@ let SK='';
 function sheet(kind){
  SK=kind;$('#shx').style.visibility=kind==='myid'&&!verified()?'hidden':'';if(kind==='myid'){$('#sht').textContent=t('id_t');$('#shb').innerHTML=idSheet();return}
  if(kind==='dir'){const p=myP(),f=mFee(p.ty||'u',DIRC);$('#sht').textContent=t('dir_t');$('#shb').innerHTML=`<div class="pc" style="box-shadow:none;margin-bottom:10px"><div class="av" style="background:var(--tint);color:var(--brand)">${ic(DIRC)}</div><div><b>${esc(catN(DIRC))}</b><small>${esc(t('ty')[p.ty||'u'])}</small></div><div class="sc"><b>${fmtN(f)}</b><br><small>${esc(t('sum'))}</small></div></div><p>${esc(t('dir_s'))}</p><table style="margin-top:8px"><tr><td>${esc(t('sum_next'))}</td><td style="text-align:right"><b>${fmtN((p.sub?p.sub.m:0)+f)} ${esc(t('sum'))}</b></td></tr></table><label class="f">${esc(t('pay_m'))}</label><div class="chips">${['Click','Payme','Uzcard / Humo'].map(m=>`<button class="chip" data-pm3="${m}" aria-pressed="${PM===m}">${m}</button>`).join('')}</div><button class="btn a w" data-dirgo style="margin-top:14px">${esc(t('dir_go',{p:fmtN(f)}))}</button><p class="note" style="margin-top:8px">${esc(t('pay_note'))}</p>`;return}
+ if(kind==='adbuy'){const p=myP();$('#sht').textContent=t('ad_t');const sum=ADP[AD.reg][AD.per];
+  $('#shb').innerHTML=`<p class="note" style="margin-bottom:10px">${esc(t('ad_s'))}</p>
+  <label class="f">${esc(t('ad_reg'))}</label><div class="chips">${[['one',t('ad_one',{r:RG[p.v].n})],['all',t('ad_all')]].map(([k,n])=>`<button class="chip" data-adreg="${k}" aria-pressed="${AD.reg===k}">${esc(n)}</button>`).join('')}</div>
+  <label class="f">${esc(t('ad_per'))}</label><div class="chips">${[['w',t('ad_w')],['m',t('ad_m')]].map(([k,n])=>`<button class="chip" data-adper="${k}" aria-pressed="${AD.per===k}">${esc(n)} · ${fmtN(ADP[AD.reg][k])}</button>`).join('')}</div>
+  <label class="f" for="adti">${esc(t('ad_ti'))}</label><input class="inp" id="adti" maxlength="60" placeholder="${esc(t('ad_ti_ph'))}" value="${esc(AD.ti||'')}">
+  <label class="f" for="adtx">${esc(t('ad_tx'))}</label><input class="inp" id="adtx" maxlength="80" placeholder="${esc(t('ad_tx_ph'))}" value="${esc(AD.tx||'')}">
+  <label class="f">${esc(t('ad_med'))}</label><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label class="btn o sm" for="adimg">${ic('camera')}${esc(t('ad_img'))}</label><input type="file" id="adimg" accept="image/*" hidden>${AD.img?`<img src="${AD.img}" alt="" style="height:44px;border-radius:8px">`:''}</div>
+  <input class="inp" id="advu" type="url" inputmode="url" placeholder="${esc(t('ad_vurl'))}" value="${esc(AD.vurl||'')}" style="margin-top:8px">
+  <p class="note" style="margin-top:8px">${esc(t('ad_rule'))}</p>
+  <label class="f">${esc(t('pay_m'))}</label><div class="chips">${['Click','Payme','Uzcard / Humo'].map(m=>`<button class="chip" data-adpm="${m}" aria-pressed="${PM===m}">${m}</button>`).join('')}</div>
+  <button class="btn a w" data-adgo style="margin-top:16px">${esc(t('ad_go',{p:fmtN(sum)}))}</button><p class="note" style="margin-top:10px">${esc(t('pay_note'))}</p>`;
+  $('#adimg').addEventListener('change',async e=>{const f=e.target.files[0];if(f){adKeep();AD.img=await shrink(f);sheet('adbuy')}});return}
  if(kind==='pass'){$('#sht').textContent=t('pass_t');const c=PASSC,n=pros().filter(p=>inCat(p,c)&&live(p)&&p.v===S.vil).length;
   $('#shb').innerHTML=`<div class="pc" style="box-shadow:none;margin-bottom:10px"><div class="av" style="background:var(--tint);color:var(--brand)">${ic(c)}</div><div><b>${esc(catN(c))}</b><small>${esc(R0().n)}</small></div><div class="sc"><b>${fmtN(PP[c])}</b><br><small>${esc(t('sum'))}</small></div></div>
   <p style="font-size:15px">${esc(t('pass_s'))}</p><p class="note" style="margin-top:8px">${esc(n?t('pass_cnt',{n}):t('pass_zero'))}</p>
@@ -809,6 +912,18 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if(b=c('[data-pass]')){if(!verified()){openSheet('myid');return}PASSC=b.dataset.pass;openSheet('pass');return}
  if(b=c('[data-pm]')){PM=b.dataset.pm;sheet('pass');return}
  if(c('[data-close]')){closeSheet();return}
+ if(c('[data-adbuyl]')){if(myP()){e.preventDefault();openSheet('adbuy');return}toast(t('ad_only'));return}
+ if(c('[data-adbuy]')){if(!myP()){toast(t('ad_only'));location.hash='#join';return}openSheet('adbuy');return}
+ if(b=c('[data-adreg]')){adKeep();AD.reg=b.dataset.adreg;sheet('adbuy');return}
+ if(b=c('[data-adper]')){adKeep();AD.per=b.dataset.adper;sheet('adbuy');return}
+ if(b=c('[data-adpm]')){adKeep();PM=b.dataset.adpm;sheet('adbuy');return}
+ if(c('[data-adgo]')){adKeep();if(!(AD.ti||'').trim()){toast(t('ad_need'));$('#adti').focus();return}const p=myP(),sum=ADP[AD.reg][AD.per];
+  S.promo=S.promo||[];S.promo.unshift({id:'ad'+Date.now(),pid:p.id,b:p.n,ti:AD.ti.trim(),tx:(AD.tx||'').trim(),img:AD.img||'',vurl:/^https:\/\//.test(AD.vurl||'')?AD.vurl:'',vid:/^https:/.test(AD.vurl||'')?1:0,sc:Math.floor(Math.random()*5),reg:AD.reg==='all'?'all':p.v,per:AD.per,sum,st:'mod',ts:Date.now(),until:Date.now()+(AD.per==='w'?7:30)*864e5});
+  AD={reg:'one',per:'m',img:'',vurl:''};save();closeSheet();toast(t('ad_ok'));render();return}
+ if(b=c('[data-adok]')){const a=(S.promo||[]).find(x=>x.id===b.dataset.adok);if(a){a.st='on';save();render()}return}
+ if(b=c('[data-adoff]')){const id=b.dataset.adoff,a=(S.promo||[]).find(x=>x.id===id);if(a)a.st='off';else{S.adoff=S.adoff||[];S.adoff.push(id)}save();render();return}
+ if(b=c('[data-adon]')){const id=b.dataset.adon,a=(S.promo||[]).find(x=>x.id===id);if(a)a.st='on';else S.adoff=(S.adoff||[]).filter(x=>x!==id);save();render();return}
+ if(b=c('[data-adc]')){S.adst=S.adst||{};const s=S.adst[b.dataset.adc]=S.adst[b.dataset.adc]||{v:0,c:0};s.c++;save()}
  if(c('[data-passgo]')){S.pass[PASSC]=Date.now()+5*864e5;save();closeSheet();toast(t('pass_ok'));render();return}
  if(c('[data-loc]')){SV=S.vil;openSheet('loc');return}
  if(b=c('[data-sv]')){SV=b.dataset.sv||null;const lq=$('#lq');if(lq)lq.value='';sheet('loc');$('#shb').scrollTop=0;return}
