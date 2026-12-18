@@ -900,5 +900,56 @@ H&&H.ready?H.ready(start):start(H?.data??null);
 }
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<style>
+#ib{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;display:none;align-items:center;gap:10px;background:#0B6E73;color:#fff;border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 8px 28px rgb(0 0 0/.25);font:600 15px/1.3 Onest,system-ui,sans-serif;max-width:520px;margin:0 auto}
+#ib img{width:36px;height:36px;border-radius:9px;background:#fff}
+#ib .t{flex:1}#ib .t small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+#ib button{font:inherit;border:0;border-radius:11px;padding:10px 14px;min-height:44px;cursor:pointer}
+#ib .go{background:#C8491F;color:#fff}#ib .x{background:transparent;color:#fff;padding:10px;font-size:20px;line-height:1}
+@media(min-width:900px){#ib{bottom:20px;left:auto;right:20px;width:420px}}
+#ih{position:fixed;inset:0;z-index:70;background:rgb(6 20 22/.55);display:none;align-items:flex-end;justify-content:center}
+#ih .bx{background:#fff;color:#14302f;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom));font:15px/1.5 Onest,system-ui,sans-serif}
+#ih h3{margin:0 0 12px;font-size:19px}#ih ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+#ih li{display:flex;gap:12px;align-items:center}#ih li b.n{flex:none;width:30px;height:30px;border-radius:50%;background:#E3F1F1;color:#0B6E73;display:grid;place-items:center}
+#ih svg{vertical-align:-5px;color:#0B6E73}#ih .ok{margin-top:16px;width:100%;min-height:48px;border:0;border-radius:12px;background:#0B6E73;color:#fff;font:600 16px Onest,system-ui,sans-serif}
+#ih .cp{margin-top:8px;width:100%;min-height:44px;border:1px solid #0B6E73;border-radius:12px;background:#fff;color:#0B6E73;font:600 15px Onest,system-ui,sans-serif}
+#ih .arrow{text-align:center;font-size:28px;color:#C8491F;margin-top:6px;animation:b 1s infinite alternate}@keyframes b{to{transform:translateY(6px)}}
+</style>
+<div id="ib" role="dialog" aria-label="Install"><img src="icons/icon-192.png" alt=""><div class="t"><span id="ibt"></span><small id="ibs"></small></div><button class="go" id="ibgo"></button><button class="x" id="ibx" aria-label="close">×</button></div>
+<div id="ih"><div class="bx"><h3 id="iht"></h3><ol id="ihl"></ol><button class="cp" id="ihcp" hidden></button><button class="ok" id="ihok">OK</button><div class="arrow" id="iha">↓</div></div></div>
+<script>
+(()=>{
+const st=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(st)return;
+const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+ and=/android/i.test(ua),inapp=/Telegram|Instagram|FBAN|FBAV|Line\//i.test(ua)||(ios&&/CriOS|FxiOS|EdgiOS|YaBrowser/i.test(ua)),
+ safari=ios&&!inapp&&/Safari/i.test(ua);
+let lang='uz';try{lang=(JSON.parse(localStorage.getItem('obod_s'))||{}).lang||'uz'}catch(e){}
+const T={uz:{t:"Obod.uy ilovasini o'rnating",s:"Bosh ekranda, to'liq ekranda, internetsiz ham",go:"O'rnatish",ht:"iPhone'ga o'rnatish",
+ l:["Pastdagi <b>«Поделиться»</b> tugmasini bosing "+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',"Ro'yxatdan <b>«На экран «Домой»»</b> ni tanlang","<b>«Добавить»</b> ni bosing"],
+ sf:"Avval havolani Safari'da oching",sfl:["Havolani nusxalang (pastdagi tugma)","<b>Safari</b>'ni oching va manzil qatoriga qo'ying","Keyin «Поделиться» → «На экран «Домой»»"],cp:"Havolani nusxalash",cpd:"Nusxalandi ✓",
+ at:"Android'ga o'rnatish",al:["Chrome menyusini oching (yuqorida <b>⋮</b>)","<b>«Ilovani o'rnatish»</b> yoki <b>«Bosh ekranga qo'shish»</b> ni tanlang","Yoki APK faylni yuklab oling: <a href='Obod.uy.apk' download>Obod.uy.apk</a>"],ok:"Tushunarli"},
+ ru:{t:"Установите приложение Obod.uy",s:"На главном экране, без браузера, работает офлайн",go:"Установить",ht:"Установка на iPhone",
+ l:["Нажмите <b>«Поделиться»</b> внизу "+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',"Выберите <b>«На экран «Домой»»</b>","Нажмите <b>«Добавить»</b>"],
+ sf:"Сначала откройте ссылку в Safari",sfl:["Скопируйте ссылку (кнопка ниже)","Откройте <b>Safari</b> и вставьте в адресную строку","Затем «Поделиться» → «На экран «Домой»»"],cp:"Скопировать ссылку",cpd:"Скопировано ✓",
+ at:"Установка на Android",al:["Откройте меню Chrome (<b>⋮</b> вверху)","Выберите <b>«Установить приложение»</b> или <b>«Добавить на гл. экран»</b>","Или скачайте APK: <a href='Obod.uy.apk' download>Obod.uy.apk</a>"],ok:"Понятно"},
+ en:{t:"Install the Obod.uy app",s:"Home screen, full screen, works offline",go:"Install",ht:"Install on iPhone",
+ l:["Tap <b>Share</b> at the bottom "+'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',"Choose <b>Add to Home Screen</b>","Tap <b>Add</b>"],
+ sf:"Open this link in Safari first",sfl:["Copy the link (button below)","Open <b>Safari</b> and paste it","Then Share → Add to Home Screen"],cp:"Copy link",cpd:"Copied ✓",
+ at:"Install on Android",al:["Open the Chrome menu (<b>⋮</b>)","Choose <b>Install app</b> or <b>Add to Home screen</b>","Or download the APK: <a href='Obod.uy.apk' download>Obod.uy.apk</a>"],ok:"Got it"}}[lang]||{};
+const $=i=>document.getElementById(i),ib=$('ib'),ih=$('ih');let dp=null;
+$('ibt').textContent=T.t;$('ibs').textContent=T.s;$('ibgo').textContent=T.go;$('ihok').textContent=T.ok;$('ihcp').textContent=T.cp;
+const help=(t,l,cp,arrow)=>{$('iht').textContent=t;$('ihl').innerHTML=l.map((x,i)=>`<li><b class="n">${i+1}</b><span>${x}</span></li>`).join('');$('ihcp').hidden=!cp;$('iha').style.display=arrow?'':'none';ih.style.display='flex'};
+const show=()=>{try{if(Date.now()-(+localStorage.getItem('obod_ib')||0)<2*864e5)return}catch(e){}ib.style.display='flex'};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;show()});
+$('ibgo').onclick=async()=>{if(dp){dp.prompt();const r=await dp.userChoice;dp=null;if(r.outcome==='accepted')ib.style.display='none';return}
+ if(ios)help(safari?T.ht:T.sf,safari?T.l:T.sfl,!safari,safari);else help(T.at,T.al,false,false)};
+$('ibx').onclick=()=>{ib.style.display='none';try{localStorage.setItem('obod_ib',Date.now())}catch(e){}};
+$('ihok').onclick=()=>{ih.style.display='none'};ih.onclick=e=>{if(e.target===ih)ih.style.display='none'};
+$('ihcp').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('ihcp').textContent=T.cpd}catch(e){prompt('',location.href.split('#')[0])}};
+addEventListener('appinstalled',()=>{ib.style.display='none'});
+if(ios||and||!('BeforeInstallPromptEvent' in window))setTimeout(show,2500);
+})();
+</script>
+
 </body>
 </html>
