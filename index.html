@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Obod.uy</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Obod.uy">
+<meta name="format-detection" content="telephone=no">
+<style>@media (display-mode:standalone){html{-webkit-tap-highlight-color:transparent}body{overscroll-behavior-y:none}}</style>
+<meta name="claude:search" content="Obod.uy: O'zbekiston bo'ylab uy qurish va ta'mir uchun arxitektor, qurilish firmasi va ustalarni topish mini ilovasi. Mijoz MyID bilan tasdiqlanadi, viloyat va tumanni tanlaydi, yaqin atrofdagi tekshirilgan ijrochilarni ko'radi, yozadi, e'lon beradi va bosqichli to'lov bilan shartnoma tuzadi; usta ro'yxatdan o'tadi. Firuza rangli, telefonga mos, UZ/RU/EN tillarda.">
+<meta name="theme-color" content="#0B6E73">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#0E1718);--pan:light-dark(#F3F7F6,#152224);--card:light-dark(#FFFFFF,#182729);
+--ink:light-dark(#122023,#E6EFEE);--mut:light-dark(#56686B,#9DB2B2);--line:light-dark(#DFE7E6,#25393B);
+--brand:light-dark(#0B6E73,#3BB5B1);--brand2:light-dark(#08565A,#5FCAC6);--tint:light-dark(#E3F2F1,#173A3B);--on:light-dark(#FFFFFF,#06201F);
+--acc:light-dark(#C8491F,#F07A4E);--acct:light-dark(#FBE6DC,#3A2119);
+--gold:light-dark(#F2C230,#E9B92A);--ok:light-dark(#1C7A47,#5CCB8C);--bad:light-dark(#B3261E,#FF8A80);
+--hero:light-dark(#0B6E73,#0F3E40);--sh:0 1px 2px rgb(0 0 0/.06),0 4px 14px rgb(0 0 0/.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:750;letter-spacing:-.01em}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo b{color:var(--brand)}
+.logo svg{width:32px;height:32px}
+.tnav{display:none;gap:4px;margin-left:18px}
+.tnav a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
+.tnav a[aria-current=page]{color:var(--brand);background:var(--tint)}
+.locb{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 12px 0 9px;font-size:14px;font-weight:600;max-width:52vw}
+.locb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.locb svg{color:var(--brand);width:18px;height:18px}
+.lsw{display:flex;border:1px solid var(--line);border-radius:10px;padding:2px;flex:none}
+.lsw button{border:0;background:none;border-radius:8px;min-height:34px;min-width:36px;font-size:13px;font-weight:700;color:var(--mut)}
+.lsw button[aria-pressed=true]{background:var(--brand);color:var(--on)}
+
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--mut);font-size:11.5px;font-weight:600;min-height:52px;justify-content:center;border-radius:12px;position:relative}
+.bnav a[aria-current=page]{color:var(--brand)}
+.bnav a.plus svg{background:var(--acc);color:#fff;border-radius:14px;width:44px;height:36px;padding:7px 11px}
+.bnav .dot,.tnav .dot{position:absolute;top:4px;right:calc(50% - 20px);background:var(--acc);color:#fff;font-size:10.5px;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.tnav a{position:relative}.tnav .dot{position:static;margin-left:2px}
+@media(max-width:600px){.top .locb{display:none}.lsw{margin-left:auto}}
+@media(min-width:900px){.bnav{display:none}body{padding-bottom:0}.tnav{display:flex}}
+
+/* hero */
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-block:26px 30px}
+.hero h1{font-size:clamp(30px,6.4vw,50px);line-height:1.05;max-width:16ch}
+.hero p.s{color:#D3EEEC;margin-top:10px;font-size:16.5px;max-width:46ch}
+.hsearch{display:flex;gap:6px;background:#fff;border-radius:16px;padding:6px;margin-top:18px;max-width:560px;box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.hsearch input{flex:1;border:0;background:none;color:#122023;font-size:16px;padding:0 10px;min-height:46px;outline:none}
+.hsearch button{border:0;background:var(--acc);color:#fff;border-radius:12px;min-height:46px;padding:0 16px;font-weight:700;display:flex;align-items:center;gap:6px}
+.hloc{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.1);color:#fff;border-radius:999px;min-height:40px;padding:0 14px 0 10px;font-weight:600;font-size:14.5px}
+.hart{display:none}
+.hstats{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px}
+.hstats div b{display:block;font-size:26px;font-weight:800;line-height:1}
+.hstats div span{font-size:13px;color:#BFE3E0}
+@media(min-width:760px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;padding-block:40px}.hart{display:block}}
+.hart svg{width:100%;height:auto;display:block}
+
+/* sections */
+.sec{padding-block:26px}
+.sec.alt{background:var(--pan)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:12px}
+.sh h2{font-size:clamp(21px,4vw,27px)}
+.sh a,.lnk{font-weight:650;font-size:14.5px;text-decoration:none;color:var(--brand);background:none;border:0;padding:6px 0}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cat{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 12px;min-height:60px;text-align:left;font-weight:650;font-size:14.5px;color:var(--ink);text-decoration:none}
+.cat i{width:38px;height:38px;border-radius:11px;background:var(--tint);color:var(--brand);display:grid;place-items:center;flex:none}
+.cat i svg{width:21px;height:21px}
+.cat span small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+.cat[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.pc{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:var(--ink);box-shadow:var(--sh)}
+.pc:hover{border-color:var(--brand)}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:#122023;position:relative}
+.av.lg{width:76px;height:76px;font-size:25px}
+.av .vf{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;border:2px solid var(--card)}
+.av .vf svg{width:12px;height:12px;stroke-width:3}
+.pc b{display:block;font-size:15.5px;line-height:1.25}
+.pc small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.pc .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:5px;font-size:12.5px;color:var(--mut)}
+.sc{text-align:right;line-height:1}
+.sc b{font-size:22px;color:var(--brand);font-weight:800}
+.sc small{font-size:11px}
+.grey .av{background:var(--line)!important;color:var(--mut)}
+.grey .sc b{color:var(--mut)}
+.bd{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;line-height:1.5}
+.b-g{background:#F7D774;color:#3A2A00}.b-s{background:#DDE5EA;color:#2A3B45}.b-b{background:#EBC9A8;color:#4A2A10}.b-n{background:var(--line);color:var(--mut)}
+.star{color:#D99A00;font-weight:700}
+
+.tier{font-size:13.5px;font-weight:700;color:var(--brand);margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.tier:first-child{margin-top:4px}
+.tier span{color:var(--mut);font-weight:600}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips.sc1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-inline:-16px;padding-inline:16px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;font-weight:600;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:2px solid var(--brand);background:var(--brand);color:var(--on);border-radius:13px;min-height:48px;padding:0 18px;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}
+.btn.o{background:transparent;color:var(--brand)}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{min-height:40px;font-size:14px;padding:0 13px;border-width:1.5px;border-radius:11px}
+.btn.w{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.inp{width:100%;min-height:50px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:0 13px;font-size:16px}
+textarea.inp{padding:12px 13px;min-height:96px;resize:vertical}
+.inp:focus{border-color:var(--brand);outline:none}
+label.f{display:block;font-weight:650;font-size:14px;margin:14px 0 6px}
+.note{font-size:13.5px;color:var(--mut)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.ok{color:var(--ok);font-weight:700}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.page{padding-block:18px 30px}
+.page>h1{font-size:clamp(26px,5vw,36px)}
+.lead{color:var(--mut);margin-top:6px}
+.empty{text-align:center;padding:30px 16px;color:var(--mut)}
+.empty svg{width:44px;height:44px;color:var(--brand);margin-bottom:8px}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;counter-reset:h}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.how b{display:flex;align-items:center;gap:10px;font-size:16.5px}
+.how b::before{counter-increment:h;content:counter(h);width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-size:14px;flex:none}
+.how p{color:var(--mut);font-size:14.5px;margin-top:6px}
+.join{background:var(--acct);border-radius:20px;padding:20px;display:grid;gap:12px;align-items:center}
+.join h2{font-size:clamp(21px,4vw,27px)}
+.join p{color:var(--mut)}
+@media(min-width:700px){.join{grid-template-columns:minmax(0,1fr) auto;padding:26px 28px}}
+
+/* profile */
+.ph{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
+.ph h1{font-size:clamp(22px,5vw,30px)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px}
+.kv div{background:var(--pan);border-radius:14px;padding:11px 12px}
+.kv span{display:block;font-size:12.5px;color:var(--mut)}
+.kv b{font-size:15.5px}
+.pf{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:thin}
+.pf figure{margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--pan);border:1px solid var(--line)}
+.pf figure svg{display:block;width:100%;height:auto}
+.pf figcaption{font-size:13px;padding:8px 10px;color:var(--mut)}
+@media(min-width:760px){.pf{grid-auto-columns:minmax(0,1fr);grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0}}
+.rv{border-top:1px solid var(--line);padding:12px 0}
+.rv:first-of-type{border-top:0}
+.rv b{font-size:14.5px}.rv p{font-size:14.5px;margin-top:3px}
+.two{display:grid;gap:16px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);align-items:start}.stick{position:sticky;top:78px}}
+@media(max-width:899px){.pro .stick{order:-1;margin-top:12px}}
+.lock{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);margin-top:10px}
+.lock svg{width:18px;height:18px}
+.mybox>*:not(.ok){display:none!important}.mybox>.ok{margin:0!important}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:6px;min-height:42vh;padding:12px;background:var(--pan);border-radius:18px}
+.msg{max-width:82%;padding:9px 13px;border-radius:16px 16px 16px 4px;font-size:15px;background:var(--card);border:1px solid var(--line)}
+.msg.me{background:var(--brand);color:var(--on);border-color:var(--brand);margin-left:auto;border-radius:16px 16px 4px 16px}
+.msg small{display:block;font-size:11px;opacity:.7;margin-top:2px}
+.cform{display:flex;gap:6px;margin-top:8px;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--bg);padding:6px 0}
+@media(min-width:900px){.cform{bottom:0}}
+
+/* deal */
+.stg{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;background:var(--card)}
+.stg>b{font-size:18px;color:var(--brand)}
+.stg small{display:block;color:var(--mut);font-size:13px}
+.stg.done{border-color:var(--ok)}
+.stars{display:flex;gap:4px}
+.stars button{border:1px solid var(--line);background:var(--card);border-radius:10px;width:46px;height:46px;font-size:22px;color:#C9A227}
+.stars button[aria-pressed=true]{background:#FFF3C4;border-color:#E3B520}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+
+/* bars */
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px;padding:5px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--pan);overflow:hidden}
+.bar i b{display:block;height:100%;background:var(--brand);border-radius:6px}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.scroll{overflow-x:auto}
+
+/* sheet */
+.ov{position:fixed;inset:0;z-index:50;background:rgb(6 20 22/.5);display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:88vh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px;max-height:80vh}}
+.shd{display:flex;align-items:center;gap:8px;padding:14px 16px 8px}
+.shd h2{font-size:20px;flex:1}
+.x{border:0;background:var(--pan);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--ink)}
+.shb{overflow-y:auto;padding:4px 16px 16px}
+.li{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;min-height:52px;text-align:left;font-size:15.5px;font-weight:550;color:var(--ink);padding:0 4px}
+.li small{color:var(--mut);font-weight:500;font-size:13px}
+.li[aria-pressed=true]{color:var(--brand);font-weight:750}
+.lang3{display:grid;gap:8px}
+.lang3 button{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:var(--card);border-radius:14px;min-height:56px;padding:0 16px;font-size:17px;font-weight:700;color:var(--ink)}
+.lang3 button[aria-pressed=true]{border-color:var(--brand);background:var(--tint)}
+
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0F2E30;color:#fff;padding:12px 16px;border-radius:14px;font-weight:600;z-index:60;border-left:5px solid var(--acc);width:max-content;max-width:92vw;font-size:14.5px}
+.toast[hidden]{display:none}
+@media(min-width:900px){.toast{bottom:24px}}
+.cmpbar{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:29;box-shadow:0 8px 20px rgb(0 0 0/.2)}
+@media(min-width:900px){.cmpbar{bottom:20px}}
+.demo{font-size:12.5px;color:var(--mut);text-align:center;padding:14px 16px 20px;border-top:1px solid var(--line);margin-top:10px}
+footer{background:var(--pan);border-top:1px solid var(--line)}
+footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;font-size:14px;color:var(--mut)}
+footer .logo{font-size:17px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13.5px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#home" aria-label="Obod.uy"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0B6E73"/><path d="M7 25V15.5L16 8l9 7.5V25h-6v-5.5a3 3 0 0 0-6 0V25z" fill="#fff"/><circle cx="16" cy="13.6" r="1.7" fill="#C8491F"/></svg><span>Obod<b>.uy</b></span></a>
+ <nav class="tnav" id="tnav" aria-label="Asosiy"></nav>
+ <button class="locb" id="locb" type="button"></button>
+ <div class="lsw" id="lsw" role="group" aria-label="Til / Язык / Language"><button data-lang="uz">UZ</button><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+</div></header>
+
+<main id="app"><p class="wrap page">Obod.uy…</p></main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<nav class="bnav" id="bnav" aria-label="Asosiy"></nav>
+<div class="ov" id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sht"><div class="shd"><h2 id="sht"></h2><button class="x" id="shx" type="button" aria-label="Yopish"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="shb" id="shb"></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="cmpb"></div>
+
+<script>
+{
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+check:'<path d="m5 12 5 5 9-10"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+shield:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+back:'<path d="M15 5 8 12l7 7"/>',
+chev:'<path d="m9 5 7 7-7 7"/>',
+cmp:'<path d="M8 4v16M16 4v16M4 8h8M12 16h8"/>',
+grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+arx:'<path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-5h4v5"/>',
+qur:'<path d="M3 21h18M6 21V8h6v13M12 12h6v9"/><path d="M6 8 9 3l3 5"/>',
+diz:'<path d="M4 18V11a3 3 0 0 1 6 0v1h4v-1a3 3 0 0 1 6 0v7z"/><path d="M6 18v3M18 18v3"/>',
+gis:'<rect x="3" y="5" width="8" height="4"/><rect x="13" y="5" width="8" height="4"/><rect x="7" y="11" width="10" height="4"/><rect x="3" y="17" width="8" height="4"/><rect x="13" y="17" width="8" height="4"/>',
+bet:'<path d="M4 17h12l4-6H8z"/><circle cx="7" cy="19" r="1.6"/><circle cx="15" cy="19" r="1.6"/><path d="M8 11 10 5h6"/>',
+pli:'<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M12 4v16M4 12h16"/>',
+san:'<path d="M5 9h8a3 3 0 0 1 3 3v8"/><path d="M5 6v6M19 20h-6"/><path d="M16 4v2"/>',
+ele:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+tom:'<path d="M2 13 12 5l10 8"/><path d="M5 11v9h14v-9"/>',
+pay:'<path d="m4 20 7-7M14 4l6 6-5 5-6-6z"/><path d="M3 14l2 1M6 17l1 2"/>',
+suv:'<path d="M4 15h10l3-6H7z"/><path d="M11 15v5M9 20h4"/>',
+dur:'<path d="M4 20 15 9M14 4l6 6-3 3-6-6z"/>'};
+const ic=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
+
+/* ================= geography: 14 regions ================= */
+const tm=a=>a.split(',').map(x=>x.trim()+' tumani');
+const sh=a=>a.split(',').map(x=>x.trim()+' shahri');
+const REG=[
+ {k:'tsh',n:'Toshkent shahri',c:null,d:tm("Bektemir,Chilonzor,Mirobod,Mirzo Ulug'bek,Olmazor,Sergeli,Shayxontohur,Uchtepa,Yakkasaroy,Yangihayot,Yashnobod,Yunusobod")},
+ {k:'tsv',n:'Toshkent viloyati',c:'Nurafshon shahri',d:[...sh("Nurafshon,Olmaliq,Angren,Bekobod,Chirchiq,Ohangaron,Yangiyo'l"),...tm("Bekobod,Bo'ka,Bo'stonliq,Chinoz,Qibray,Ohangaron,Oqqo'rg'on,Parkent,Piskent,Quyi Chirchiq,O'rta Chirchiq,Yuqori Chirchiq,Toshkent,Yangiyo'l,Zangiota")]},
+ {k:'and',n:'Andijon',c:'Andijon shahri',d:[...sh("Andijon,Xonobod"),...tm("Andijon,Asaka,Baliqchi,Bo'z,Buloqboshi,Izboskan,Jalaquduq,Xo'jaobod,Qo'rg'ontepa,Marhamat,Oltinko'l,Paxtaobod,Shahrixon,Ulug'nor")]},
+ {k:'fer',n:"Farg'ona",c:"Farg'ona shahri",d:[...sh("Farg'ona,Marg'ilon,Qo'qon,Quvasoy"),...tm("Oltiariq,Bag'dod,Beshariq,Buvayda,Dang'ara,Farg'ona,Furqat,Qo'shtepa,Quva,Rishton,So'x,Toshloq,Uchko'prik,O'zbekiston,Yozyovon")]},
+ {k:'nam',n:'Namangan',c:'Namangan shahri',d:[...sh("Namangan"),...tm("Davlatobod,Yangi Namangan,Namangan,Mingbuloq,Kosonsoy,Norin,Pop,To'raqo'rg'on,Uychi,Uchqo'rg'on,Chortoq,Chust,Yangiqo'rg'on")]},
+ {k:'sam',n:'Samarqand',c:'Samarqand shahri',d:[...sh("Samarqand,Kattaqo'rg'on"),...tm("Bulung'ur,Ishtixon,Jomboy,Kattaqo'rg'on,Qo'shrabot,Narpay,Nurobod,Oqdaryo,Paxtachi,Payariq,Pastdarg'om,Samarqand,Toyloq,Urgut")]},
+ {k:'bux',n:'Buxoro',c:'Buxoro shahri',d:[...sh("Buxoro,Kogon"),...tm("Olot,Buxoro,G'ijduvon,Jondor,Kogon,Qorako'l,Qorovulbozor,Peshku,Romitan,Shofirkon,Vobkent")]},
+ {k:'nav',n:'Navoiy',c:'Navoiy shahri',d:[...sh("Navoiy,Zarafshon,G'ozg'on"),...tm("Karmana,Konimex,Navbahor,Nurota,Qiziltepa,Tomdi,Uchquduq,Xatirchi")]},
+ {k:'qas',n:'Qashqadaryo',c:'Qarshi shahri',d:[...sh("Qarshi,Shahrisabz"),...tm("Chiroqchi,Dehqonobod,G'uzor,Qamashi,Qarshi,Kasbi,Kitob,Koson,Ko'kdala,Mirishkor,Muborak,Nishon,Shahrisabz,Yakkabog'")]},
+ {k:'sur',n:'Surxondaryo',c:'Termiz shahri',d:[...sh("Termiz"),...tm("Angor,Bandixon,Boysun,Denov,Jarqo'rg'on,Qiziriq,Qumqo'rg'on,Muzrabot,Oltinsoy,Sariosiyo,Sherobod,Sho'rchi,Termiz,Uzun")]},
+ {k:'jiz',n:'Jizzax',c:'Jizzax shahri',d:[...sh("Jizzax"),...tm("Arnasoy,Baxmal,Do'stlik,Forish,G'allaorol,Sharof Rashidov,Mirzacho'l,Paxtakor,Yangiobod,Zomin,Zafarobod,Zarbdor")]},
+ {k:'sir',n:'Sirdaryo',c:'Guliston shahri',d:[...sh("Guliston,Yangiyer,Shirin"),...tm("Oqoltin,Boyovut,Guliston,Xovos,Mirzaobod,Sayxunobod,Sardoba,Sirdaryo")]},
+ {k:'xor',n:'Xorazm',c:'Urganch shahri',d:[...sh("Urganch,Xiva"),...tm("Bog'ot,Gurlan,Xazorasp,Xiva,Xonqa,Qo'shko'pir,Shovot,Urganch,Yangiariq,Yangibozor,Tuproqqal'a")]},
+ {k:'qqr',n:"Qoraqalpog'iston",c:'Nukus shahri',d:[...sh("Nukus,Taxiatosh"),...tm("Amudaryo,Beruniy,Bo'zatov,Chimboy,Ellikqal'a,Kegeyli,Mo'ynoq,Nukus,Qanliko'l,Qo'ng'irot,Qorao'zak,Shumanay,Taxtako'pir,To'rtko'l,Xo'jayli")]}];
+const RG=Object.fromEntries(REG.map(r=>[r.k,r]));
+const NDIST=REG.reduce((a,r)=>a+r.d.length,0);
+const shortD=d=>d.replace(/ (tumani|shahri)$/,'');
+
+/* ================= i18n ================= */
+const CATK=['arx','qur','diz','gis','bet','suv','pli','san','ele','tom','pay','dur'];
+const FIRM=['arx','qur','diz'];
+const L={
+uz:{nav_home:'Bosh sahifa',nav_search:'Qidiruv',nav_post:"E'lon",nav_chats:'Chatlar',nav_me:'Kabinet',
+cat:{arx:'Arxitektor, loyiha',qur:'Qurilish firmasi',diz:'Interyer dizayner',gis:"G'isht teruvchi",bet:'Betonchi',suv:'Suvoqchi',pli:'Plitkachi',san:'Santexnik',ele:'Elektrik',tom:'Tom yopuvchi',pay:'Payvandchi',dur:'Duradgor'},
+hero_t:"Uy qurish va ta'mir uchun tekshirilgan ustalar",hero_s:"O'zbekistonning 14 hududi va {n} ta tuman va shahri. Avval o'z tumaningizdagi ijrochilar chiqadi.",
+search_ph:'Kim kerak? Masalan: plitkachi, loyiha',find:'Topish',st_pro:'ijrochi',st_cert:'sertifikatli',st_dist:'tuman va shahar',
+cats_t:'Kim kerak?',near_t:'Yaqin atrofdagi eng yuqori ball',all:'Hammasi',
+how_t:'Qanday ishlaydi',how:[['Hududni tanlang','Avval tumaningiz, keyin viloyat markazi va viloyatning boshqa tumanlari ustalari chiqadi.'],['Solishtiring va oching',"Ball, portfolio va sharhlar bepul. Ism, raqam va chat kerakli yo'nalish uchun 5 kunlik kirishdan keyin ochiladi."],["Bosqichli to'lov","30 / 30 / 40: pul har bosqich qabul qilingachgina ijrochiga o'tadi."]],
+join_t:'Siz ustamisiz yoki firma?',join_s:"Bepul ro'yxatdan o'ting, imtihondan o'tib rangli sertifikat belgisini oling va buyurtmalar oling.",join_b:"Usta bo'lib qo'shilish",
+reg_t:'Hududlar',reg_s:"Har bir viloyatda nechta ijrochi bor",
+only_cert:'Faqat sertifikatli',sort_near:'Yaqinlik',sort_score:'Ball',sort_rate:'Reyting',sort_exp:'Tajriba',
+tier:['Sizning tumaningizda','Viloyat markazida','Viloyatning boshqa tuman va shaharlarida',"Respublika bo'ylab ishlaydigan firmalar"],
+found:'{n} ta ijrochi',none:"Bu yerda hali ijrochi yo'q. E'lon bering: takliflar o'zi keladi.",post_b:"E'lon berish",
+lvl:['Oltin','Kumush','Bronza','Sertifikatsiz'],yrs:'{n} yil',jobs:'{n} ta ish',pts:'ball',rv:'{n} sharh',
+neg:'Kelishiladi',u_m2:"1 m² {a} so'mdan",u_prj:"Loyiha {a} so'mdan",u_pt:"Nuqta {a} so'mdan",u_call:"Chaqiruv {a} so'm",mln:'mln',k:'ming',sum:"so'm",
+p_exp:'Tajriba',p_jobs:'Bajarilgan ishlar',p_price:'Narx',p_lic:'Litsenziya',p_area:'Ish hududi',p_resp:'Javob vaqti',resp:'~{n} daqiqa',p_id:'Shaxs',id_ok:'MyID orqali tasdiqlangan',id_no:'Hali tasdiqlanmagan',
+lic_y:'Bor, tekshirilgan',lic_n:"Yo'q",lic_na:'Ustaga talab qilinmaydi',nat:"Butun O'zbekiston",
+pf_t:'Portfolio',pf:['Oldin / keyin','Jarayon','Topshirilgan obyekt'],rv_t:'Sharhlar',sample:"Namuna ma'lumot: ijrochilar, rasmlar va sharhlar ilovani ko'rsatish uchun o'ylab topilgan.",
+b_chat:'Yozish',b_meet:'Uchrashuv',b_deal:'Shartnoma tuzish',b_fav:'Saqlash',b_faved:'Saqlangan',b_cmp:'Solishtirish',b_cmpd:'Solishtirishda',
+lock:'Telefon raqam shartnoma imzolangach ochiladi',meet_t:'Uchrashuv kunini tanlang',meet_ok:'✓ {d} kuni uchrashuv belgilandi ({w})',w_office:'firma ofisida',w_site:'obyektingizda',
+cert_why:"Sertifikat: nazariy test 30 + amaliy imtihon 40 + portfolio 15 + mijozlar bahosi 15 = 100 ball. 60+ Bronza, 75+ Kumush, 90+ Oltin.",
+chat_ph:'Xabar yozing',send:'Yuborish',hello:'Assalomu alaykum! Qanday ish kerak?',reps:["Rahmat, tushundim. Obyektni ko'rib, aniq narx aytaman. Qaysi kun qulay?","Bo'ladi. Taxminiy muddat va narxni ertaga yozib yuboraman.","Albatta. Avval qilgan ishlarimni portfolioda ko'rishingiz mumkin."],
+chats_t:'Chatlar',chats_e:"Hali suhbat yo'q. Ijrochi profilida «Yozish» tugmasini bosing.",
+deal_t:'Shartnoma',deal_amt:"Shartnoma summasi, so'm",deal_go:'Imzolash (MyID, demo)',deal_note:"Pul kartangizda bloklanadi va bosqich qabul qilingachgina ijrochiga o'tadi.",stg:['Boshlash','Asosiy ish','Yakun'],sts:['Kutilmoqda',"Pul kartada bloklangan","✓ Ijrochiga o'tdi"],b_lock:"Pulni bloklash",b_acc:'Qabul qilish',phone:'Ijrochi raqami ochildi: +998 9• ••• •• •• (demo)',photo_t:'Bosqich foto-hisoboti',photo_b:"Rasm qo'shish",rate_t:'Ishni baholang',rated:"✓ Baho qo'yildi. Ijrochining reytingiga qo'shildi.",deals_t:'Shartnomalarim',deals_e:"Hali shartnoma yo'q.",deal_done:'Barcha bosqichlar yopildi',
+post_t:"E'lon berish",post_s:"Ish haqida yozing: hududingizdagi sertifikatli ijrochilar taklif yuboradi.",f_cat:'Kim kerak?',f_title:'Qisqacha nima ish',f_title_ph:'Masalan: 2 qavatli uy loyihasi',f_when:'Qachon?',when:['Shoshilinch','Shu oy','Keyinroq'],f_bud:'Byudjet',bud:['5 mln gacha','5–50 mln','50 mln dan ortiq'],f_txt:'Batafsil (ixtiyoriy)',f_txt_ph:"Maydon, qavatlar, material, manzil…",f_loc:'Hudud',post_go:"E'lonni joylash",ads_t:"Mening e'lonlarim",ads_e:"Hali e'lon yo'q.",offers:'Takliflar',o_pick:'Tanlash',o_picked:'✓ Tanlandi',posted:"E'lon joylandi: {n} ta ijrochi taklif yubordi",o_price:'Taklif narxi',need_title:"Qisqacha nima ish ekanini yozing",
+jn_t:"Usta yoki firma bo'lib qo'shilish",jn_s:"Ro'yxatdan o'tish bepul. Profilingiz darrov mijozlarga ko'rinadi.",f_phone:'Telefon raqam',get_code:'SMS kod olish',code_sent:'Kod yuborildi. Demo: istalgan 4 raqamni kiriting.',f_code:'SMS kod',f_name:'Ism yoki firma nomi',f_name_ph:"Masalan: Akmal Yo'ldoshev",f_kasb:'Kasb',f_vil:'Viloyat',f_tums:'Ishlaydigan tuman va shaharlar',f_exp:'Tajriba, yil',f_price:"Narx, so'm (ixtiyoriy)",f_unit:"O'lchov",units:{m2:'1 m² uchun',prj:'Loyiha uchun',pt:'Nuqta uchun',call:'Chaqiruv uchun'},jn_go:"Ro'yxatdan o'tish",joined:"Qo'shildingiz! Profilingiz kulrang ko'rinadi, imtihondan so'ng rangli bo'ladi.",need_tum:'Kamida bitta tumanni tanlang',need_code:'SMS kodni kiriting (4 raqam)',pick_all:'Hammasini belgilash',exam_t:'Sertifikat imtihoni',exam_b:'Imtihonga yozilish',exam_ok:'✓ Imtihonga yozildingiz: hududiy markaz siz bilan bog\'lanadi (demo)',mine:'Bu sizning profilingiz',
+me_t:'Kabinet',my_loc:'Hududim',lang:'Til',favs:'Saqlanganlar',favs_e:"Hali saqlanganlar yo'q.",my_pro:'Mening usta profilim',adm:'Boshqaruv paneli',reset:"Demo ma'lumotlarni tozalash",reset_ok:'Tozalandi',change:"O'zgartirish",
+adm_t:'Boshqaruv paneli',adm_s:"Platforma egasi uchun: baza qanchalik to'lganini ko'rish va ustalarni qo'shish.",col_reg:'Hudud',col_all:'Ijrochi',col_cert:'Sertifikatli',cov:'Tumanlar qamrovi',cov_s:"Kamida bitta ijrochisi bor tuman va shaharlar ulushi",add_t:"Markaz agenti ustani qo'shadi",consent:"Usta bazaga qo'shilishiga SMS orqali rozilik berdi",add_go:"Bazaga qo'shish",added:"Bazaga qo'shildi",tar_t:'Ustalar uchun tariflar',tar:[['Start','Bepul','5 ta faol ish'],['Pro',"79 000 so'm/oy","30 ta ish, TOP'da"],['Pro+',"149 000 so'm/oy","100 ta ish, 3× TOP"]],
+loc_t:'Hududni tanlang',loc_s:'Tuman yoki shahar nomini yozing',back:'Viloyatlar',lang_t:'Tilni tanlang',start_t:'Xush kelibsiz!',
+cmp_t:'Solishtirish',cmp_e:"Kamida 2 ta ijrochini qo'shing: profil sahifasida «Solishtirish» tugmasi.",cmp_bar:'Solishtirish ({n})',cmp_max:'3 tagacha solishtirish mumkin',cmp_clr:'Tozalash',
+fav_add:'Saqlanganlarga qo\'shildi',fav_rm:"Saqlanganlardan olib tashlandi",dist_area:'Hudud',
+foot:"Obod.uy: uy qurish va ta'mir uchun ijrochilar platformasi. Ilova namunasi.",
+q_none:'«{q}» bo\'yicha toifa topilmadi, ism bo\'yicha qidirildi'},
+ru:{nav_home:'Главная',nav_search:'Поиск',nav_post:'Заявка',nav_chats:'Чаты',nav_me:'Кабинет',
+cat:{arx:'Архитектор, проект',qur:'Строительная фирма',diz:'Дизайнер интерьера',gis:'Каменщик',bet:'Бетонщик',suv:'Штукатур',pli:'Плиточник',san:'Сантехник',ele:'Электрик',tom:'Кровельщик',pay:'Сварщик',dur:'Плотник'},
+hero_t:'Проверенные мастера для стройки и ремонта дома',hero_s:'14 регионов Узбекистана и {n} районов и городов. Сначала показываем исполнителей из вашего района.',
+search_ph:'Кто нужен? Например: плиточник, проект',find:'Найти',st_pro:'исполнителей',st_cert:'с сертификатом',st_dist:'районов и городов',
+cats_t:'Кто нужен?',near_t:'Лучшие рядом с вами',all:'Все',
+how_t:'Как это работает',how:[['Выберите район','Сначала мастера вашего района, затем областного центра и других районов области.'],['Сравните и откройте','Баллы, портфолио и отзывы бесплатно. Имя, телефон и чат открываются после 5-дневного доступа к нужному направлению.'],['Оплата по этапам','30 / 30 / 40: деньги переходят исполнителю только после приёмки этапа.']],
+join_t:'Вы мастер или фирма?',join_s:'Регистрация бесплатная. Сдайте экзамен, получите цветной знак сертификата и заказы.',join_b:'Стать исполнителем',
+reg_t:'Регионы',reg_s:'Сколько исполнителей в каждом регионе',
+only_cert:'Только с сертификатом',sort_near:'Близость',sort_score:'Баллы',sort_rate:'Рейтинг',sort_exp:'Опыт',
+tier:['В вашем районе','В областном центре','В других районах и городах области','Фирмы, работающие по всей стране'],
+found:'Исполнителей: {n}',none:'Здесь пока нет исполнителей. Оставьте заявку: предложения придут сами.',post_b:'Оставить заявку',
+lvl:['Золото','Серебро','Бронза','Без сертификата'],yrs:'{n} лет',jobs:'{n} работ',pts:'баллов',rv:'{n} отзывов',
+neg:'Договорная',u_m2:'от {a} сум за м²',u_prj:'Проект от {a} сум',u_pt:'Точка от {a} сум',u_call:'Вызов {a} сум',mln:'млн',k:'тыс.',sum:'сум',
+p_exp:'Опыт',p_jobs:'Выполнено работ',p_price:'Цена',p_lic:'Лицензия',p_area:'Где работает',p_resp:'Время ответа',resp:'~{n} мин',p_id:'Личность',id_ok:'Подтверждена через MyID',id_no:'Ещё не подтверждена',
+lic_y:'Есть, проверена',lic_n:'Нет',lic_na:'Мастеру не требуется',nat:'Весь Узбекистан',
+pf_t:'Портфолио',pf:['До / после','Процесс','Сданный объект'],rv_t:'Отзывы',sample:'Демо-данные: исполнители, фото и отзывы придуманы для показа приложения.',
+b_chat:'Написать',b_meet:'Встреча',b_deal:'Заключить договор',b_fav:'Сохранить',b_faved:'Сохранено',b_cmp:'Сравнить',b_cmpd:'В сравнении',
+lock:'Телефон откроется после подписания договора',meet_t:'Выберите день встречи',meet_ok:'✓ Встреча назначена на {d} ({w})',w_office:'в офисе фирмы',w_site:'на вашем объекте',
+cert_why:'Сертификат: тест 30 + практический экзамен 40 + портфолио 15 + оценки клиентов 15 = 100 баллов. 60+ Бронза, 75+ Серебро, 90+ Золото.',
+chat_ph:'Напишите сообщение',send:'Отправить',hello:'Здравствуйте! Какая работа нужна?',reps:['Спасибо, понял. Посмотрю объект и назову точную цену. Какой день удобен?','Хорошо. Завтра пришлю примерные сроки и цену.','Конечно. Мои прошлые работы есть в портфолио.'],
+chats_t:'Чаты',chats_e:'Пока нет переписки. Нажмите «Написать» в профиле исполнителя.',
+deal_t:'Договор',deal_amt:'Сумма договора, сум',deal_go:'Подписать (MyID, демо)',deal_note:'Деньги блокируются на вашей карте и переходят исполнителю только после приёмки этапа.',stg:['Начало','Основная работа','Завершение'],sts:['Ожидает','Деньги заблокированы на карте','✓ Переведено исполнителю'],b_lock:'Заблокировать',b_acc:'Принять',phone:'Телефон исполнителя открыт: +998 9• ••• •• •• (демо)',photo_t:'Фотоотчёт этапа',photo_b:'Добавить фото',rate_t:'Оцените работу',rated:'✓ Оценка поставлена и учтена в рейтинге.',deals_t:'Мои договоры',deals_e:'Договоров пока нет.',deal_done:'Все этапы закрыты',
+post_t:'Оставить заявку',post_s:'Опишите работу: сертифицированные исполнители вашего района пришлют предложения.',f_cat:'Кто нужен?',f_title:'Кратко, что за работа',f_title_ph:'Например: проект двухэтажного дома',f_when:'Когда?',when:['Срочно','В этом месяце','Позже'],f_bud:'Бюджет',bud:['до 5 млн','5–50 млн','более 50 млн'],f_txt:'Подробно (необязательно)',f_txt_ph:'Площадь, этажи, материал, адрес…',f_loc:'Район',post_go:'Разместить заявку',ads_t:'Мои заявки',ads_e:'Заявок пока нет.',offers:'Предложения',o_pick:'Выбрать',o_picked:'✓ Выбран',posted:'Заявка размещена: предложений {n}',o_price:'Цена предложения',need_title:'Кратко опишите работу',
+jn_t:'Регистрация мастера или фирмы',jn_s:'Регистрация бесплатная. Профиль сразу виден клиентам.',f_phone:'Телефон',get_code:'Получить SMS',code_sent:'Код отправлен. Демо: введите любые 4 цифры.',f_code:'SMS-код',f_name:'Имя или название фирмы',f_name_ph:'Например: Акмал Юлдашев',f_kasb:'Профессия',f_vil:'Регион',f_tums:'Районы и города работы',f_exp:'Опыт, лет',f_price:'Цена, сум (необязательно)',f_unit:'Единица',units:{m2:'за 1 м²',prj:'за проект',pt:'за точку',call:'за вызов'},jn_go:'Зарегистрироваться',joined:'Готово! Профиль виден серым, после экзамена станет цветным.',need_tum:'Выберите хотя бы один район',need_code:'Введите SMS-код (4 цифры)',pick_all:'Выбрать все',exam_t:'Экзамен на сертификат',exam_b:'Записаться на экзамен',exam_ok:'✓ Вы записаны: региональный центр свяжется с вами (демо)',mine:'Это ваш профиль',
+me_t:'Кабинет',my_loc:'Мой район',lang:'Язык',favs:'Сохранённые',favs_e:'Пока ничего не сохранено.',my_pro:'Мой профиль мастера',adm:'Панель управления',reset:'Очистить демо-данные',reset_ok:'Очищено',change:'Изменить',
+adm_t:'Панель управления',adm_s:'Для владельца платформы: насколько заполнена база и добавление мастеров.',col_reg:'Регион',col_all:'Исполнители',col_cert:'С сертификатом',cov:'Покрытие районов',cov_s:'Доля районов и городов, где есть хотя бы один исполнитель',add_t:'Агент центра добавляет мастера',consent:'Мастер дал согласие по SMS на добавление в базу',add_go:'Добавить в базу',added:'Добавлено в базу',tar_t:'Тарифы для мастеров',tar:[['Start','Бесплатно','5 активных работ'],['Pro','79 000 сум/мес','30 работ, в ТОПе'],['Pro+','149 000 сум/мес','100 работ, 3× ТОП']],
+loc_t:'Выберите район',loc_s:'Введите название района или города',back:'Регионы',lang_t:'Выберите язык',start_t:'Добро пожаловать!',
+cmp_t:'Сравнение',cmp_e:'Добавьте минимум 2 исполнителя: кнопка «Сравнить» в профиле.',cmp_bar:'Сравнить ({n})',cmp_max:'Можно сравнить до 3',cmp_clr:'Очистить',
+fav_add:'Добавлено в сохранённые',fav_rm:'Удалено из сохранённых',dist_area:'Район',
+foot:'Obod.uy: платформа исполнителей для стройки и ремонта. Демо-версия приложения.',
+q_none:'Категория по «{q}» не найдена, искали по имени'},
+en:{nav_home:'Home',nav_search:'Search',nav_post:'Request',nav_chats:'Chats',nav_me:'Account',
+cat:{arx:'Architect, design',qur:'Construction company',diz:'Interior designer',gis:'Bricklayer',bet:'Concrete worker',suv:'Plasterer',pli:'Tiler',san:'Plumber',ele:'Electrician',tom:'Roofer',pay:'Welder',dur:'Carpenter'},
+hero_t:'Verified builders for building and renovating your home',hero_s:'All 14 regions of Uzbekistan, {n} districts and cities. Contractors from your own district come first.',
+search_ph:'Who do you need? e.g. tiler, design',find:'Find',st_pro:'contractors',st_cert:'certified',st_dist:'districts and cities',
+cats_t:'Who do you need?',near_t:'Top rated near you',all:'All',
+how_t:'How it works',how:[['Pick your district','Your district first, then the regional centre, then the rest of the region.'],['Compare and unlock','Scores, portfolios and reviews are free. Names, numbers and chat open with 5-day access to the trade you need.'],['Pay in stages','30 / 30 / 40: money reaches the contractor only after you accept each stage.']],
+join_t:'Are you a builder or a firm?',join_s:'Sign up for free, pass the exam to earn a coloured certificate badge, and get orders.',join_b:'Join as a contractor',
+reg_t:'Regions',reg_s:'How many contractors each region has',
+only_cert:'Certified only',sort_near:'Nearest',sort_score:'Score',sort_rate:'Rating',sort_exp:'Experience',
+tier:['In your district','In the regional centre','Elsewhere in the region','Firms working nationwide'],
+found:'{n} contractors',none:'No contractors here yet. Post a request and offers will come to you.',post_b:'Post a request',
+lvl:['Gold','Silver','Bronze','Not certified'],yrs:'{n} yrs',jobs:'{n} jobs',pts:'pts',rv:'{n} reviews',
+neg:'Negotiable',u_m2:'from {a} UZS per m²',u_prj:'Design from {a} UZS',u_pt:'From {a} UZS per point',u_call:'Call-out {a} UZS',mln:'M',k:'K',sum:'UZS',
+p_exp:'Experience',p_jobs:'Jobs done',p_price:'Price',p_lic:'Licence',p_area:'Works in',p_resp:'Reply time',resp:'~{n} min',p_id:'Identity',id_ok:'Verified with MyID',id_no:'Not verified yet',
+lic_y:'Yes, checked',lic_n:'No',lic_na:'Not required for tradespeople',nat:'All of Uzbekistan',
+pf_t:'Portfolio',pf:['Before / after','In progress','Handed over'],rv_t:'Reviews',sample:'Sample data: contractors, images and reviews are made up to show the app.',
+b_chat:'Message',b_meet:'Meeting',b_deal:'Make a contract',b_fav:'Save',b_faved:'Saved',b_cmp:'Compare',b_cmpd:'Comparing',
+lock:'The phone number opens once the contract is signed',meet_t:'Choose a meeting day',meet_ok:'✓ Meeting booked for {d} ({w})',w_office:'at the firm’s office',w_site:'at your site',
+cert_why:'Certificate: theory test 30 + practical exam 40 + portfolio 15 + client ratings 15 = 100 points. 60+ Bronze, 75+ Silver, 90+ Gold.',
+chat_ph:'Write a message',send:'Send',hello:'Hello! What work do you need?',reps:['Thanks, got it. I will look at the site and give an exact price. Which day suits you?','Sure. I will send an estimated time and price tomorrow.','Of course. You can see my past work in the portfolio.'],
+chats_t:'Chats',chats_e:'No conversations yet. Tap “Message” on a contractor’s profile.',
+deal_t:'Contract',deal_amt:'Contract amount, UZS',deal_go:'Sign (MyID, demo)',deal_note:'Money is held on your card and reaches the contractor only after you accept the stage.',stg:['Start','Main work','Completion'],sts:['Waiting','Held on your card','✓ Paid to contractor'],b_lock:'Hold money',b_acc:'Accept',phone:'Contractor’s phone is now visible: +998 9• ••• •• •• (demo)',photo_t:'Stage photo report',photo_b:'Add photo',rate_t:'Rate the work',rated:'✓ Rated. Added to the contractor’s rating.',deals_t:'My contracts',deals_e:'No contracts yet.',deal_done:'All stages closed',
+post_t:'Post a request',post_s:'Describe the job: certified contractors in your area will send offers.',f_cat:'Who do you need?',f_title:'The job in a few words',f_title_ph:'e.g. design for a two-storey house',f_when:'When?',when:['Urgent','This month','Later'],f_bud:'Budget',bud:['up to 5M','5–50M','over 50M'],f_txt:'Details (optional)',f_txt_ph:'Area, floors, material, address…',f_loc:'District',post_go:'Post request',ads_t:'My requests',ads_e:'No requests yet.',offers:'Offers',o_pick:'Choose',o_picked:'✓ Chosen',posted:'Request posted: {n} offers received',o_price:'Offered price',need_title:'Describe the job in a few words',
+jn_t:'Join as a contractor or firm',jn_s:'Sign-up is free. Your profile is visible to clients right away.',f_phone:'Phone number',get_code:'Get SMS code',code_sent:'Code sent. Demo: enter any 4 digits.',f_code:'SMS code',f_name:'Name or company name',f_name_ph:'e.g. Akmal Yoldoshev',f_kasb:'Trade',f_vil:'Region',f_tums:'Districts and cities you work in',f_exp:'Experience, years',f_price:'Price, UZS (optional)',f_unit:'Unit',units:{m2:'per m²',prj:'per design',pt:'per point',call:'per call-out'},jn_go:'Sign up',joined:'Done! Your profile shows in grey and turns colour after the exam.',need_tum:'Pick at least one district',need_code:'Enter the SMS code (4 digits)',pick_all:'Select all',exam_t:'Certificate exam',exam_b:'Book the exam',exam_ok:'✓ Booked: the regional centre will contact you (demo)',mine:'This is your profile',
+me_t:'Account',my_loc:'My district',lang:'Language',favs:'Saved',favs_e:'Nothing saved yet.',my_pro:'My contractor profile',adm:'Admin panel',reset:'Clear demo data',reset_ok:'Cleared',change:'Change',
+adm_t:'Admin panel',adm_s:'For the platform owner: how full the database is, and adding contractors.',col_reg:'Region',col_all:'Contractors',col_cert:'Certified',cov:'District coverage',cov_s:'Share of districts and cities with at least one contractor',add_t:'A centre agent adds a contractor',consent:'The contractor agreed by SMS to be added',add_go:'Add to database',added:'Added to database',tar_t:'Plans for contractors',tar:[['Start','Free','5 active jobs'],['Pro','79,000 UZS/mo','30 jobs, in TOP'],['Pro+','149,000 UZS/mo','100 jobs, 3× TOP']],
+loc_t:'Choose your district',loc_s:'Type a district or city name',back:'Regions',lang_t:'Choose language',start_t:'Welcome!',
+cmp_t:'Compare',cmp_e:'Add at least 2 contractors with the “Compare” button on their profile.',cmp_bar:'Compare ({n})',cmp_max:'You can compare up to 3',cmp_clr:'Clear',
+fav_add:'Added to saved',fav_rm:'Removed from saved',dist_area:'District',
+foot:'Obod.uy: a platform of contractors for building and renovation. App demo.',
+q_none:'No trade found for “{q}”, searched by name'}};
+let LANG='uz';
+Object.assign(L.uz,{ph_b:"Raqamni ko'rish",ph_open:'Raqam ochildi',ph_demo:'demo raqam',ph_free:"Shartnoma tuzsangiz raqam bepul ochiladi",ph_ref:"Raqam 24 soat ichida javob bermasa, pul qaytariladi",ph_refb:"Raqam ishlamadi: pulni qaytarish",ph_refok:"1 ta ochish balansingizga qaytarildi",
+pay_t:'Raqamni ochish',pay_s:"Bozorni ko'rish, ball, portfolio, chat va e'lon bepul. To'lov faqat telefon raqamni ochish uchun.",pk:[['1 ta raqam',9000,''],['3 ta raqam',19000,'−30%'],['10 ta raqam',49000,'−46%']],pay_m:"To'lov usuli",pay_go:"{p} so'm to'lash",pay_ok:"To'lov qabul qilindi, raqam ochildi",pay_note:"Demo: haqiqiy pul yechilmaydi. Ishga tushganda Click / Payme orqali ulanadi.",use_cr:"Balansdan ochish (qoldi: {n} ta)",
+pr_t:'Narxlar va foizlar',pr_s:"Kim nima uchun qancha to'laydi",pr_h:['Kim','Nima uchun','Narx'],pr:[['Mijoz',"Bozorni ko'rish, qidiruv, chat, e'lon",'Bepul'],['Mijoz','Bitta raqamni ochish',"9 000 so'm"],['Mijoz','3 ta / 10 ta raqam paketi',"19 000 / 49 000 so'm"],['Mijoz','Xavfsiz shartnoma (30/30/40)','0%, raqam bepul'],['Ijrochi','Shartnomadan komissiya','5%'],['Ijrochi','Tarif: Start / Pro / Pro+',"0 / 79 000 / 149 000 so'm"]],
+pr_why:"Mijoz avval bozorni bepul ko'radi va ishonch hosil qiladi. Pul faqat aniq ijrochi tanlanganda olinadi, raqam ishlamasa qaytariladi. Shartnoma orqali ishlaganda raqam bepul: bu firibgarlikdan himoyalangan yo'lga undaydi.",
+comm:"Platforma komissiyasi (ijrochidan, 5%)",comm_c:"Siz uchun qo'shimcha to'lov yo'q",bal_t:'Raqam ochish balansi',bal:'{n} ta',opened_t:'Ochilgan raqamlar',buy:'Paket olish',
+rev_t:'Daromad taxmini: 1 viloyat, 1 oy',rev:[['2 000 ta raqam ochish × ~7 000',"14 mln so'm"],["150 ta shartnoma × 20 mln × 5%","150 mln so'm"],["120 ta Pro tarif × 79 000","9,5 mln so'm"]],rev_tot:"Jami ~173,5 mln so'm",rev_n:"Bu taxmin: sinov davrida haqiqiy raqamlar bilan aniqlanadi."});
+Object.assign(L.ru,{ph_b:'Показать номер',ph_open:'Номер открыт',ph_demo:'демо-номер',ph_free:'При заключении договора номер открывается бесплатно',ph_ref:'Если номер не ответит в течение 24 часов, деньги вернутся',ph_refb:'Номер не отвечает: вернуть деньги',ph_refok:'1 открытие возвращено на баланс',
+pay_t:'Открыть номер',pay_s:'Просмотр рынка, баллы, портфолио, чат и заявки бесплатны. Оплата только за открытие номера телефона.',pk:[['1 номер',9000,''],['3 номера',19000,'−30%'],['10 номеров',49000,'−46%']],pay_m:'Способ оплаты',pay_go:'Оплатить {p} сум',pay_ok:'Оплата принята, номер открыт',pay_note:'Демо: реальные деньги не списываются. При запуске подключается Click / Payme.',use_cr:'Открыть с баланса (осталось: {n})',
+pr_t:'Цены и проценты',pr_s:'Кто, за что и сколько платит',pr_h:['Кто','За что','Цена'],pr:[['Клиент','Просмотр рынка, поиск, чат, заявки','Бесплатно'],['Клиент','Открыть один номер','9 000 сум'],['Клиент','Пакет 3 / 10 номеров','19 000 / 49 000 сум'],['Клиент','Безопасный договор (30/30/40)','0%, номер бесплатно'],['Исполнитель','Комиссия с договора','5%'],['Исполнитель','Тариф Start / Pro / Pro+','0 / 79 000 / 149 000 сум']],
+pr_why:'Клиент сначала бесплатно смотрит рынок и убеждается в надёжности. Деньги берутся только когда выбран конкретный исполнитель, а если номер не работает, возвращаются. При работе через договор номер бесплатен: это ведёт к защищённому от мошенников пути.',
+comm:'Комиссия платформы (с исполнителя, 5%)',comm_c:'Для вас без доплат',bal_t:'Баланс открытий номеров',bal:'{n}',opened_t:'Открытые номера',buy:'Купить пакет',
+rev_t:'Оценка дохода: 1 регион, 1 месяц',rev:[['2 000 открытий × ~7 000','14 млн сум'],['150 договоров × 20 млн × 5%','150 млн сум'],['120 тарифов Pro × 79 000','9,5 млн сум']],rev_tot:'Итого ~173,5 млн сум',rev_n:'Это оценка: уточняется реальными цифрами на пилоте.'});
+Object.assign(L.en,{ph_b:'Show number',ph_open:'Number unlocked',ph_demo:'demo number',ph_free:'Sign a contract and the number opens for free',ph_ref:'If the number does not answer within 24 hours, you get a refund',ph_refb:'Number not working: refund',ph_refok:'1 unlock returned to your balance',
+pay_t:'Unlock the number',pay_s:'Browsing, scores, portfolios, chat and requests are free. You pay only to unlock a phone number.',pk:[['1 number',9000,''],['3 numbers',19000,'−30%'],['10 numbers',49000,'−46%']],pay_m:'Payment method',pay_go:'Pay {p} UZS',pay_ok:'Payment received, number unlocked',pay_note:'Demo: no real money is charged. At launch it connects to Click / Payme.',use_cr:'Unlock from balance ({n} left)',
+pr_t:'Prices and fees',pr_s:'Who pays what, and for what',pr_h:['Who','For','Price'],pr:[['Client','Browsing, search, chat, requests','Free'],['Client','Unlock one number','9,000 UZS'],['Client','Pack of 3 / 10 numbers','19,000 / 49,000 UZS'],['Client','Safe contract (30/30/40)','0%, number free'],['Contractor','Commission on contracts','5%'],['Contractor','Plan Start / Pro / Pro+','0 / 79,000 / 149,000 UZS']],
+pr_why:'Clients browse for free first and build trust. Money is taken only when a specific contractor is chosen, and refunded if the number does not work. Working through a contract makes the number free, which steers people to the fraud-protected path.',
+comm:'Platform commission (paid by contractor, 5%)',comm_c:'No extra charge for you',bal_t:'Number unlock balance',bal:'{n}',opened_t:'Unlocked numbers',buy:'Buy a pack',
+rev_t:'Revenue estimate: 1 region, 1 month',rev:[['2,000 unlocks × ~7,000','14M UZS'],['150 contracts × 20M × 5%','150M UZS'],['120 Pro plans × 79,000','9.5M UZS']],rev_tot:'Total ~173.5M UZS',rev_n:'An estimate: to be checked with real figures in a pilot.'});
+const PP={qur:59000,arx:49000,diz:39000,gis:25000,bet:25000,tom:25000,suv:19000,pli:19000,dur:19000,pay:15000,san:15000,ele:15000};
+const PPL=c=>PP[c]>=39000?0:PP[c]>=25000?1:2;
+Object.assign(L.uz,{pass_t:'5 kunlik kirish',pass_s:"To'lovdan keyin 5 kun davomida shu yo'nalishdagi barcha ijrochilarning to'liq ismi, telefon raqami, chat, uchrashuv va shartnoma ochiladi.",pass_b:'{c}: 5 kun · {p}',pass_need:"Ism, raqam va chat «{c}» yo'nalishiga 5 kunlik kirishdan keyin ochiladi",pass_left:'Kirish ochiq: yana {d} kun {h} soat',pass_cnt:'Viloyatingizda bu yo\'nalishda {n} ta ijrochi bor',pass_zero:"Viloyatingizda bu yo'nalishda hali ijrochi yo'q, shuning uchun to'lov olinmaydi. E'lon bering: ijrochi qo'shilsa xabar beramiz.",pass_go:"{p} so'm to'lash",pass_ok:"To'lov qabul qilindi: 5 kun ochiq",passes_t:'Faol kirishlar',passes_e:"Faol kirish yo'q.",pass_free:"Bepul: ball, portfolio, sharhlar va tajriba",pass_ex:'Muddati tugagan',
+pr_t:'Narxlar va foizlar',pr_s:"Mijoz faqat kerakli yo'nalish uchun 5 kunga to'laydi",pr_h:["Yo'nalish","5 kunlik kirish","Daraja"],lvlp:['Katta summali ish','O\'rta ish','Kichik, tez ish'],pr2:[['Bozorni ko\'rish: ball, portfolio, sharhlar','Bepul'],['Xavfsiz shartnoma (30/30/40), mijozga','0%'],['Ijrochidan shartnoma komissiyasi','5%'],['Ijrochi tarifi: Start / Pro / Pro+',"0 / 79 000 / 149 000 so'm"]],
+pr_why:"Narx yo'nalishdagi ish summasiga qarab: uy qurish yoki loyiha uchun firma tanlash katta qaror, elektrik yoki santexnik esa kichik va tez ish. 5 kun ichida mijoz bir nechta ijrochi bilan gaplashib, solishtirib, tanlashga ulguradi.",
+rev:[['1 500 ta 5 kunlik kirish × ~28 000',"42 mln so'm"],["150 ta shartnoma × 20 mln × 5%","150 mln so'm"],["120 ta Pro tarif × 79 000","9,5 mln so'm"]],rev_tot:"Jami ~201,5 mln so'm"});
+Object.assign(L.ru,{pass_t:'Доступ на 5 дней',pass_s:'После оплаты на 5 дней открываются полные имена, телефоны, чат, встречи и договоры всех исполнителей этого направления.',pass_b:'{c}: 5 дней · {p}',pass_need:'Имя, телефон и чат открываются после 5-дневного доступа к направлению «{c}»',pass_left:'Доступ открыт: ещё {d} дн. {h} ч',pass_cnt:'В вашем регионе по этому направлению исполнителей: {n}',pass_zero:'В вашем регионе пока нет исполнителей этого направления, поэтому оплата не берётся. Оставьте заявку: сообщим, когда появятся.',pass_go:'Оплатить {p} сум',pass_ok:'Оплата принята: открыто на 5 дней',passes_t:'Активные доступы',passes_e:'Активных доступов нет.',pass_free:'Бесплатно: баллы, портфолио, отзывы и опыт',pass_ex:'Срок истёк',
+pr_t:'Цены и проценты',pr_s:'Клиент платит только за нужное направление на 5 дней',pr_h:['Направление','Доступ на 5 дней','Уровень'],lvlp:['Крупные работы','Средние работы','Мелкие, быстрые работы'],pr2:[['Просмотр рынка: баллы, портфолио, отзывы','Бесплатно'],['Безопасный договор (30/30/40), для клиента','0%'],['Комиссия с исполнителя по договору','5%'],['Тариф исполнителя Start / Pro / Pro+','0 / 79 000 / 149 000 сум']],
+pr_why:'Цена зависит от суммы работ: выбор фирмы для стройки или проекта — крупное решение, а электрик или сантехник — мелкая и быстрая работа. За 5 дней клиент успевает пообщаться с несколькими исполнителями, сравнить и выбрать.',
+rev:[['1 500 доступов на 5 дней × ~28 000','42 млн сум'],['150 договоров × 20 млн × 5%','150 млн сум'],['120 тарифов Pro × 79 000','9,5 млн сум']],rev_tot:'Итого ~201,5 млн сум'});
+Object.assign(L.en,{pass_t:'5-day access',pass_s:'After payment, for 5 days you see full names, phone numbers, chat, meetings and contracts for every contractor in this trade.',pass_b:'{c}: 5 days · {p}',pass_need:'Names, phone numbers and chat open with 5-day access to “{c}”',pass_left:'Access open: {d} d {h} h left',pass_cnt:'{n} contractors in this trade in your region',pass_zero:'No contractors in this trade in your region yet, so there is no charge. Post a request and we will tell you when one joins.',pass_go:'Pay {p} UZS',pass_ok:'Payment received: open for 5 days',passes_t:'Active access',passes_e:'No active access.',pass_free:'Free: scores, portfolios, reviews and experience',pass_ex:'Expired',
+pr_t:'Prices and fees',pr_s:'Clients pay only for the trade they need, for 5 days',pr_h:['Trade','5-day access','Level'],lvlp:['Large jobs','Medium jobs','Small, quick jobs'],pr2:[['Browsing: scores, portfolios, reviews','Free'],['Safe contract (30/30/40), for the client','0%'],['Contract commission from the contractor','5%'],['Contractor plan Start / Pro / Pro+','0 / 79,000 / 149,000 UZS']],
+pr_why:'The price follows the size of the job: choosing a firm to build a house or design it is a big decision, while an electrician or plumber is a small, quick job. Five days is enough to talk to several contractors, compare and choose.',
+rev:[['1,500 five-day passes × ~28,000','42M UZS'],['150 contracts × 20M × 5%','150M UZS'],['120 Pro plans × 79,000','9.5M UZS']],rev_tot:'Total ~201.5M UZS'});
+Object.assign(L.uz,{vis_t:'Bepul ko\'rinadi',vis:['Kasb, ball va sertifikat','Tajriba: necha yildan beri ishlaydi','Bajarilgan ishlar soni','Portfolio va sharhlar','Narx va ish hududi'],hid_t:"To'lovdan keyin ochiladi",hid:['Ism yoki firma nomi','Telefon raqam','Telegram, Instagram, sayt','Ofis yoki manzil','Chat, uchrashuv, shartnoma'],mod:"Portfolio, sharh yoki tavsifda telefon, manzil yoki ijtimoiy tarmoq yozilsa, moderator uni o'chiradi.",since:'{y}-yildan beri'});
+Object.assign(L.ru,{vis_t:'Видно бесплатно',vis:['Профессия, баллы, сертификат','Опыт: с какого года работает','Количество выполненных работ','Портфолио и отзывы','Цена и район работы'],hid_t:'Открывается после оплаты',hid:['Имя или название фирмы','Номер телефона','Telegram, Instagram, сайт','Офис или адрес','Чат, встреча, договор'],mod:'Если в портфолио, отзыве или описании указан телефон, адрес или соцсеть, модератор их удаляет.',since:'с {y} года'});
+Object.assign(L.en,{vis_t:'Free to see',vis:['Trade, score and certificate','Experience: working since which year','Number of jobs done','Portfolio and reviews','Price and work area'],hid_t:'Opens after payment',hid:['Name or company name','Phone number','Telegram, Instagram, website','Office or address','Chat, meeting, contract'],mod:'If a portfolio, review or description shows a phone, address or social account, a moderator removes it.',since:'since {y}'});
+const visBox=()=>`<div class="g2" style="margin-top:4px;font-size:13.5px"><div><b style="color:var(--ok)">${esc(t('vis_t'))}</b>${t('vis').map(x=>`<div style="display:flex;gap:5px;margin-top:4px">${ic('check').replace('class="i"','class="i" style="width:16px;height:16px;color:var(--ok);margin-top:2px"')}<span>${esc(x)}</span></div>`).join('')}</div><div><b style="color:var(--acc)">${esc(t('hid_t'))}</b>${t('hid').map(x=>`<div style="display:flex;gap:5px;margin-top:4px">${ic('lock').replace('class="i"','class="i" style="width:16px;height:16px;color:var(--acc);margin-top:2px"')}<span>${esc(x)}</span></div>`).join('')}</div></div><p class="note" style="margin-top:8px;font-size:12.5px">${esc(t('mod'))}</p>`;
+Object.assign(L.uz,{id_t:"Shaxsingizni tasdiqlang",id_s:"Obod.uy'da har bir mijoz va ijrochi MyID orqali tasdiqlanadi. Shunda ustalar ham sizga ishonadi, nizo bo'lsa platforma kafolat bera oladi.",id_ph:'Telefon raqam',id_code:'SMS kod (demo: istalgan 4 raqam)',id_pass:'Pasport seriyasi va raqami',id_bd:"Tug'ilgan sana",id_nm:"F.I.Sh. (haqiqiy ilovada MyID'dan o'zi keladi)",id_ok_c:"Shaxsga doir ma'lumotlarimni Obod.uy qayta ishlashiga roziman. Ma'lumotlar O'zbekistondagi serverda saqlanadi.",id_go:'MyID: yuzni tasdiqlash',id_wait:'MyID tekshirmoqda…',id_done:"✓ Shaxsingiz MyID orqali tasdiqlandi",id_need:"Avval MyID orqali tasdiqlang",id_err:"Barcha maydonlarni to'ldiring: telefon, SMS kod, pasport (AA1234567), tug'ilgan sana, F.I.Sh. va rozilik",id_card:'Shaxs tasdiqlangan',id_why:"Nega kerak: soxta buyurtmalar va firibgarlik kamayadi, shartnoma MyID bilan imzolanadi, nizoda tomonlar aniq bo'ladi.",id_seen:"Ijrochi sizni «MyID tasdiqlangan mijoz» belgisi bilan ko'radi. Pasport ma'lumotingiz unga ko'rinmaydi.",id_del:"Ma'lumotlarimni o'chirish"});
+Object.assign(L.ru,{id_t:'Подтвердите личность',id_s:'В Obod.uy каждый клиент и исполнитель подтверждается через MyID. Так мастера доверяют вам, а при споре платформа может дать гарантию.',id_ph:'Телефон',id_code:'SMS-код (демо: любые 4 цифры)',id_pass:'Серия и номер паспорта',id_bd:'Дата рождения',id_nm:'Ф.И.О. (в реальном приложении приходит из MyID)',id_ok_c:'Согласен на обработку моих персональных данных Obod.uy. Данные хранятся на сервере в Узбекистане.',id_go:'MyID: подтвердить лицо',id_wait:'MyID проверяет…',id_done:'✓ Личность подтверждена через MyID',id_need:'Сначала подтвердите личность через MyID',id_err:'Заполните всё: телефон, SMS-код, паспорт (AA1234567), дату рождения, Ф.И.О. и согласие',id_card:'Личность подтверждена',id_why:'Зачем: меньше фейковых заявок и мошенничества, договор подписывается через MyID, при споре стороны известны.',id_seen:'Исполнитель видит вас со знаком «Клиент подтверждён MyID». Паспортные данные ему не видны.',id_del:'Удалить мои данные'});
+Object.assign(L.en,{id_t:'Verify your identity',id_s:'On Obod.uy every client and contractor is verified with MyID. Contractors can trust you, and in a dispute the platform can stand behind the deal.',id_ph:'Phone number',id_code:'SMS code (demo: any 4 digits)',id_pass:'Passport series and number',id_bd:'Date of birth',id_nm:'Full name (in the real app it comes from MyID)',id_ok_c:'I agree that Obod.uy processes my personal data. Data is stored on servers in Uzbekistan.',id_go:'MyID: face check',id_wait:'MyID is checking…',id_done:'✓ Identity verified with MyID',id_need:'Verify with MyID first',id_err:'Fill in everything: phone, SMS code, passport (AA1234567), date of birth, full name and consent',id_card:'Identity verified',id_why:'Why: fewer fake requests and less fraud, contracts are signed with MyID, and both sides are known in a dispute.',id_seen:'Contractors see you as a “MyID-verified client”. Your passport details are not shown to them.',id_del:'Delete my data'});
+const verified=()=>!!(S.client&&S.client.ok);
+const idSheet=()=>{const c=IDD;return `<p style="font-size:15px">${esc(t('id_s'))}</p><div class="box" style="margin-top:10px;background:var(--tint);border:0;display:grid;gap:10px"><p style="font-size:14px">${esc(t('id_demo'))}</p><button type="button" class="btn sm" data-idfill>${esc(t('id_fill'))}</button></div>
+ <label class="f" for="iph">${esc(t('id_ph'))}</label><div style="display:flex;gap:6px"><input class="inp" id="iph" type="tel" inputmode="tel" placeholder="+998 90 123 45 67" value="${esc(c.ph||'')}"><button type="button" class="btn o" data-idcode style="flex:none">SMS</button></div>
+ <label class="f" for="icd">${esc(t('id_code'))}</label><input class="inp" id="icd" inputmode="numeric" maxlength="4" placeholder="••••" value="${esc(c.cd||'')}" style="max-width:160px;letter-spacing:.3em">
+ <div class="g2"><div><label class="f" for="ips">${esc(t('id_pass'))}</label><input class="inp" id="ips" placeholder="AA1234567" maxlength="9" autocomplete="off" value="${esc(c.ps||'')}" style="text-transform:uppercase"></div><div><label class="f" for="ibd">${esc(t('id_bd'))}</label><input class="inp" id="ibd" type="date" value="${esc(c.bd||'')}"></div></div>
+ <label class="f" for="inm">${esc(t('id_nm'))}</label><input class="inp" id="inm" autocomplete="name" value="${esc(c.nm||'')}">
+ <label style="display:flex;gap:10px;margin-top:14px;font-size:14px;align-items:flex-start"><input type="checkbox" id="icn" ${c.cn?'checked':''} style="width:22px;height:22px;flex:none;margin:0"> ${esc(t('id_ok_c'))}</label>
+ <button class="btn a w" data-idgo style="margin-top:14px" ${c.busy?'disabled':''}>${ic('shield')}${esc(c.busy?t('id_wait'):t('id_go'))}</button>
+ <p class="note" style="margin-top:10px">${esc(t('id_why'))}</p>`};
+let IDD={};
+const keepID=()=>{const g=i=>document.getElementById(i);if(!g('iph'))return;IDD.ph=g('iph').value;IDD.cd=g('icd')?.value??IDD.cd;IDD.ps=g('ips').value.toUpperCase().replace(/\s/g,'');IDD.bd=g('ibd').value;IDD.nm=g('inm').value;IDD.cn=g('icn').checked};
+Object.assign(L.uz,{id_demo:"Bu demo: haqiqiy MyID ulanmagan. Sinab ko'rish uchun tugmani bosing, keyin «MyID: yuzni tasdiqlash».",id_fill:"Demo ma'lumot bilan to'ldirish"});
+Object.assign(L.ru,{id_demo:'Это демо: настоящий MyID не подключён. Для проверки нажмите кнопку, затем «MyID: подтвердить лицо».',id_fill:'Заполнить демо-данными'});
+Object.assign(L.en,{id_demo:'This is a demo: real MyID is not connected. To try it, press the button, then “MyID: face check”.',id_fill:'Fill with demo data'});
+Object.assign(L.uz,{log_t:'Mening aloqalarim',log_s:"Kim bilan, qachon va qanday bog'langaningiz faqat Obod.uy bazasida saqlanadi. Ijrochi bilan muammo bo'lsa, shu yozuv asosida hal qilamiz. Ijrochiga bu ro'yxat ko'rinmaydi.",log_e:"Hali aloqa yo'q.",acts:{phone:"Raqamni ko'rdi",chat:'Chatda yozdi',meet:'Uchrashuv belgiladi',deal:'Shartnoma imzoladi',offer:'Taklifni tanladi'},ph_show:"Raqamni ko'rsatish",ph_logn:"Raqam ko'rilgani platforma bazasiga yoziladi",disp_b:'Muammo bor',disp_ok:"Murojaat qabul qilindi: mediator 48 soat ichida bog'lanadi (demo)",disp_sent:'Murojaat ko\'rib chiqilmoqda',disp_done:'Hal qilingan',adm_log:'Aloqa jurnali',adm_log_s:"Faqat platforma ko'radi: mijoz qaysi ijrochi bilan qachon bog'langan",adm_disp:'Nizolar',adm_res:'Hal qilindi',adm_disp_e:"Ochiq nizo yo'q.",col_cl:'Mijoz',col_ex:'Ijrochi',col_act:'Harakat',col_tm:'Vaqt',post_priv:"Raqamingiz ustalarga ko'rinmaydi: ular ilova ichida taklif yuboradi, siz tanlab o'zingiz bog'lanasiz."});
+Object.assign(L.ru,{log_t:'Мои контакты',log_s:'С кем, когда и как вы связались, хранится только в базе Obod.uy. Если с исполнителем возникнет проблема, решим по этой записи. Исполнителю этот список не виден.',log_e:'Контактов пока нет.',acts:{phone:'Посмотрел номер',chat:'Написал в чат',meet:'Назначил встречу',deal:'Подписал договор',offer:'Выбрал предложение'},ph_show:'Показать номер',ph_logn:'Просмотр номера записывается в базу платформы',disp_b:'Есть проблема',disp_ok:'Обращение принято: медиатор свяжется в течение 48 часов (демо)',disp_sent:'Обращение рассматривается',disp_done:'Решено',adm_log:'Журнал контактов',adm_log_s:'Видит только платформа: с каким исполнителем и когда связался клиент',adm_disp:'Споры',adm_res:'Решено',adm_disp_e:'Открытых споров нет.',col_cl:'Клиент',col_ex:'Исполнитель',col_act:'Действие',col_tm:'Время',post_priv:'Ваш номер не виден мастерам: они присылают предложения в приложении, а вы сами выбираете и связываетесь.'});
+Object.assign(L.en,{log_t:'My contacts',log_s:'Who you contacted, when and how is stored only in the Obod.uy database. If there is a problem with a contractor, we resolve it from this record. Contractors cannot see this list.',log_e:'No contacts yet.',acts:{phone:'Viewed number',chat:'Wrote in chat',meet:'Booked a meeting',deal:'Signed a contract',offer:'Chose an offer'},ph_show:'Show number',ph_logn:'Viewing the number is recorded in the platform database',disp_b:'Report a problem',disp_ok:'Report received: a mediator will contact you within 48 hours (demo)',disp_sent:'Report under review',disp_done:'Resolved',adm_log:'Contact log',adm_log_s:'Only the platform sees it: which contractor each client contacted and when',adm_disp:'Disputes',adm_res:'Resolved',adm_disp_e:'No open disputes.',col_cl:'Client',col_ex:'Contractor',col_act:'Action',col_tm:'Time',post_priv:'Your number is hidden from contractors: they send offers in the app, and you choose and contact them yourself.'});
+const logC=(pid,a)=>{S.log=S.log||[];if(S.log.some(x=>x.p===pid&&x.a===a&&Date.now()-x.ts<6e4))return;S.log.unshift({p:pid,a,ts:Date.now(),cl:S.client?S.client.nm:'—'});save()};
+const ftm=ts=>{const d=new Date(ts),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`};
+const dispOf=pid=>(S.disp||[]).find(x=>x.p===pid);
+const logList=(rows,admin)=>`<div class="scroll"><table><tr>${admin?`<th>${esc(t('col_cl'))}</th>`:''}<th>${esc(t('col_ex'))}</th><th>${esc(t('col_act'))}</th><th>${esc(t('col_tm'))}</th></tr>${rows.map(x=>{const p=byId(x.p);return p?`<tr>${admin?`<td>${esc(x.cl)}</td>`:''}<td><a href="#pro-${esc(p.id)}" style="color:inherit">${esc(admin?p.n:dn(p))}</a><br><small class="note">${esc(catN(p.c))}</small></td><td>${esc(t('acts')[x.a]||x.a)}</td><td class="note">${ftm(x.ts)}</td></tr>`:''}).join('')}</table></div>`;
+const EXP={u:{reg:50000,m:{suv:49000,pli:49000,dur:49000,pay:49000,san:49000,ele:49000,gis:69000,bet:69000,tom:69000,diz:99000,arx:99000,qur:149000}},f:{reg:200000,m:{qur:299000,arx:249000,diz:199000}}};
+const mFee=(ty,c)=>ty==='f'?(EXP.f.m[c]||149000):EXP.u.m[c];
+Object.assign(L.uz,{jn_t:"Usta yoki firma bo'lib qo'shilish",jn_s:"Portfolio joylash uchun shaxs OneID (my.gov.uz) yoki MyID orqali tasdiqlanadi. Har bir yo'nalish uchun oylik obuna to'lanadi.",ver_need:"1-qadam: shaxsni tasdiqlang",ver_s:"Portfolio faqat tasdiqlangan shaxs nomidan joylanadi: soxta profil va boshqaning ishini qo'yish yo'qoladi.",ver_b:"OneID (my.gov.uz) / MyID orqali tasdiqlash",ver_ok:"✓ Shaxs tasdiqlangan: {n}",ty_t:'Kim sifatida?',ty:{u:'Usta (jismoniy shaxs)',f:'Firma (yuridik shaxs)'},f_stir:'Firma STIR (INN), 9 raqam',f_dirs:"Yo'nalishlar (bir nechta tanlash mumkin)",pf_up:'Portfolio rasmlari (kamida 1 ta, tavsiya 5+)',pf_rule:"Rasmlarda telefon, manzil yoki ijtimoiy tarmoq bo'lmasin: moderator tekshiradi.",sum_t:"To'lov",sum_reg:"Ro'yxatdan o'tish (bir martalik)",sum_m:"Oylik obuna: {n} ta yo'nalish",sum_1:'Birinchi oy jami',sum_next:"Keyingi oydan boshlab har oy",jn_pay:"{p} so'm to'lash va profilni joylash",need_dir:"Kamida bitta yo'nalishni tanlang",need_pf:"Kamida 1 ta portfolio rasmini yuklang",need_stir:"Firma STIR raqamini kiriting (9 raqam)",joined2:"To'lov qabul qilindi. Profilingiz joylandi, obuna 30 kun faol",
+sub_t:'Obuna',sub_on:"Faol · keyingi to'lov: {d}",sub_off:"Obuna tugagan: profilingiz mijozlarga ko'rinmayapti",sub_m:"Oylik: {p} so'm ({n} ta yo'nalish)",sub_pay:"Oylik to'lash: {p} so'm",sub_ok:"To'landi: obuna 30 kunga uzaytirildi",
+st_t:'Profil statistikasi',st_views:"Ko'rishlar (jami)",st_7:"Oxirgi 7 kun",st_ph:"Raqamni ochganlar",st_who:"Kimlar ko'rdi",st_note:"Mijozning ismi va hududi ko'rinadi, telefoni ko'rinmaydi: bog'lanish mijoz tomonidan bo'ladi.",vw_act:{view:"Profilni ko'rdi",phone:"Raqamni ochdi",chat:'Chatda yozdi'},vw_cnt:"Profil {n} marta ko'rilgan",sample_v:'namuna',
+ex_t:"Ustalar va firmalar uchun",ex_h:["Yo'nalish",'Usta / oy','Firma / oy'],ex_reg:"Ro'yxatdan o'tish (bir martalik): usta {u}, firma {f}",ex_why:"Birinchi oy: ro'yxatdan o'tish + oylik. Keyingi oydan faqat oylik. Obuna to'lanmasa, profil qidiruvdan yashiriladi, ma'lumotlar saqlanib qoladi."});
+Object.assign(L.ru,{jn_t:'Регистрация мастера или фирмы',jn_s:'Чтобы разместить портфолио, личность подтверждается через OneID (my.gov.uz) или MyID. За каждое направление платится ежемесячная подписка.',ver_need:'Шаг 1: подтвердите личность',ver_s:'Портфолио размещается только от имени подтверждённого человека: нет фейковых профилей и чужих работ.',ver_b:'Подтвердить через OneID (my.gov.uz) / MyID',ver_ok:'✓ Личность подтверждена: {n}',ty_t:'Кто вы?',ty:{u:'Мастер (физлицо)',f:'Фирма (юрлицо)'},f_stir:'ИНН фирмы, 9 цифр',f_dirs:'Направления (можно несколько)',pf_up:'Фото портфолио (минимум 1, лучше 5+)',pf_rule:'На фото не должно быть телефона, адреса или соцсетей: проверяет модератор.',sum_t:'Оплата',sum_reg:'Регистрация (единоразово)',sum_m:'Подписка в месяц: направлений {n}',sum_1:'Итого за первый месяц',sum_next:'Со следующего месяца ежемесячно',jn_pay:'Оплатить {p} сум и разместить профиль',need_dir:'Выберите хотя бы одно направление',need_pf:'Загрузите хотя бы 1 фото портфолио',need_stir:'Введите ИНН фирмы (9 цифр)',joined2:'Оплата принята. Профиль размещён, подписка активна 30 дней',
+sub_t:'Подписка',sub_on:'Активна · следующий платёж: {d}',sub_off:'Подписка истекла: профиль не виден клиентам',sub_m:'В месяц: {p} сум (направлений {n})',sub_pay:'Оплатить месяц: {p} сум',sub_ok:'Оплачено: подписка продлена на 30 дней',
+st_t:'Статистика профиля',st_views:'Просмотры (всего)',st_7:'За 7 дней',st_ph:'Открыли номер',st_who:'Кто смотрел',st_note:'Видно имя и район клиента, но не телефон: связывается сам клиент.',vw_act:{view:'Посмотрел профиль',phone:'Открыл номер',chat:'Написал в чат'},vw_cnt:'Профиль просмотрен {n} раз',sample_v:'пример',
+ex_t:'Для мастеров и фирм',ex_h:['Направление','Мастер / мес','Фирма / мес'],ex_reg:'Регистрация (единоразово): мастер {u}, фирма {f}',ex_why:'Первый месяц: регистрация + подписка. Дальше только подписка. Если не оплачено, профиль скрывается из поиска, данные сохраняются.'});
+Object.assign(L.en,{jn_t:'Join as a contractor or firm',jn_s:'To post a portfolio, identity is verified with OneID (my.gov.uz) or MyID. Each trade has a monthly subscription.',ver_need:'Step 1: verify your identity',ver_s:'Portfolios are posted only under a verified person: no fake profiles or someone else’s work.',ver_b:'Verify with OneID (my.gov.uz) / MyID',ver_ok:'✓ Identity verified: {n}',ty_t:'You are',ty:{u:'A tradesperson (individual)',f:'A firm (company)'},f_stir:'Company TIN (STIR), 9 digits',f_dirs:'Trades (pick one or more)',pf_up:'Portfolio photos (at least 1, ideally 5+)',pf_rule:'Photos must not show phone numbers, addresses or social accounts: a moderator checks.',sum_t:'Payment',sum_reg:'Registration (one-time)',sum_m:'Monthly subscription: {n} trade(s)',sum_1:'First month total',sum_next:'From next month, monthly',jn_pay:'Pay {p} UZS and publish profile',need_dir:'Pick at least one trade',need_pf:'Upload at least 1 portfolio photo',need_stir:'Enter the company TIN (9 digits)',joined2:'Payment received. Your profile is live, subscription active for 30 days',
+sub_t:'Subscription',sub_on:'Active · next payment: {d}',sub_off:'Subscription expired: clients cannot see your profile',sub_m:'Monthly: {p} UZS ({n} trades)',sub_pay:'Pay month: {p} UZS',sub_ok:'Paid: subscription extended by 30 days',
+st_t:'Profile statistics',st_views:'Views (total)',st_7:'Last 7 days',st_ph:'Unlocked your number',st_who:'Who viewed',st_note:'You see the client’s name and district, not their phone: the client makes contact.',vw_act:{view:'Viewed profile',phone:'Unlocked number',chat:'Wrote in chat'},vw_cnt:'Profile viewed {n} times',sample_v:'sample',
+ex_t:'For tradespeople and firms',ex_h:['Trade','Tradesperson / mo','Firm / mo'],ex_reg:'Registration (one-time): tradesperson {u}, firm {f}',ex_why:'First month: registration + subscription. After that, only the subscription. If unpaid, the profile is hidden from search; data is kept.'});
+L.uz.pr2[3]=["Ijrochi: ro'yxat + yo'nalish bo'yicha oylik","pastda"];L.ru.pr2[3]=['Исполнитель: регистрация + подписка по направлению','ниже'];L.en.pr2[3]=['Contractor: registration + monthly per trade','below'];
+L.uz.rev=[['1 500 ta 5 kunlik kirish × ~28 000',"42 mln so'm"],['300 ta usta obunasi × ~60 000',"18 mln so'm"],['40 ta firma obunasi × ~250 000',"10 mln so'm"],["Yangi ro'yxat: 60 usta + 8 firma","4,6 mln so'm"],["150 ta shartnoma × 20 mln × 5%","150 mln so'm"]];L.uz.rev_tot="Jami ~224,6 mln so'm";
+L.ru.rev=[['1 500 доступов × ~28 000','42 млн сум'],['300 подписок мастеров × ~60 000','18 млн сум'],['40 подписок фирм × ~250 000','10 млн сум'],['Новые регистрации: 60 мастеров + 8 фирм','4,6 млн сум'],['150 договоров × 20 млн × 5%','150 млн сум']];L.ru.rev_tot='Итого ~224,6 млн сум';
+L.en.rev=[['1,500 passes × ~28,000','42M UZS'],['300 tradesperson subs × ~60,000','18M UZS'],['40 firm subs × ~250,000','10M UZS'],['New sign-ups: 60 trades + 8 firms','4.6M UZS'],['150 contracts × 20M × 5%','150M UZS']];L.en.rev_tot='Total ~224.6M UZS';
+const inCat=(p,c)=>p.c===c||(p.cs||[]).includes(c);
+const live=p=>!p.sub||p.sub.until>Date.now();
+const shortNm=n=>{const w=String(n).split(/\s+/);return w[0]+(w[1]?' '+w[1][0]+'.':'')};
+const fdate=ts=>{const d=new Date(ts),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()}`};
+const seedViews=p=>{const R=rng([...p.id].reduce((a,c)=>a*31+c.charCodeAt(0)|0,9)),reg=RG[p.v],n=6+Math.floor(R()*6),out=[];for(let i=0;i<n;i++){out.push({cl:RVN[Math.floor(R()*RVN.length)]+' '+LN[Math.floor(R()*LN.length)],tum:reg.d[Math.floor(R()*reg.d.length)],a:R()<.25?'phone':R()<.2?'chat':'view',ts:Date.now()-Math.floor(R()*7*864e5),demo:1})}return out.sort((a,b)=>b.ts-a.ts)};
+const viewsOf=p=>[...((S.views||{})[p.id]||[]),...seedViews(p)].sort((a,b)=>b.ts-a.ts);
+const vwTotal=p=>(p.vw0??(p.added?0:40+((p.j*7+p.y*13)%260)))+viewsOf(p).length;
+const logView=(p,a)=>{if(!p||!verified()||(S.me&&S.me.pid===p.id))return;S.views=S.views||{};const l=S.views[p.id]=S.views[p.id]||[];if(l.some(x=>x.a===a&&Date.now()-x.ts<6e5))return;l.unshift({cl:S.client.nm,tum:S.tum,a,ts:Date.now()});save()};
+const statBox=p=>{const v=viewsOf(p),wk=v.filter(x=>Date.now()-x.ts<7*864e5);return `<div class="box" style="margin-top:12px"><b>${esc(t('st_t'))}</b><div class="kv" style="margin-top:8px"><div><span>${esc(t('st_views'))}</span><b style="font-size:22px">${vwTotal(p)}</b></div><div><span>${esc(t('st_7'))}</span><b style="font-size:22px">${wk.length}</b></div><div><span>${esc(t('st_ph'))}</span><b style="font-size:22px">${v.filter(x=>x.a==='phone').length}</b></div></div>
+ <p style="font-weight:700;font-size:14px;margin:14px 0 4px">${esc(t('st_who'))}</p><div class="scroll"><table><tr><th>${esc(t('col_cl'))}</th><th>${esc(t('dist_area'))}</th><th>${esc(t('col_act'))}</th><th>${esc(t('col_tm'))}</th></tr>${v.slice(0,15).map(x=>`<tr><td>${esc(shortNm(x.cl))}${x.demo?` <small class="note">(${esc(t('sample_v'))})</small>`:''}</td><td>${esc(shortD(x.tum))}</td><td>${esc(t('vw_act')[x.a]||x.a)}</td><td class="note">${ftm(x.ts)}</td></tr>`).join('')}</table></div><p class="note" style="margin-top:6px">${esc(t('st_note'))}</p></div>`};
+const subBox=p=>{if(!p.sub)return '';const on=live(p);return `<div class="box" style="margin-top:12px;border-color:${on?'var(--ok)':'var(--bad)'}"><b>${esc(t('sub_t'))}</b><p class="${on?'ok':''}" style="margin-top:4px;${on?'':'color:var(--bad);font-weight:700'}">${esc(on?t('sub_on',{d:fdate(p.sub.until)}):t('sub_off'))}</p><p class="note">${esc(t('sub_m',{p:fmtN(p.sub.m),n:(p.cs||[p.c]).length}))}</p><button class="btn sm ${on?'o':'a'}" data-renew style="margin-top:10px">${esc(t('sub_pay',{p:fmtN(p.sub.m)}))}</button></div>`};
+const exSec=()=>`<h3 style="font-size:19px;margin:22px 0 8px">${esc(t('ex_t'))}</h3><div class="two"><div class="box"><div class="scroll"><table><tr>${t('ex_h').map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${[...CATK].sort((a,b)=>mFee('f',b)-mFee('f',a)||mFee('u',b)-mFee('u',a)).map(c=>`<tr><td>${esc(catN(c))}</td><td><b style="color:var(--brand)">${fmtN(mFee('u',c))}</b></td><td><b style="color:var(--brand)">${fmtN(mFee('f',c))}</b></td></tr>`).join('')}</table></div></div><div class="box" style="background:var(--tint);border:0"><p style="font-weight:700">${esc(t('ex_reg',{u:fmtN(EXP.u.reg)+' '+t('sum'),f:fmtN(EXP.f.reg)+' '+t('sum')}))}</p><p style="font-size:14.5px;margin-top:8px">${esc(t('ex_why'))}</p></div></div>`;
+
+const has=c=>(S.pass[c]||0)>Date.now();
+const hasP=p=>has(p.c)||(S.me&&S.me.pid===p.id)||(S.deals[p.id]&&S.deals[p.id].ok);
+const mask=n=>n.split(/\s+/).map((w,i)=>i?w[0]+'.':w.slice(0,2)+'•••').join(' ');
+const dn=p=>hasP(p)?p.n:mask(p.n);
+const left=c=>{const ms=(S.pass[c]||0)-Date.now();const h=Math.max(0,Math.floor(ms/36e5));return t('pass_left',{d:Math.floor(h/24),h:h%24})};
+const passBtn=(c,cls='btn a w')=>`<button class="${cls}" data-pass="${c}">${ic('lock')}${esc(t('pass_b',{c:catN(c),p:fmtN(PP[c])+' '+t('sum')}))}</button>`;
+const PHN=id=>{let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;const d=String(h).padStart(9,'0');return `+998 9${d[0]} ${d.slice(1,4)} ${d.slice(4,6)} ${d.slice(6,8)}`};
+const t=(k,o)=>{let s=L[LANG][k]??L.uz[k]??k;if(o&&typeof s==='string')for(const x in o)s=s.replaceAll('{'+x+'}',o[x]);return s};
+const catN=c=>L[LANG].cat[c];
+
+/* ================= demo data (seeded) ================= */
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+const FN=["Akmal","Bobur","Sardor","Jasur","Sherzod","Ulug'bek","Doniyor","Otabek","Rustam","Farrux","Islom","Javlon","Nodir","Sanjar","Aziz","Shoxrux","Behzod","Komil","Murod","Anvar","Davron","Ravshan","Jahongir","Odil","Xurshid","Eldor"];
+const FF=["Dilnoza","Madina","Nigora","Sevara","Malika","Gulnora","Zarina","Feruza"];
+const LN=["Karimov","Rahimov","Tursunov","Aliyev","Yusupov","Ergashev","Qodirov","Nazarov","Xolmatov","Mirzayev","Saidov","Usmonov","Abdullayev","Sobirov","Haydarov","Jo'rayev","Ismoilov","Nabiyev","Umarov","Qosimov"];
+const FIRMN={arx:['Loyiha Markazi','Arxitektura','Reja Studio','Plan Byuro'],qur:['Qurilish','Mustahkam Bino','Imorat Servis','Poydevor'],diz:['Dizayn Uy','Interyer Studio','Ganch Dizayn']};
+const PRICE={arx:[2500000,4500000,'prj'],qur:[0,0,null],diz:[60000,120000,'m2'],gis:[0,0,null],bet:[0,0,null],suv:[25000,45000,'m2'],pli:[55000,90000,'m2'],san:[60000,120000,'call'],ele:[25000,40000,'pt'],tom:[55000,90000,'m2'],pay:[0,0,null],dur:[0,0,null]};
+const RV=["Ishni o'z vaqtida topshirdi, hammasi kelishilgandek.","Narxi adolatli, sifat yaxshi. Yana chaqiraman.","Bosqichma-bosqich rasm yuborib turdi, uzoqdan ham kuzatdim.","Biroz kechikdi, lekin natija a'lo.","Toza ishlaydi, chiqindini o'zi olib ketdi.","Maslahatlari foydali bo'ldi, materialni arzonroq topishga yordam berdi.","Loyihani tez tayyorladi, o'zgartirishlarni ham hisobga oldi."];
+const RVN=["Aziza","Bahodir","Shahnoza","Kamol","Umida","Lochin","Mohira","Sanjar","Gulchehra","Tohir"];
+const AVC=['#FFE3A3','#CDEBE8','#F7D3C4','#DCE6F5','#E6E0F5','#D7EFD2'];
+function genBase(){const out=[];REG.forEach((r,ri)=>{const R=rng(ri*977+13),pick=a=>a[Math.floor(R()*a.length)];
+ const cen=r.c||r.d[Math.floor(R()*r.d.length)],town=shortD(r.c||'Toshkent');
+ const mk=(c,i)=>{const isF=FIRM.includes(c);const fem=c==='diz'&&!isF?1:c==='diz'&&R()<.5;
+  let n;if(isF&&(c!=='diz'||R()<.6))n=town+' '+FIRMN[c][i%FIRMN[c].length];else{const f=fem?pick(FF):pick(FN),l=pick(LN);n=f+' '+(fem?l+'a':l)}
+  const nt=1+Math.floor(R()*3),ds=new Set();if(R()<.5||isF)ds.add(cen);while(ds.size<nt)ds.add(pick(r.d));
+  const cert=R()<.72,s=cert?60+Math.floor(R()*39):0,[a,b,u]=PRICE[c];
+  out.push({id:r.k+'-'+out.length,n,c,v:r.k,t:[...ds],s,y:1+Math.floor(R()*(isF?14:20)),j:4+Math.floor(R()*(isF?90:130)),lic:isF?(R()<.85?1:0):0,nat:isF&&c!=='diz'&&R()<.3?1:0,
+   pr:u?{a:Math.round((a+R()*(b-a))/ (u==='prj'?100000:5000))*(u==='prj'?100000:5000),u}:null,rt:s?Math.round((4+R()*1)*10)/10:0,rc:s?3+Math.floor(R()*60):0,rs:5+Math.floor(R()*55),my:s?1:R()<.5?1:0,av:Math.floor(R()*AVC.length),rv:[0,1,2].map(()=>Math.floor(R()*RV.length)),rn:[0,1,2].map(()=>Math.floor(R()*RVN.length))})};
+ ['arx','arx','qur','qur','diz'].forEach((c,i)=>mk(c,i));
+ ['gis','bet','suv','pli','san','ele','tom','pay','dur'].forEach(c=>mk(c,0));
+ const EX={tsh:30,tsv:16,and:12,fer:14,nam:11,sam:14,bux:8,nav:5,qas:10,sur:7,jiz:5,sir:3,xor:7,qqr:5};for(let i=0;i<EX[r.k];i++)mk(pick(CATK.slice(3)),0);if(EX[r.k]>9)['arx','qur','diz'].forEach((c,i)=>mk(c,i+2))});return out}
+const BASE=genBase();
+
+/* ================= state ================= */
+const DEF={views:{},log:[],disp:[],shown:[],client:null,lang:null,vil:'nam',tum:'Chust tumani',cat:'',q:'',cert:0,sort:'near',fav:[],cmp:[],chats:{},deals:{},ads:[],added:[],me:null,rat:{},meet:{},exam:0,cred:0,open:[],ref:[],pass:{}};
+let S;
+const KEY='obod_s';
+const load=d=>{let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}S={...DEF,...(d&&d.vil?d:x||{})};S.pass=S.pass||{};if(!RG[S.vil])S.vil='nam'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pros=()=>[...S.added,...BASE];
+const byId=id=>pros().find(p=>p.id===id);
+const R0=()=>RG[S.vil];
+
+/* ================= formatting ================= */
+const fmtA=a=>{if(a>=1e6){const v=(a/1e6).toFixed(a%1e6?1:0);return(LANG==='en'?v:v.replace('.',','))+' '+t('mln')}if(a>=1000)return Math.round(a/1000)+(LANG==='en'?'':' ')+t('k');return String(a)};
+const fmtN=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,LANG==='en'?',':' ');
+const price=p=>p.pr&&p.pr.a?t('u_'+p.pr.u,{a:fmtA(p.pr.a)}):t('neg');
+const lvl=s=>s>=90?[0,'b-g']:s>=75?[1,'b-s']:s>=60?[2,'b-b']:[3,'b-n'];
+const ini=n=>n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const rating=p=>{const u=S.rat[p.id];if(!u)return[p.rt,p.rc];const c=p.rc+1;return[Math.round(((p.rt*p.rc)+u)/c*10)/10,c]};
+const tier=p=>{const r=R0();if(p.v===S.vil){if(p.t.includes(S.tum))return 0;if(r.c&&p.t.includes(r.c))return 1;return 2}return p.nat?3:9};
+const area=p=>p.nat?t('nat')+' · '+RG[p.v].n:p.t.map(shortD).join(', ');
+
+/* ================= search ================= */
+const KW=[['loyih','arx'],['arxit','arx'],['proekt','arx'],['проект','arx'],['архит','arx'],['design','arx'],['architect','arx'],['qurilish','qur'],['quruv','qur'],['строит','qur'],['build','qur'],['construct','qur'],['dizay','diz'],['interyer','diz'],['дизайн','diz'],['интерьер','diz'],['interior',"diz"],["g'isht",'gis'],['gisht','gis'],['кирпич','gis'],['камен','gis'],['brick','gis'],['beton','bet'],['бетон','bet'],['concrete','bet'],['suvoq','suv'],['штукат','suv'],['plaster','suv'],['plit','pli'],['kafel','pli'],['плит','pli'],['кафел','pli'],['tile','pli'],['tiler','pli'],['santex','san'],['сантех','san'],['plumb','san'],['suv quv','san'],['elektr','ele'],['svet','ele'],['электр','ele'],['electr','ele'],['tom','tom'],['кров','tom'],['roof','tom'],['payvand','pay'],['svarka','pay'],['свар','pay'],['weld','pay'],['duradgor','dur'],['yog\'och','dur'],['плот','dur'],['столяр','dur'],['carpent','dur']];
+const guessCat=q=>{q=q.toLowerCase();for(const[k,c]of KW)if(q.includes(k))return c;for(const c of CATK)for(const l of['uz','ru','en'])if(L[l].cat[c].toLowerCase().includes(q)&&q.length>2)return c;return ''};
+function results(){const q=S.q.trim().toLowerCase();let l=pros().filter(p=>tier(p)<9&&live(p)&&(!S.cat||inCat(p,S.cat))&&(!S.cert||p.s>0));
+ if(q&&!S.cat)l=l.filter(p=>dn(p).toLowerCase().includes(q));
+ const sc={near:(a,b)=>tier(a)-tier(b)||(b.s>0)-(a.s>0)||b.s-a.s,score:(a,b)=>b.s-a.s||tier(a)-tier(b),rate:(a,b)=>rating(b)[0]-rating(a)[0]||tier(a)-tier(b),exp:(a,b)=>b.y-a.y||tier(a)-tier(b)};
+ return l.sort(sc[S.sort]||sc.near)}
+
+/* ================= components ================= */
+const avatar=(p,lg)=>`<div class="av${lg?' lg':''}" style="background:${AVC[p.av||0]}">${hasP(p)?esc(ini(p.n)):`<span style="color:#0B6E73;display:grid">${ic(p.c)}</span>`}${p.s?`<span class="vf" title="${esc(t('lvl')[lvl(p.s)[0]])}">${ic('check')}</span>`:''}</div>`;
+const badge=p=>{const[i,c]=lvl(p.s);return `<span class="bd ${c}">${esc(t('lvl')[i])}</span>`};
+const card=p=>{const[r,rc]=rating(p);return `<a class="pc ${p.s?'':'grey'}" href="#pro-${esc(p.id)}">${avatar(p)}<div><b>${esc(dn(p))}</b><small>${esc(catN(p.c))} · ${esc(area(p))}</small><div class="meta">${badge(p)}${r?`<span class="star">★ ${r}</span><span>${esc(t('rv',{n:rc}))}</span>`:''}<span>${esc(t('yrs',{n:p.y}))}</span><span>${esc(price(p))}</span></div></div><div class="sc"><b>${p.s||'—'}</b><br><small>${esc(t('pts'))}</small></div></a>`};
+const catTile=(c,pressed)=>`<button class="cat" data-cat="${c}" ${pressed!=null?`aria-pressed="${pressed}"`:''}><i>${ic(c)}</i><span>${esc(catN(c))}</span></button>`;
+const sub=(h,body)=>`<div class="wrap page">${h}${body}</div>`;
+const backL=(href,txt)=>`<a class="lnk" href="${href}" style="display:inline-flex;align-items:center;gap:4px;margin-bottom:6px">${ic('back')}${esc(txt)}</a>`;
+const locName=()=>`${shortD(S.tum)}, ${R0().n}`;
+
+/* portfolio illustrations (flat, sample) */
+const PF=[
+ (a,b)=>`<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="${a}"/><rect y="150" width="300" height="40" fill="#C9B79A"/><path d="M60 150V82l70-46 70 46v68z" fill="#F4EFE6"/><path d="M50 86l80-56 80 56" fill="none" stroke="${b}" stroke-width="10"/><path d="M112 150v-38a18 18 0 0 1 36 0v38z" fill="${b}"/><rect x="74" y="96" width="24" height="24" fill="#8FC9D9"/><rect x="162" y="96" width="24" height="24" fill="#8FC9D9"/><rect x="220" y="60" width="6" height="90" fill="#7A6A55"/><circle cx="223" cy="58" r="22" fill="#6DAA6A"/></svg>`,
+ (a,b)=>`<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="${a}"/><rect y="160" width="300" height="30" fill="#BFAE95"/><g fill="#D2724B">${[0,1,2,3,4,5].map(r=>[0,1,2,3,4,5,6].map(c=>`<rect x="${60+c*26+(r%2)*13}" y="${136-r*16}" width="24" height="14"/>`).join('')).join('')}</g><path d="M40 160V40M40 40h200M240 40v120M40 90h200" stroke="#5B5B5B" stroke-width="4"/><rect x="200" y="20" width="10" height="140" fill="${b}"/></svg>`,
+ (a,b)=>`<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="#EFE8DC"/><rect y="130" width="300" height="60" fill="${a}"/><g stroke="#fff" stroke-width="2" opacity=".6">${[0,1,2,3,4,5,6].map(i=>`<path d="M${i*50} 130v60"/>`).join('')}<path d="M0 160h300"/></g><rect x="40" y="96" width="120" height="34" rx="8" fill="${b}"/><rect x="40" y="80" width="120" height="22" rx="8" fill="${b}" opacity=".8"/><rect x="200" y="30" width="60" height="70" fill="#9FD1DA" stroke="#fff" stroke-width="6"/><circle cx="100" cy="30" r="10" fill="#F2C230"/><path d="M100 0v20" stroke="#555" stroke-width="2"/></svg>`];
+const PFC=[['#CFE6EA','#0B6E73'],['#F3E1CF','#C8491F'],['#D8E8D2','#3E7A55']];
+
+/* ================= views ================= */
+const V={};
+V.home=()=>{const top=pros().filter(p=>p.s&&tier(p)<3).sort((a,b)=>tier(a)-tier(b)||b.s-a.s).slice(0,6);const all=pros();const reg=REG.map(r=>({r,n:all.filter(p=>p.v===r.k).length}));const mx=Math.max(...reg.map(x=>x.n));
+ return `<section class="hero"><div class="wrap"><div><h1>${esc(t('hero_t'))}</h1><p class="s">${esc(t('hero_s',{n:NDIST}))}</p>
+ <form class="hsearch" id="hs" role="search"><input id="hq" type="search" placeholder="${esc(t('search_ph'))}" aria-label="${esc(t('nav_search'))}" autocomplete="off"><button>${ic('search')}<span>${esc(t('find'))}</span></button></form>
+ <button class="hloc" data-loc type="button">${ic('pin')}${esc(locName())}</button>
+ <div class="hstats"><div><b>${fmtN(all.length)}</b><span>${esc(t('st_pro'))}</span></div><div><b>${fmtN(all.filter(p=>p.s).length)}</b><span>${esc(t('st_cert'))}</span></div><div><b>${NDIST}</b><span>${esc(t('st_dist'))}</span></div></div></div>
+ <div class="hart">${HERO}</div></div></section>
+ <section class="sec"><div class="wrap"><div class="sh"><h2>${esc(t('cats_t'))}</h2></div><div class="cats">${CATK.map(c=>catTile(c)).join('')}</div></div></section>
+ <section class="sec alt"><div class="wrap"><div class="sh"><h2>${esc(t('near_t'))}</h2><a href="#search">${esc(t('all'))} →</a></div><p class="note" style="margin:-6px 0 12px">${ic('pin').replace('class="i"','class="i" style="width:15px;height:15px;vertical-align:-2px"')} ${esc(locName())}</p><div class="grid">${top.map(card).join('')||`<p class="note">${esc(t('none'))}</p>`}</div></div></section>
+ <section class="sec"><div class="wrap"><div class="sh"><h2>${esc(t('how_t'))}</h2></div><div class="how">${t('how').map(([a,b])=>`<div><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join('')}</div></div></section>
+ <section class="sec alt" id="narx"><div class="wrap">${priceSec()}</div></section>
+ <section class="sec"><div class="wrap"><div class="join"><div><h2>${esc(t('join_t'))}</h2><p style="margin-top:6px">${esc(t('join_s'))}</p></div><a class="btn a" href="#join">${esc(t('join_b'))}</a></div></div></section>
+ <section class="sec alt"><div class="wrap"><div class="sh"><h2>${esc(t('reg_t'))}</h2></div><p class="note" style="margin:-6px 0 10px">${esc(t('reg_s'))}</p>${reg.map(({r,n})=>`<button class="bar" data-vil="${r.k}" style="width:100%;border:0;background:none;text-align:left;color:inherit;min-height:36px"><span>${esc(r.n)}</span><i><b style="width:${Math.round(n/mx*100)}%"></b></i><em>${n}</em></button>`).join('')}</div></section>
+ <p class="demo">${esc(t('sample'))}</p>`};
+
+V.search=()=>{const l=results();let h='',last=-1;
+ if(S.sort==='near'){for(const p of l){const tr=tier(p);if(tr!==last){const c=tr===0?shortD(S.tum):tr===1?shortD(R0().c||''):tr===2?R0().n:'';h+=`${last>=0?'</div>':''}<div class="tier">${esc(t('tier')[tr])}${c?` <span>· ${esc(c)}</span>`:''}</div><div class="grid">`;last=tr}h+=card(p)}if(last>=0)h+='</div>'}
+ else h=`<div class="grid">${l.map(card).join('')}</div>`;
+ return sub(`<h1>${esc(S.cat?catN(S.cat):t('nav_search'))}</h1>`,`
+ <form id="sf" role="search" style="display:flex;gap:6px;margin:12px 0 10px"><input class="inp" id="sq" type="search" placeholder="${esc(t('search_ph'))}" value="${esc(S.cat?'':S.q)}" autocomplete="off"><button class="btn" aria-label="${esc(t('find'))}">${ic('search')}</button></form>
+ <button class="locb" data-loc type="button" style="margin:0 0 10px">${ic('pin')}<span>${esc(locName())}</span></button>
+ <div class="chips sc1" style="margin-bottom:8px"><button class="chip" data-cat="" aria-pressed="${!S.cat}">${esc(t('all'))}</button>${CATK.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${S.cat===c}">${esc(catN(c))}</button>`).join('')}</div>
+ <div class="chips" style="margin-bottom:6px"><button class="chip" data-cert aria-pressed="${!!S.cert}">${ic('shield').replace('class="i"','class="i" style="width:17px;height:17px;vertical-align:-3px"')} ${esc(t('only_cert'))}</button>${['near','score','rate','exp'].map(k=>`<button class="chip" data-sort="${k}" aria-pressed="${S.sort===k}">${esc(t('sort_'+k))}</button>`).join('')}</div>
+ ${S.cat?(has(S.cat)?`<p class="ok" style="margin:6px 0">${ic('check').replace('class="i"','class="i" style="width:17px;height:17px;vertical-align:-3px"')} ${esc(left(S.cat))}</p>`:`<div class="box" style="background:var(--acct);border:0;margin:8px 0;display:grid;gap:10px"><p style="font-size:14.5px">${esc(t('pass_need',{c:catN(S.cat)}))}. ${esc(t('pass_free'))}.</p>${passBtn(S.cat,'btn a')}</div>`):''}
+ <p class="note" style="margin:6px 0 4px">${esc(t('found',{n:l.length}))}${S.q&&!S.cat?' · '+esc(t('q_none',{q:S.q})):''}</p>
+ ${l.length?h:`<div class="empty">${ic('search')}<p>${esc(t('none'))}</p><a class="btn a" href="#post" style="margin-top:12px">${esc(t('post_b'))}</a></div>`}
+ <p class="demo">${esc(t('sample'))}</p>`)};
+
+V.pro=id=>{const p=byId(id);if(!p)return V.search();const[r,rc]=rating(p),[li]=lvl(p.s),firm=FIRM.includes(p.c),fav=S.fav.includes(p.id),cm=S.cmp.includes(p.id),mine=S.me&&S.me.pid===p.id;
+ const dd=[...Array(5)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}`});
+ const deal=S.deals[p.id];logView(p,'view');
+ return sub(backL('#search',t('nav_search')),`<div class="ph ${p.s?'':'grey'}">${avatar(p,1)}<div><h1>${esc(dn(p))}</h1><p class="note" style="font-size:15px;margin-top:4px">${esc((p.cs||[p.c]).map(catN).join(', '))} · ${esc(t('vw_cnt',{n:vwTotal(p)}))}</p><div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;font-size:14px">${badge(p)}${p.s?`<b style="color:var(--brand)">${p.s}/100 ${esc(t('pts'))}</b>`:''}${r?`<span class="star">★ ${r}</span><span class="note">${esc(t('rv',{n:rc}))}</span>`:''}</div></div></div>
+ <div class="two pro" style="margin-top:4px"><div>
+ ${mine?subBox(p)+statBox(p):''}
+ <div class="kv"><div><span>${esc(t('p_exp'))}</span><b>${esc(t('yrs',{n:p.y}))}</b><small class="note" style="display:block">${esc(t('since',{y:new Date().getFullYear()-p.y}))}</small></div><div><span>${esc(t('p_jobs'))}</span><b>${p.j}</b></div><div><span>${esc(t('p_price'))}</span><b>${esc(price(p))}</b></div><div><span>${esc(t('p_resp'))}</span><b>${esc(t('resp',{n:p.rs}))}</b></div><div><span>${esc(t('p_lic'))}</span><b>${esc(firm?(p.lic?t('lic_y'):t('lic_n')):t('lic_na'))}</b></div><div><span>${esc(t('p_id'))}</span><b>${esc(p.my?t('id_ok'):t('id_no'))}</b></div></div>
+ <div class="box" style="margin-top:10px;display:flex;gap:10px;align-items:flex-start">${ic('pin')}<div><b style="font-size:14px">${esc(t('p_area'))}</b><p style="font-size:14.5px">${esc(RG[p.v].n)}: ${esc(p.nat?t('nat'):p.t.join(', '))}</p></div></div>
+ ${p.s?'':`<div class="box" style="margin-top:10px;background:var(--pan)"><b>${esc(t('exam_t'))}</b><p class="note" style="margin-top:4px">${esc(t('cert_why'))}</p>${mine?(S.exam?`<p class="ok" style="margin-top:8px">${esc(t('exam_ok'))}</p>`:`<button class="btn sm" data-exam style="margin-top:10px">${esc(t('exam_b'))}</button>`):''}</div>`}
+ <h2 style="font-size:20px;margin:22px 0 10px">${esc(t('pf_t'))}</h2>
+ ${worksPub(p)}${mine?`<a class="btn o sm" href="#works" style="margin-top:10px">${ic('camera')}${esc(t('w_link'))}</a>`:''}${p.j>0&&!p.added&&!(p.works||[]).length?`<div class="pf">${PF.map((f,i)=>`<figure>${f(...PFC[(i+(p.av||0))%3])}<figcaption>${esc(t('pf')[i])}</figcaption></figure>`).join('')}</div>`:`<p class="note">—</p>`}
+ ${p.s&&!p.added?`<h2 style="font-size:20px;margin:22px 0 4px">${esc(t('rv_t'))}</h2>${p.rv.map((x,i)=>`<div class="rv"><b>${esc(RVN[p.rn[i]])}</b> <span class="star">${'★'.repeat(5-(i===2&&p.rt<4.6?1:0))}</span><p>${esc(RV[x])}</p></div>`).join('')}`:''}
+ <p class="note" style="margin-top:14px">${esc(t('sample'))}</p>
+ </div><div class="stick"><div class="box ${mine?'mybox':''}">
+ ${mine?`<p class="ok" style="margin-bottom:10px">${esc(t('mine'))}</p>`:''}
+ <div style="display:grid;gap:8px">${hasP(p)?`<a class="btn w" href="#chat-${esc(p.id)}">${ic('chat')}${esc(t('b_chat'))}</a><a class="btn a w" href="#deal-${esc(p.id)}">${ic('doc')}${esc(deal&&deal.ok?t('deal_t'):t('b_deal'))}</a>`:`<p class="note">${esc(t('pass_need',{c:catN(p.c)}))}</p>${passBtn(p.c)}${visBox()}`}
+ <div class="g2"><button class="btn o sm" data-fav="${esc(p.id)}" aria-pressed="${fav}">${ic('heart')}${esc(fav?t('b_faved'):t('b_fav'))}</button><button class="btn o sm" data-cmp="${esc(p.id)}" aria-pressed="${cm}">${ic('cmp')}${esc(cm?t('b_cmpd'):t('b_cmp'))}</button></div></div>
+ ${phoneBlock(p,deal)}
+ ${hasP(p)?`<label class="f">${esc(t('meet_t'))}</label><div class="chips">${dd.map(d=>`<button class="chip" data-meet="${d}" aria-pressed="${S.meet[p.id]===d}">${d}</button>`).join('')}</div>`:''}
+ ${S.meet[p.id]?`<p class="ok" style="margin-top:8px">${esc(t('meet_ok',{d:S.meet[p.id],w:firm?t('w_office'):t('w_site')}))}</p>`:''}
+ </div></div></div>`)};
+
+const phoneBlock=(p,deal)=>{if(!hasP(p))return '';const d=dispOf(p.id),dp=`<div style="margin-top:10px">${d?`<p class="note">${esc(d.st?t('disp_done'):t('disp_sent'))}</p>`:`<button class="lnk" data-disp="${esc(p.id)}" style="color:var(--bad)">${esc(t('disp_b'))}</button>`}</div>`;if(!(S.shown||[]).includes(p.id))return `<button class="btn o w" data-show="${esc(p.id)}" style="margin-top:12px">${ic('lock')}${esc(t('ph_show'))}</button><p class="note" style="margin-top:6px;font-size:12.5px">${esc(t('ph_logn'))}</p>`;return `<div class="box" style="margin-top:12px;background:var(--tint);border-color:var(--brand)"><span class="note">${esc(t('f_phone'))}</span><p style="font-size:21px;font-weight:800;margin:2px 0">${esc(PHN(p.id))}</p><p class="note">demo${has(p.c)?' · '+esc(left(p.c)):''}</p>${dp}</div>`};
+const priceSec=()=>`<div class="sh"><h2>${esc(t('pr_t'))}</h2></div><p class="note" style="margin:-6px 0 12px">${esc(t('pr_s'))}</p><div class="two"><div class="box"><div class="scroll"><table><tr>${t('pr_h').map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${[...CATK].sort((a,b)=>PP[b]-PP[a]).map(c=>`<tr><td>${esc(catN(c))}</td><td><b style="color:var(--brand)">${fmtN(PP[c])} ${esc(t('sum'))}</b></td><td class="note">${esc(t('lvlp')[PPL(c)])}</td></tr>`).join('')}</table></div></div>
+<div><div class="box" style="background:var(--acct);border:0"><b>${esc(t('pass_t'))}</b><p style="font-size:14.5px;margin-top:6px">${esc(t('pass_s'))}</p><p style="font-size:14.5px;margin-top:8px">${esc(t('pr_why'))}</p></div>
+<div class="box" style="margin-top:10px"><table>${t('pr2').map(([a,b])=>`<tr><td>${esc(a)}</td><td style="text-align:right"><b style="color:${/^(Bepul|Бесплатно|Free|0%)/.test(b)?'var(--ok)':'var(--brand)'}">${esc(b)}</b></td></tr>`).join('')}</table></div></div></div>${exSec()}`;
+const gate=p=>sub(backL('#pro-'+esc(p.id),dn(p)),`<div class="empty">${ic('lock')}<p style="margin-bottom:12px">${esc(t('pass_need',{c:catN(p.c)}))}</p><div style="max-width:420px;margin:0 auto">${passBtn(p.c)}</div></div>`);
+V.chats=()=>{const ids=Object.keys(S.chats).filter(byId);return sub(`<h1>${esc(t('chats_t'))}</h1>`,ids.length?`<div style="display:grid;gap:8px;margin-top:14px">${ids.map(id=>{const p=byId(id),m=S.chats[id],lm=m[m.length-1];return `<a class="pc" href="#chat-${esc(id)}">${avatar(p)}<div><b>${esc(dn(p))}</b><small>${esc(lm?lm.t:'')}</small></div><div>${ic('chev')}</div></a>`}).join('')}</div>`:`<div class="empty">${ic('chat')}<p>${esc(t('chats_e'))}</p><a class="btn" href="#search" style="margin-top:12px">${esc(t('nav_search'))}</a></div>`)};
+
+V.chat=id=>{const p=byId(id);if(!p)return V.chats();if(!hasP(p))return gate(p);const m=S.chats[id]||[{me:0,t:t('hello')}];
+ return sub(backL('#chats',t('chats_t')),`<a class="pc" href="#pro-${esc(p.id)}" style="margin-bottom:10px;box-shadow:none">${avatar(p)}<div><b>${esc(dn(p))}</b><small>${esc(catN(p.c))} · ${esc(t('resp',{n:p.rs}))}</small></div><div>${ic('chev')}</div></a>
+ ${verified()?`<p class="note" style="margin-bottom:8px;display:flex;gap:6px;align-items:center"><span style="color:var(--ok)">${ic('shield')}</span>${esc(t('id_seen'))}</p>`:''}<div class="chat" id="chatbox">${m.map(x=>`<div class="msg ${x.me?'me':''}">${esc(x.t)}</div>`).join('')}</div>
+ <form class="cform" id="cf"><input class="inp" id="ci" placeholder="${esc(t('chat_ph'))}" autocomplete="off"><button class="btn" aria-label="${esc(t('send'))}">${esc(t('send'))}</button></form>
+ `)};
+
+V.deal=id=>{const p=byId(id);if(!p)return V.me();if(!hasP(p))return gate(p);const d=S.deals[id]||{amt:10000000,ok:0,s:[0,0,0],ph:[0,0,0],star:0};
+ const st=d.s,cur=st.findIndex(x=>x<2),allDone=cur===-1;
+ return sub(backL('#pro-'+esc(id),dn(p)),`<h1>${esc(t('deal_t'))}</h1><p class="lead">${esc(dn(p))} · ${esc(catN(p.c))}</p>
+ <div class="two" style="margin-top:14px"><div>
+ <div class="box" style="margin-bottom:10px;background:var(--pan)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="note">${esc(t('comm'))}</span><b>${fmtN(d.amt*0.05)} ${esc(t('sum'))}</b></div><p class="ok" style="font-size:14px">${esc(t('comm_c'))}</p></div>
+ ${d.ok?'':`<div class="box"><label class="f" for="damt" style="margin-top:0">${esc(t('deal_amt'))}</label><input class="inp" id="damt" type="number" inputmode="numeric" min="100000" step="100000" value="${d.amt}"><p class="note" style="margin-top:8px">${esc(t('deal_note'))}</p><button class="btn a w" data-sign style="margin-top:12px">${ic('shield')}${esc(t('deal_go'))}</button></div>`}
+ ${d.ok?`<p class="ok">${esc(t('phone'))}</p>`:''}
+ ${t('stg').map((n,i)=>{const pc=[30,30,40][i],amt=Math.round(d.amt*pc/100);return `<div class="stg ${st[i]===2?'done':''}" style="${d.ok?'':'opacity:.55'}"><b>${pc}%</b><div><b style="font-size:15.5px">${esc(n)} · ${fmtN(amt)} ${esc(t('sum'))}</b><small>${esc(t('sts')[st[i]])}${d.ph[i]?` · 📷 ${d.ph[i]}`:''}</small></div>${d.ok&&i===cur?`<button class="btn sm ${st[i]?'a':''}" data-stg="${i}">${esc(st[i]?t('b_acc'):t('b_lock'))}</button>`:''}</div>`}).join('')}
+ </div><div>
+ ${d.ok&&!allDone&&st[cur]===1?`<div class="box"><b>${esc(t('photo_t'))}: ${esc(t('stg')[cur])}</b><label class="btn o sm" style="margin-top:10px;cursor:pointer">${ic('camera')}${esc(t('photo_b'))}<input type="file" id="phf" accept="image/*" multiple hidden></label><div class="thumbs" id="thumbs"></div></div>`:''}
+ ${allDone?`<div class="box"><p class="ok">${esc(t('deal_done'))}</p><label class="f">${esc(t('rate_t'))}</label><div class="stars">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-pressed="${d.star>=n}" aria-label="${n}">★</button>`).join('')}</div>${d.star?`<p class="ok" style="margin-top:8px">${esc(t('rated'))}</p>`:''}</div>`:''}
+ </div></div>`)};
+
+V.post=()=>{const w=PD;return sub(`<h1>${esc(t('post_t'))}</h1><p class="lead">${esc(t('post_s'))}</p>`,`<div class="two" style="margin-top:8px"><form id="pf" class="box" novalidate>
+ <label class="f" style="margin-top:0">${esc(t('f_cat'))}</label><div class="chips">${CATK.map(c=>`<button type="button" class="chip" data-pc="${c}" aria-pressed="${w.c===c}">${esc(catN(c))}</button>`).join('')}</div>
+ <label class="f" for="pt">${esc(t('f_title'))}</label><input class="inp" id="pt" placeholder="${esc(t('f_title_ph'))}" value="${esc(w.title||'')}">
+ <label class="f">${esc(t('f_when'))}</label><div class="chips">${t('when').map((x,i)=>`<button type="button" class="chip" data-pw="${i}" aria-pressed="${w.when===i}">${esc(x)}</button>`).join('')}</div>
+ <label class="f">${esc(t('f_bud'))}</label><div class="chips">${t('bud').map((x,i)=>`<button type="button" class="chip" data-pb="${i}" aria-pressed="${w.bud===i}">${esc(x)}</button>`).join('')}</div>
+ <label class="f" for="ptx">${esc(t('f_txt'))}</label><textarea class="inp" id="ptx" placeholder="${esc(t('f_txt_ph'))}">${esc(w.txt||'')}</textarea>
+ <label class="f">${esc(t('f_loc'))}</label><button type="button" class="locb" data-loc style="margin:0">${ic('pin')}<span>${esc(locName())}</span></button>
+ <p class="lock">${ic('lock')}${esc(t('post_priv'))}</p><button class="btn a w" style="margin-top:12px">${esc(t('post_go'))}</button></form>
+ <div><h2 style="font-size:20px;margin-bottom:8px">${esc(t('ads_t'))}</h2>${S.ads.length?S.ads.map(adCard).join(''):`<p class="note">${esc(t('ads_e'))}</p>`}</div></div>`)};
+const adCard=a=>`<div class="box" style="margin-bottom:10px"><b>${esc(a.title)}</b><p class="note">${esc(catN(a.c))} · ${esc(shortD(a.tum))}, ${esc(RG[a.vil]?.n||'')} · ${esc(t('when')[a.when]??'')} · ${esc(t('bud')[a.bud]??'')}</p>
+ <p style="font-weight:700;font-size:14px;margin:10px 0 2px">${esc(t('offers'))} (${a.of.length})</p>${a.of.map(o=>{const p=byId(o.p);if(!p)return '';return `<div class="stg" style="grid-template-columns:44px minmax(0,1fr) auto">${avatar(p).replace('class="av"','class="av" style="width:44px;height:44px;font-size:15px;background:'+AVC[p.av||0]+'"')}<div><a href="#pro-${esc(p.id)}" style="font-weight:700;text-decoration:none;color:var(--ink)">${esc(dn(p))}</a><small>${p.s?esc(t('lvl')[lvl(p.s)[0]])+' · '+p.s+' '+esc(t('pts'))+' · ':''}${esc(t('o_price'))}: ${fmtN(o.a)} ${esc(t('sum'))}</small></div>${a.pick===o.p?`<a class="btn sm o" href="#chat-${esc(p.id)}">${esc(t('o_picked'))}</a>`:(has(p.c)?`<button class="btn sm" data-opick="${esc(a.id)}|${esc(p.id)}">${esc(t('o_pick'))}</button>`:`<button class="btn sm a" data-pass="${p.c}">${ic('lock')}${fmtN(PP[p.c])}</button>`)}</div>`}).join('')}</div>`;
+let PD={c:'arx',when:1,bud:1};
+
+V.join=()=>{const j=JD,r=RG[j.vil]||R0(),ty=j.ty||'u',cats=j.cs||[],mon=cats.reduce((a,c)=>a+mFee(ty,c),0),reg=EXP[ty].reg;
+ if(!verified())return sub(`<h1>${esc(t('jn_t'))}</h1><p class="lead">${esc(t('jn_s'))}</p>`,`<div class="box" style="margin-top:12px;max-width:720px"><b style="font-size:17px">${esc(t('ver_need'))}</b><p class="note" style="margin-top:6px">${esc(t('ver_s'))}</p><button class="btn a w" data-myid style="margin-top:14px">${ic('shield')}${esc(t('ver_b'))}</button></div><div style="max-width:720px">${exSec()}</div>`);
+ return sub(`<h1>${esc(t('jn_t'))}</h1><p class="lead">${esc(t('jn_s'))}</p>`,`<div class="two" style="margin-top:12px"><form id="jf" class="box" novalidate>
+ <p class="ok">${esc(t('ver_ok',{n:S.client.nm}))}</p>
+ <label class="f">${esc(t('ty_t'))}</label><div class="chips">${['u','f'].map(k=>`<button type="button" class="chip" data-jty="${k}" aria-pressed="${ty===k}">${esc(t('ty')[k])}</button>`).join('')}</div>
+ <label class="f" for="jn">${esc(t('f_name'))}</label><input class="inp" id="jn" value="${esc(j.name??(ty==='u'?S.client.nm:''))}" placeholder="${esc(t('f_name_ph'))}">
+ ${ty==='f'?`<label class="f" for="js">${esc(t('f_stir'))}</label><input class="inp" id="js" inputmode="numeric" maxlength="9" value="${esc(j.stir||'')}" style="max-width:240px">`:''}
+ <label class="f">${esc(t('f_dirs'))}</label><div class="chips">${CATK.map(c=>`<button type="button" class="chip" data-jcat="${c}" aria-pressed="${cats.includes(c)}">${esc(catN(c))} · ${fmtA(mFee(ty,c))}</button>`).join('')}</div>
+ <label class="f" for="jv">${esc(t('f_vil'))}</label><select class="inp" id="jv">${REG.map(x=>`<option value="${x.k}" ${x.k===r.k?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <label class="f">${esc(t('f_tums'))} <button type="button" class="lnk" data-jall style="margin-left:6px">${esc(t('pick_all'))}</button></label><div class="chips">${r.d.map(d=>`<button type="button" class="chip" data-jt="${esc(d)}" aria-pressed="${(j.t||[]).includes(d)}">${esc(shortD(d))}</button>`).join('')}</div>
+ <div class="g2"><div><label class="f" for="jy">${esc(t('f_exp'))}</label><input class="inp" id="jy" type="number" min="0" max="60" value="${esc(j.y??5)}"></div><div><label class="f" for="jpr">${esc(t('f_price'))}</label><input class="inp" id="jpr" type="number" min="0" step="1000" inputmode="numeric" value="${esc(j.pr||'')}"></div></div>
+ <label class="f" for="ju">${esc(t('f_unit'))}</label><select class="inp" id="ju">${Object.entries(t('units')).map(([k,v])=>`<option value="${k}" ${j.u===k?'selected':''}>${esc(v)}</option>`).join('')}</select>
+ <label class="f">${esc(t('pf_up'))}</label><label class="btn o sm" style="cursor:pointer">${ic('camera')}${esc(t('photo_b'))}<input type="file" id="jpf" accept="image/*" multiple hidden></label> <b class="note" id="jpfn" style="margin-left:8px">${j.pf||0}</b><div class="thumbs" id="jth"></div><p class="note" style="margin-top:6px">${esc(t('pf_rule'))}</p>
+ </form><div class="stick"><div class="box"><b>${esc(t('sum_t'))}</b><table style="margin-top:6px"><tr><td>${esc(t('sum_reg'))}</td><td style="text-align:right">${fmtN(reg)}</td></tr><tr><td>${esc(t('sum_m',{n:cats.length}))}</td><td style="text-align:right">${fmtN(mon)}</td></tr><tr><td><b>${esc(t('sum_1'))}</b></td><td style="text-align:right"><b style="font-size:19px;color:var(--brand)">${fmtN(reg+mon)} ${esc(t('sum'))}</b></td></tr><tr><td>${esc(t('sum_next'))}</td><td style="text-align:right"><b>${fmtN(mon)} ${esc(t('sum'))}</b></td></tr></table>
+ <label class="f">${esc(t('pay_m'))}</label><div class="chips">${['Click','Payme','Uzcard / Humo'].map(m=>`<button type="button" class="chip" data-pm2="${m}" aria-pressed="${PM===m}">${m}</button>`).join('')}</div>
+ <button class="btn a w" data-jgo style="margin-top:14px">${esc(t('jn_pay',{p:fmtN(reg+mon)}))}</button><p class="note" style="margin-top:8px">${esc(t('pay_note'))}</p><p class="note" style="margin-top:8px">${esc(t('cert_why'))}</p></div></div></div>`)};
+let JD={vil:null,t:[],y:5,u:'m2',cs:[],ty:'u',pf:0};
+
+
+V.me=()=>{const favs=S.fav.map(byId).filter(Boolean),deals=Object.entries(S.deals).filter(([id,d])=>d.ok&&byId(id));const mp=S.me&&byId(S.me.pid);
+ return sub(`<h1>${esc(t('me_t'))}</h1>`,`<div class="two" style="margin-top:14px"><div>
+ ${verified()?`<div class="box" style="margin-bottom:12px;border-color:var(--ok);display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="color:var(--ok)">${ic('shield')}</span><div style="flex:1"><b>${esc(S.client.nm)}</b><p class="note">${esc(t('id_card'))} · MyID · ${esc(S.client.ps)}</p></div><button class="lnk" data-iddel style="color:var(--bad)">${esc(t('id_del'))}</button><p class="note" style="flex-basis:100%">${esc(t('id_seen'))}</p></div>`:`<div class="box" style="margin-bottom:12px;background:var(--acct);border:0"><b>${esc(t('id_need'))}</b><button class="btn a sm" data-myid style="margin-top:10px">${ic('shield')}${esc(t('id_go'))}</button></div>`}
+ <div class="box" style="display:grid;gap:12px">
+  <div style="display:flex;align-items:center;gap:10px">${ic('pin')}<div style="flex:1"><span class="note">${esc(t('my_loc'))}</span><br><b>${esc(locName())}</b></div><button class="btn o sm" data-loc>${esc(t('change'))}</button></div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="note" style="flex:1">${esc(t('lang'))}</span><div class="lsw">${['uz','ru','en'].map(l=>`<button data-lang="${l}" aria-pressed="${LANG===l}">${l.toUpperCase()}</button>`).join('')}</div></div></div>
+ <h2 style="font-size:19px;margin:20px 0 4px">${esc(t('log_t'))}</h2><p class="note" style="margin-bottom:8px">${esc(t('log_s'))}</p>${(S.log||[]).length?`<div class="box" style="padding:8px 12px">${logList(S.log.slice(0,20),0)}</div>`:`<p class="note">${esc(t('log_e'))}</p>`}
+ <h2 style="font-size:19px;margin:20px 0 8px">${esc(t('passes_t'))}</h2>${CATK.filter(has).map(c=>`<button class="pc" data-cat="${c}" style="margin-bottom:8px;width:100%;text-align:left;font:inherit"><div class="av" style="background:var(--tint);color:var(--brand)">${ic(c)}</div><div><b>${esc(catN(c))}</b><small>${esc(left(c))}</small></div><div>${ic('chev')}</div></button>`).join('')||`<p class="note">${esc(t('passes_e'))}</p>`}
+ ${mp?`<h2 style="font-size:19px;margin:20px 0 8px">${esc(t('my_pro'))}</h2>${card(mp)}<a class="btn o sm" href="#works" style="margin-top:8px">${ic('camera')}${esc(t('w_link'))}</a>`:`<div class="join" style="margin-top:16px"><div><h2 style="font-size:20px">${esc(t('join_t'))}</h2><p style="margin-top:4px">${esc(t('join_s'))}</p></div><a class="btn a" href="#join">${esc(t('join_b'))}</a></div>`}
+ <h2 style="font-size:19px;margin:20px 0 8px">${esc(t('deals_t'))}</h2>${deals.length?deals.map(([id,d])=>{const p=byId(id),dc=d.s.filter(x=>x===2).length;return `<a class="pc" href="#deal-${esc(id)}" style="margin-bottom:8px">${avatar(p)}<div><b>${esc(dn(p))}</b><small>${fmtN(d.amt)} ${esc(t('sum'))} · ${dc}/3</small></div><div>${ic('chev')}</div></a>`}).join(''):`<p class="note">${esc(t('deals_e'))}</p>`}
+ <h2 style="font-size:19px;margin:20px 0 8px">${esc(t('ads_t'))}</h2>${S.ads.length?`<a class="lnk" href="#post">${S.ads.length} →</a>`:`<p class="note">${esc(t('ads_e'))}</p>`}
+ </div><div>
+ <h2 style="font-size:19px;margin-bottom:8px">${esc(t('favs'))}</h2><div style="display:grid;gap:8px">${favs.map(card).join('')||`<p class="note">${esc(t('favs_e'))}</p>`}</div>
+ <div class="btns" style="margin-top:20px"><a class="btn o sm" href="#admin">${ic('grid')}${esc(t('adm'))}</a><button class="btn o sm" data-reset style="border-color:var(--bad);color:var(--bad)">${esc(t('reset'))}</button></div>
+ </div></div>`)};
+
+V.admin=()=>{const all=pros();const rows=REG.map(r=>{const l=all.filter(p=>p.v===r.k),cov=r.d.filter(d=>l.some(p=>p.t.includes(d))).length;return{r,n:l.length,c:l.filter(p=>p.s).length,cov:Math.round(cov/r.d.length*100)}});
+ return sub(backL('#me',t('me_t'))+`<h1>${esc(t('adm_t'))}</h1><p class="lead">${esc(t('adm_s'))}</p>`,`
+ ${exSec()}<div class="kv" style="margin-top:14px"><div><span>${esc(t('st_pro'))}</span><b style="font-size:24px">${fmtN(all.length)}</b></div><div><span>${esc(t('st_cert'))}</span><b style="font-size:24px">${fmtN(all.filter(p=>p.s).length)}</b></div><div><span>${esc(t('st_dist'))}</span><b style="font-size:24px">${NDIST}</b></div><div><span>${esc(t('cov'))}</span><b style="font-size:24px">${Math.round(rows.reduce((a,x)=>a+x.cov*x.r.d.length,0)/NDIST)}%</b></div></div>
+ <div class="two" style="margin-top:18px"><div class="box"><b>${esc(t('adm_log'))}</b><p class="note" style="margin-bottom:6px">${esc(t('adm_log_s'))}</p>${(S.log||[]).length?logList(S.log.slice(0,30),1):`<p class="note">${esc(t('log_e'))}</p>`}</div>
+ <div class="box"><b>${esc(t('adm_disp'))}</b>${(S.disp||[]).length?(S.disp).map((d,i)=>{const p=byId(d.p);return p?`<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(d.cl)} → ${esc(p.n)}</b><small>${ftm(d.ts)} · ${esc(catN(p.c))}</small></div>${d.st?`<span class="ok">✓</span>`:`<button class="btn sm" data-res="${i}">${esc(t('adm_res'))}</button>`}</div>`:''}).join(''):`<p class="note" style="margin-top:6px">${esc(t('adm_disp_e'))}</p>`}</div></div>
+ <div class="two" style="margin-top:18px"><div class="box"><b>${esc(t('cov'))}</b><p class="note" style="margin-bottom:8px">${esc(t('cov_s'))}</p>${rows.sort((a,b)=>a.cov-b.cov).map(x=>`<div class="bar"><span>${esc(x.r.n)}</span><i><b style="width:${x.cov}%;${x.cov<30?'background:var(--acc)':''}"></b></i><em>${x.cov}%</em></div>`).join('')}
+ <div class="scroll" style="margin-top:12px"><table><tr><th>${esc(t('col_reg'))}</th><th>${esc(t('col_all'))}</th><th>${esc(t('col_cert'))}</th></tr>${REG.map(r=>{const x=rows.find(y=>y.r===r);return `<tr><td>${esc(r.n)}</td><td>${x.n}</td><td>${x.c}</td></tr>`}).join('')}</table></div></div>
+ <div><form id="af" class="box" novalidate><b>${esc(t('add_t'))}</b>
+ <label class="f" for="an">${esc(t('f_name'))}</label><input class="inp" id="an" placeholder="${esc(t('f_name_ph'))}">
+ <label class="f" for="ac">${esc(t('f_kasb'))}</label><select class="inp" id="ac">${CATK.map(c=>`<option value="${c}">${esc(catN(c))}</option>`).join('')}</select>
+ <label class="f" for="av">${esc(t('f_vil'))}</label><select class="inp" id="av">${REG.map(x=>`<option value="${x.k}" ${x.k===AV?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <label class="f" for="ad">${esc(t('dist_area'))}</label><select class="inp" id="ad">${RG[AV].d.map(d=>`<option>${esc(d)}</option>`).join('')}</select>
+ <label style="display:flex;gap:10px;margin-top:14px;font-size:14.5px;align-items:flex-start"><input type="checkbox" id="acs" style="width:22px;height:22px;flex:none;margin:0"> ${esc(t('consent'))}</label>
+ <button class="btn w" style="margin-top:14px">${esc(t('add_go'))}</button></form>
+ <div class="box" style="margin-top:12px"><b>${esc(t('rev_t'))}</b><table style="margin-top:6px">${t('rev').map(([a,b])=>`<tr><td>${esc(a)}</td><td style="text-align:right"><b>${esc(b)}</b></td></tr>`).join('')}<tr><td><b>${esc(t('rev_tot'))}</b></td><td></td></tr></table><p class="note" style="margin-top:6px">${esc(t('rev_n'))}</p></div>
+ </div></div>`)};
+let AV='nam';
+
+Object.assign(L.uz,{w_t:'Portfolio va ishlarim',w_s:"Har bir yo'nalish uchun alohida bo'lim. Ish joylash shu yo'nalish obunasi to'langandan keyin ochiladi.",w_none:"Ishlarni joylash uchun avval usta yoki firma sifatida ro'yxatdan o'ting.",w_open:'Ochiq',w_lock:"Yopiq: {p} so'm/oy",w_unlock:"{p} so'm to'lab ochish",w_add:"Ish qo'shish",w_ti:'Ish nomi',w_ti_ph:"Masalan: 2 qavatli uy, Chust",w_ar:'Maydon, m²',w_yr:'Yil',w_ds:'Tuman',w_tx:'Tavsif',w_tx_ph:"Nima qilindi, material, muddat…",w_ph:"Rasmlar (oldin / keyin), 6 tagacha",w_go:"Ishni joylash",w_ok:"Ish joylandi va moderatsiyaga yuborildi",w_need:"Ish nomini yozing va kamida 1 ta rasm qo'shing",w_cnt:'{n} ta ish',w_e:"Bu yo'nalishda hali ish yo'q.",w_del:"O'chirish",w_mod:"Moderator rasmlarda telefon, manzil yoki boshqa birovning ishi yo'qligini tekshiradi.",dir_t:"Yo'nalishni ochish",dir_s:"Shu yo'nalishda ish joylash va mijozlarga ko'rinish uchun oylik obuna. Keyingi oylarda umumiy oylik to'lovingizga qo'shiladi.",dir_go:"{p} so'm to'lash",dir_ok:"Yo'nalish ochildi: endi ish joylashingiz mumkin",w_link:'Portfolio va ishlarim'});
+Object.assign(L.ru,{w_t:'Портфолио и мои работы',w_s:'Отдельный раздел для каждого направления. Размещение работ открывается после оплаты подписки на это направление.',w_none:'Чтобы размещать работы, сначала зарегистрируйтесь как мастер или фирма.',w_open:'Открыто',w_lock:'Закрыто: {p} сум/мес',w_unlock:'Открыть за {p} сум',w_add:'Добавить работу',w_ti:'Название работы',w_ti_ph:'Например: двухэтажный дом, Чуст',w_ar:'Площадь, м²',w_yr:'Год',w_ds:'Район',w_tx:'Описание',w_tx_ph:'Что сделано, материалы, сроки…',w_ph:'Фото (до / после), до 6',w_go:'Разместить работу',w_ok:'Работа размещена и отправлена на модерацию',w_need:'Укажите название и добавьте хотя бы 1 фото',w_cnt:'Работ: {n}',w_e:'В этом направлении пока нет работ.',w_del:'Удалить',w_mod:'Модератор проверяет, что на фото нет телефона, адреса или чужих работ.',dir_t:'Открыть направление',dir_s:'Ежемесячная подписка, чтобы размещать работы в этом направлении и быть видимым клиентам. Со следующего месяца добавляется к общей сумме.',dir_go:'Оплатить {p} сум',dir_ok:'Направление открыто: можно размещать работы',w_link:'Портфолио и мои работы'});
+Object.assign(L.en,{w_t:'Portfolio and my work',w_s:'A separate section for each trade. Posting work opens once that trade’s subscription is paid.',w_none:'To post work, first sign up as a tradesperson or firm.',w_open:'Open',w_lock:'Locked: {p} UZS/mo',w_unlock:'Unlock for {p} UZS',w_add:'Add a job',w_ti:'Job title',w_ti_ph:'e.g. two-storey house, Chust',w_ar:'Area, m²',w_yr:'Year',w_ds:'District',w_tx:'Description',w_tx_ph:'What was done, materials, time…',w_ph:'Photos (before / after), up to 6',w_go:'Post the job',w_ok:'Job posted and sent for moderation',w_need:'Enter a title and add at least 1 photo',w_cnt:'{n} jobs',w_e:'No jobs in this trade yet.',w_del:'Delete',w_mod:'A moderator checks photos for phone numbers, addresses or someone else’s work.',dir_t:'Unlock a trade',dir_s:'Monthly subscription to post work in this trade and be visible to clients. From next month it is added to your total.',dir_go:'Pay {p} UZS',dir_ok:'Trade unlocked: you can post work now',w_link:'Portfolio and my work'});
+let WC=null,WF=[],DIRC=null;
+const myP=()=>S.me&&byId(S.me.pid);
+const shrink=f=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);r(c.toDataURL('image/jpeg',.7))};im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
+const workCard=(w,own)=>`<div class="box" style="margin-top:10px"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>${esc(w.ti)}</b><p class="note">${[w.ar?w.ar+' m²':'',w.yr||'',w.d?shortD(w.d):''].filter(Boolean).map(esc).join(' · ')}</p></div>${own?`<button class="lnk" data-wdel="${esc(w.id)}" style="color:var(--bad)">${esc(t('w_del'))}</button>`:''}</div>${w.tx?`<p style="font-size:14.5px;margin-top:6px">${esc(w.tx)}</p>`:''}<div class="thumbs">${(w.ph||[]).map(u=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)?`<img src="${u}" alt="" style="width:110px;height:84px">`:'').join('')}</div></div>`;
+const worksPub=p=>{const ws=p.works||[];if(!ws.length)return '';const cs=[...new Set(ws.map(w=>w.c))];return cs.map(c=>`<p style="font-weight:700;margin-top:12px">${esc(catN(c))} <span class="note">· ${esc(t('w_cnt',{n:ws.filter(w=>w.c===c).length}))}</span></p>${ws.filter(w=>w.c===c).map(w=>workCard(w,0)).join('')}`).join('')};
+V.works=()=>{const p=myP();if(!p)return sub(`<h1>${esc(t('w_t'))}</h1>`,`<div class="empty">${ic('camera')}<p>${esc(t('w_none'))}</p><a class="btn a" href="#join" style="margin-top:12px">${esc(t('join_b'))}</a></div>`);
+ const ty=p.ty||'u',own=p.cs||[p.c],r=RG[p.v],ws=p.works||[];if(!WC)WC=own[0];
+ const tabs=CATK.map(c=>{const o=own.includes(c);return `<button class="cat" data-wc="${c}" aria-pressed="${WC===c}" style="${o?'':'opacity:.75'}"><i>${ic(c)}</i><span>${esc(catN(c))}<small>${o?esc(t('w_open'))+' · '+esc(t('w_cnt',{n:ws.filter(w=>w.c===c).length})):esc(t('w_lock',{p:fmtN(mFee(ty,c))}))}</small></span></button>`}).join('');
+ const open=own.includes(WC);
+ return sub(backL('#me',t('me_t'))+`<h1>${esc(t('w_t'))}</h1><p class="lead">${esc(t('w_s'))}</p>`,`<div class="cats" style="margin-top:14px">${tabs}</div>
+ <div class="two" style="margin-top:16px"><div>${open?`<form id="wf" class="box" novalidate><b style="font-size:17px">${esc(t('w_add'))}: ${esc(catN(WC))}</b>
+ <label class="f" for="wt">${esc(t('w_ti'))}</label><input class="inp" id="wt" placeholder="${esc(t('w_ti_ph'))}">
+ <div class="g2"><div><label class="f" for="wa">${esc(t('w_ar'))}</label><input class="inp" id="wa" type="number" min="0" inputmode="numeric"></div><div><label class="f" for="wy">${esc(t('w_yr'))}</label><input class="inp" id="wy" type="number" min="1980" max="2100" value="${new Date().getFullYear()}"></div></div>
+ <label class="f" for="wd">${esc(t('w_ds'))}</label><select class="inp" id="wd">${r.d.map(d=>`<option ${p.t.includes(d)?'':''}>${esc(d)}</option>`).join('')}</select>
+ <label class="f" for="wx">${esc(t('w_tx'))}</label><textarea class="inp" id="wx" placeholder="${esc(t('w_tx_ph'))}"></textarea>
+ <label class="f">${esc(t('w_ph'))}</label><label class="btn o sm" style="cursor:pointer">${ic('camera')}${esc(t('photo_b'))}<input type="file" id="wfi" accept="image/*" multiple hidden></label><div class="thumbs" id="wth">${WF.map(u=>`<img src="${u}" alt="">`).join('')}</div>
+ <p class="note" style="margin-top:8px">${esc(t('w_mod'))}</p><button class="btn a w" style="margin-top:12px">${esc(t('w_go'))}</button></form>`:`<div class="box" style="background:var(--acct);border:0"><b style="font-size:17px">${esc(catN(WC))}</b><p style="margin-top:6px">${esc(t('dir_s'))}</p><button class="btn a w" data-dir="${WC}" style="margin-top:12px">${ic('lock')}${esc(t('w_unlock',{p:fmtN(mFee(ty,WC))}))}</button></div>`}</div>
+ <div>${own.includes(WC)?(ws.filter(w=>w.c===WC).map(w=>workCard(w,1)).join('')||`<p class="note">${esc(t('w_e'))}</p>`):''}<div style="margin-top:14px">${subBox(p)}</div></div></div>`)};
+
+V.compare=()=>{const c=S.cmp.map(byId).filter(Boolean);if(c.length<2)return sub(`<h1>${esc(t('cmp_t'))}</h1>`,`<div class="empty">${ic('cmp')}<p>${esc(t('cmp_e'))}</p></div>`);
+ const rows=[[t('pts'),p=>p.s||'—'],[t('lvl')[0].slice(0,0)||'★',p=>{const[r]=rating(p);return r?'★ '+r:'—'}],[t('p_exp'),p=>t('yrs',{n:p.y})],[t('p_jobs'),p=>p.j],[t('p_price'),p=>price(p)],[t('p_area'),p=>t('tier')[tier(p)]??'—'],[t('p_resp'),p=>t('resp',{n:p.rs})]];
+ return sub(`<h1>${esc(t('cmp_t'))}</h1>`,`<div class="scroll" style="margin-top:14px"><table><tr><th></th>${c.map(p=>`<th style="color:var(--ink)"><a href="#pro-${esc(p.id)}" style="color:inherit">${esc(dn(p))}</a><br><small class="note">${esc(catN(p.c))}</small></th>`).join('')}</tr>${rows.map(([n,f])=>`<tr><th>${esc(n)}</th>${c.map(p=>`<td>${esc(f(p))}</td>`).join('')}</tr>`).join('')}</table></div><button class="btn o sm" data-cmpclr style="margin-top:14px">${esc(t('cmp_clr'))}</button>`)};
+
+const HERO=`<svg viewBox="0 0 420 300" role="img" aria-label="Obod.uy"><defs><clipPath id="hc"><rect width="420" height="300" rx="26"/></clipPath></defs><g clip-path="url(#hc)"><rect width="420" height="300" fill="#0F8086"/><circle cx="330" cy="70" r="34" fill="#F2C230"/><path d="M0 230 Q110 200 210 222 T420 214V300H0z" fill="#0A5E62"/>
+<g><rect x="70" y="128" width="200" height="110" fill="#F5EFE4"/><path d="M58 132 170 64l112 68z" fill="#C8491F"/><path d="M140 238v-58a30 30 0 0 1 60 0v58z" fill="#0B6E73"/><path d="M148 238v-56a22 22 0 0 1 44 0v56" fill="none" stroke="#F2C230" stroke-width="3"/><rect x="88" y="152" width="34" height="34" fill="#9FD7DD" stroke="#fff" stroke-width="4"/><rect x="218" y="152" width="34" height="34" fill="#9FD7DD" stroke="#fff" stroke-width="4"/>
+<g fill="#D2724B" opacity=".9">${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${284+c*22+(r%2)*11}" y="${216-r*13}" width="20" height="11"/>`).join('')).join('')}</g></g>
+<g stroke="#FFFFFF" stroke-width="4" fill="none" opacity=".9"><path d="M330 238V110M330 110h-90M330 120l-20-10M300 110v18"/><path d="M330 238h-12M330 238h12"/></g><rect x="290" y="128" width="20" height="14" fill="#F2C230"/>
+<rect x="0" y="238" width="420" height="62" fill="#08565A"/><g fill="#0F8086">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*56}" y="262" width="40" height="6" rx="3"/>`).join('')}</g></g></svg>`;
+
+/* ================= router & render ================= */
+let RT='home',ARG='';
+function route(){const h=(location.hash||'#home').slice(1);const i=h.indexOf('-');RT=i<0?h:h.slice(0,i);ARG=i<0?'':h.slice(i+1);if(!V[RT]){RT='home';ARG=''}render(true)}
+function render(top){
+ document.documentElement.lang=LANG;
+ $('#app').innerHTML=V[RT](ARG);
+ const nav=[['home','home',t('nav_home')],['search','search',t('nav_search')],['post','plus',t('nav_post')],['chats','chat',t('nav_chats')],['me','user',t('nav_me')]];
+ const cur=({pro:'search',compare:'search',chat:'chats',deal:'me',join:'me',admin:'me',works:'me'})[RT]||RT;
+ const nC=Object.keys(S.chats).length;
+ $('#bnav').innerHTML=nav.map(([k,i,n])=>`<a href="#${k}" class="${k==='post'?'plus':''}" ${cur===k?'aria-current="page"':''}>${ic(i)}<span>${esc(n)}</span>${k==='chats'&&nC?`<span class="dot">${nC}</span>`:''}</a>`).join('');
+ $('#tnav').innerHTML=nav.map(([k,i,n])=>`<a href="#${k}" ${cur===k?'aria-current="page"':''}>${esc(n)}${k==='chats'&&nC?`<span class="dot">${nC}</span>`:''}</a>`).join('');
+ $('#locb').innerHTML=`${ic('pin')}<span>${esc(locName())}</span>`;$('#locb').dataset.loc='';
+ $$('#lsw [data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+ $('#foot').innerHTML=`<span class="logo"><span>Obod<b>.uy</b></span></span><span>${esc(t('foot'))}</span><a href="#admin">${esc(t('adm'))}</a>`;
+ $('#cmpb').innerHTML=S.cmp.length&&RT!=='compare'?`<a class="btn cmpbar" href="#compare">${ic('cmp')}${esc(t('cmp_bar',{n:S.cmp.length}))}</a>`:'';
+ document.title=RT==='home'?'Obod.uy':`${$('h1')?.textContent||''} · Obod.uy`;
+ if(top)scrollTo(0,0);
+ bindView();
+ if(RT==='chat'){const cb=$('#chatbox');cb&&cb.lastElementChild?.scrollIntoView({block:'nearest'})}
+}
+let tt;const toast=m=>{const x=$('#toast');x.textContent=m;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,2800)};
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+
+/* ================= sheet (location / language) ================= */
+let SV=null,FIRST=false,PASSC='arx',PM='Click';
+function openSheet(kind){$('#ov').hidden=false;sheet(kind);setTimeout(()=>{($('#lq')||$('#shb button'))?.focus()},30)}
+function closeSheet(){if(SK==='myid'&&!verified()){toast(t('id_need'));return}$('#ov').hidden=true;SV=null;SK='';if(!verified()&&S.lang)setTimeout(()=>{if($('#ov').hidden)openSheet('myid')},0)}
+let SK='';
+function sheet(kind){
+ SK=kind;$('#shx').style.visibility=kind==='myid'&&!verified()?'hidden':'';if(kind==='myid'){$('#sht').textContent=t('id_t');$('#shb').innerHTML=idSheet();return}
+ if(kind==='dir'){const p=myP(),f=mFee(p.ty||'u',DIRC);$('#sht').textContent=t('dir_t');$('#shb').innerHTML=`<div class="pc" style="box-shadow:none;margin-bottom:10px"><div class="av" style="background:var(--tint);color:var(--brand)">${ic(DIRC)}</div><div><b>${esc(catN(DIRC))}</b><small>${esc(t('ty')[p.ty||'u'])}</small></div><div class="sc"><b>${fmtN(f)}</b><br><small>${esc(t('sum'))}</small></div></div><p>${esc(t('dir_s'))}</p><table style="margin-top:8px"><tr><td>${esc(t('sum_next'))}</td><td style="text-align:right"><b>${fmtN((p.sub?p.sub.m:0)+f)} ${esc(t('sum'))}</b></td></tr></table><label class="f">${esc(t('pay_m'))}</label><div class="chips">${['Click','Payme','Uzcard / Humo'].map(m=>`<button class="chip" data-pm3="${m}" aria-pressed="${PM===m}">${m}</button>`).join('')}</div><button class="btn a w" data-dirgo style="margin-top:14px">${esc(t('dir_go',{p:fmtN(f)}))}</button><p class="note" style="margin-top:8px">${esc(t('pay_note'))}</p>`;return}
+ if(kind==='pass'){$('#sht').textContent=t('pass_t');const c=PASSC,n=pros().filter(p=>inCat(p,c)&&live(p)&&p.v===S.vil).length;
+  $('#shb').innerHTML=`<div class="pc" style="box-shadow:none;margin-bottom:10px"><div class="av" style="background:var(--tint);color:var(--brand)">${ic(c)}</div><div><b>${esc(catN(c))}</b><small>${esc(R0().n)}</small></div><div class="sc"><b>${fmtN(PP[c])}</b><br><small>${esc(t('sum'))}</small></div></div>
+  <p style="font-size:15px">${esc(t('pass_s'))}</p><p class="note" style="margin-top:8px">${esc(n?t('pass_cnt',{n}):t('pass_zero'))}</p>
+  ${n?`<label class="f">${esc(t('pay_m'))}</label><div class="chips">${['Click','Payme','Uzcard / Humo'].map(m=>`<button class="chip" data-pm="${m}" aria-pressed="${PM===m}">${m}</button>`).join('')}</div>
+  <button class="btn a w" data-passgo style="margin-top:16px">${esc(t('pass_go',{p:fmtN(PP[c])}))}</button>`:`<a class="btn w" href="#post" data-close style="margin-top:12px">${esc(t('post_b'))}</a>`}
+  <p class="note" style="margin-top:10px">${esc(t('pay_note'))}</p>`;return}
+ if(kind==='lang'){$('#sht').textContent=t('start_t');$('#shb').innerHTML=`<p class="note" style="margin-bottom:12px">Tilni tanlang · Выберите язык · Choose language</p><div class="lang3">${[['uz',"O'zbekcha"],['ru','Русский'],['en','English']].map(([k,n])=>`<button data-slang="${k}" aria-pressed="${LANG===k}">${n}<span class="note">${k.toUpperCase()}</span></button>`).join('')}</div>`;return}
+ $('#sht').textContent=t('loc_t');
+ const q=($('#lq')?.value||'').trim().toLowerCase();
+ let body=`<input class="inp" id="lq" type="search" placeholder="${esc(t('loc_s'))}" value="${esc(q)}" autocomplete="off" style="margin-bottom:8px">`;
+ if(q){const hits=REG.flatMap(r=>r.d.filter(d=>d.toLowerCase().includes(q)).map(d=>[r,d])).slice(0,40);body+=hits.map(([r,d])=>`<button class="li" data-pt="${r.k}|${esc(d)}">${esc(d)}<small>${esc(r.n)}</small></button>`).join('')||`<p class="note">—</p>`}
+ else if(SV){const r=RG[SV];body+=`<button class="li" data-sv="" style="color:var(--brand)">${ic('back')} ${esc(t('back'))}<small></small></button><p style="font-weight:750;margin:12px 4px 4px">${esc(r.n)}</p>`+r.d.map(d=>`<button class="li" data-pt="${r.k}|${esc(d)}" aria-pressed="${S.vil===r.k&&S.tum===d}">${esc(d)}${d===r.c?`<small>${esc(t('tier')[1])}</small>`:''}</button>`).join('')}
+ else body+=REG.map(r=>`<button class="li" data-sv="${r.k}" aria-pressed="${S.vil===r.k}">${esc(r.n)}<small>${r.d.length} ${ic('chev').replace('class="i"','class="i" style="width:16px;height:16px;vertical-align:-3px"')}</small></button>`).join('');
+ const keep=document.activeElement&&document.activeElement.id==='lq';
+ $('#shb').innerHTML=body;
+ const lq=$('#lq');lq.addEventListener('input',()=>sheet('loc'));if(keep){lq.focus();lq.setSelectionRange(lq.value.length,lq.value.length)}
+}
+$('#shx').addEventListener('click',()=>{if(FIRST){FIRST=false;closeSheet();openSheet('loc');return}closeSheet()});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!FIRST)closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden&&!FIRST)closeSheet()});
+
+/* ================= events ================= */
+const setLang=l=>{LANG=l;S.lang=l;save();render()};
+document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
+ if(b=c('[data-slang]')){setLang(b.dataset.slang);FIRST=false;sheet('loc');return}
+ if(b=c('[data-lang]')){setLang(b.dataset.lang);return}
+ if(b=c('[data-pass]')){if(!verified()){openSheet('myid');return}PASSC=b.dataset.pass;openSheet('pass');return}
+ if(b=c('[data-pm]')){PM=b.dataset.pm;sheet('pass');return}
+ if(c('[data-close]')){closeSheet();return}
+ if(c('[data-passgo]')){S.pass[PASSC]=Date.now()+5*864e5;save();closeSheet();toast(t('pass_ok'));render();return}
+ if(c('[data-loc]')){SV=S.vil;openSheet('loc');return}
+ if(b=c('[data-sv]')){SV=b.dataset.sv||null;const lq=$('#lq');if(lq)lq.value='';sheet('loc');$('#shb').scrollTop=0;return}
+ if(b=c('[data-pt]')){const[v,d]=b.dataset.pt.split('|');S.vil=v;S.tum=d;save();closeSheet();toast('📍 '+locName());render();if(!verified())openSheet('myid');return}
+ if(c('[data-idfill]')){IDD={ph:'+998 90 123 45 67',cd:'1234',ps:'AA1234567',bd:'1990-01-01',nm:'Test Mijoz',cn:true,sent:1};sheet('myid');return}
+ if(c('[data-idcode]')){keepID();IDD.sent=1;sheet('myid');$('#icd')?.focus();return}
+ if(c('[data-idgo]')){keepID();const c2=IDD;if(!(/^\d{4}$/.test(c2.cd||'')&&/^[A-Z]{2}\d{7}$/.test(c2.ps||'')&&c2.bd&&(c2.nm||'').trim().length>3&&c2.cn)){toast(t('id_err'));return}IDD.busy=1;sheet('myid');setTimeout(()=>{S.client={ok:1,nm:c2.nm.trim(),ph:c2.ph,ps:c2.ps.slice(0,2)+'•••••'+c2.ps.slice(-2),ts:Date.now()};save();IDD={};$('#ov').hidden=true;SK='';toast(t('id_done'));render()},1500);return}
+ if(c('[data-iddel]')){S.client=null;save();render();openSheet('myid');return}
+ if(c('[data-myid]')){openSheet('myid');return}
+ if(b=c('[data-vil]')){const r=RG[b.dataset.vil];S.vil=r.k;S.tum=r.c||r.d[0];save();go('search');return}
+ if(b=c('[data-cat]')){S.cat=b.dataset.cat;S.q='';save();RT==='search'?render():go('search');return}
+ if(c('[data-cert]')){S.cert=S.cert?0:1;save();render();return}
+ if(b=c('[data-sort]')){S.sort=b.dataset.sort;save();render();return}
+ if(b=c('[data-fav]')){const id=b.dataset.fav,i=S.fav.indexOf(id);if(i<0){S.fav.push(id);toast(t('fav_add'))}else{S.fav.splice(i,1);toast(t('fav_rm'))}save();render();return}
+ if(b=c('[data-cmp]')){const id=b.dataset.cmp;if(S.cmp.includes(id))S.cmp=S.cmp.filter(x=>x!==id);else if(S.cmp.length>=3)return toast(t('cmp_max'));else S.cmp.push(id);save();render();return}
+ if(c('[data-cmpclr]')){S.cmp=[];save();go('search');return}
+ if(b=c('[data-meet]')){S.meet[ARG]=b.dataset.meet;logC(ARG,'meet');save();render();return}
+ if(b=c('[data-show]')){S.shown=S.shown||[];S.shown.push(b.dataset.show);logC(b.dataset.show,'phone');logView(byId(b.dataset.show),'phone');render();return}
+ if(b=c('[data-disp]')){S.disp=S.disp||[];S.disp.unshift({p:b.dataset.disp,ts:Date.now(),cl:S.client?S.client.nm:'—',st:0});save();toast(t('disp_ok'));render();return}
+ if(b=c('[data-res]')){const d=(S.disp||[])[+b.dataset.res];if(d)d.st=1;save();render();return}
+ if(c('[data-exam]')){S.exam=1;save();render();return}
+ if(c('[data-sign]')){const a=Math.max(100000,+$('#damt').value||0);S.deals[ARG]={amt:a,ok:1,s:[0,0,0],ph:[0,0,0],star:0};logC(ARG,'deal');save();render(true);return}
+ if(b=c('[data-stg]')){const d=S.deals[ARG],i=+b.dataset.stg;d.s[i]=Math.min(2,d.s[i]+1);save();render();return}
+ if(b=c('[data-star]')){const d=S.deals[ARG];d.star=+b.dataset.star;S.rat[ARG]=d.star;save();render();return}
+ if(b=c('[data-pc]')){PD.c=b.dataset.pc;keepPD();render();return}
+ if(b=c('[data-pw]')){PD.when=+b.dataset.pw;keepPD();render();return}
+ if(b=c('[data-pb]')){PD.bud=+b.dataset.pb;keepPD();render();return}
+ if(b=c('[data-opick]')){const[aid,pid]=b.dataset.opick.split('|');const a=S.ads.find(x=>x.id===aid);if(a){a.pick=pid;logC(pid,'offer');if(!S.chats[pid])S.chats[pid]=[{me:0,t:t('hello')},{me:1,t:a.title}];save();go('chat-'+pid)}return}
+ if(b=c('[data-jty]')){keepJD();JD.ty=b.dataset.jty;JD.name=JD.ty==='f'?'':undefined;render();return}
+ if(b=c('[data-jcat]')){keepJD();const k=b.dataset.jcat;JD.cs=JD.cs.includes(k)?JD.cs.filter(x=>x!==k):[...JD.cs,k];render();return}
+ if(b=c('[data-pm2]')){keepJD();PM=b.dataset.pm2;render();return}
+ if(b=c('[data-wc]')){WC=b.dataset.wc;WF=[];render();return}
+ if(b=c('[data-dir]')){DIRC=b.dataset.dir;openSheet('dir');return}
+ if(b=c('[data-pm3]')){PM=b.dataset.pm3;sheet('dir');return}
+ if(c('[data-dirgo]')){const p=myP();if(p){p.cs=p.cs||[p.c];if(!p.cs.includes(DIRC))p.cs.push(DIRC);const f=mFee(p.ty||'u',DIRC);p.sub=p.sub||{until:Date.now()+30*864e5,m:0,reg:0};p.sub.m+=f;WC=DIRC;save();closeSheet();toast(t('dir_ok'));render()}return}
+ if(b=c('[data-wdel]')){const p=myP();if(p){p.works=(p.works||[]).filter(w=>w.id!==b.dataset.wdel);p.j=Math.max(0,p.j-1);save();render()}return}
+ if(c('[data-renew]')){const p=byId(S.me&&S.me.pid);if(p&&p.sub){p.sub.until=Math.max(Date.now(),p.sub.until)+30*864e5;save();toast(t('sub_ok'));render()}return}
+ if(c('[data-jgo]')){keepJD();const ty=JD.ty||'u';
+  if(!(JD.name||'').trim()){toast(t('f_name'));$('#jn').focus();return}
+  if(ty==='f'&&!/^\d{9}$/.test(JD.stir||'')){toast(t('need_stir'));$('#js').focus();return}
+  if(!JD.cs.length){toast(t('need_dir'));return}
+  if(!JD.t.length){toast(t('need_tum'));return}
+  if(!JD.pf){toast(t('need_pf'));return}
+  const id='me-'+Date.now(),pr=+JD.pr>0?{a:+JD.pr,u:JD.u}:null,mon=JD.cs.reduce((a,c)=>a+mFee(ty,c),0);
+  const p={id,n:JD.name.trim(),c:JD.cs[0],cs:JD.cs.slice(),ty,stir:JD.stir||'',v:JD.vil||S.vil,t:JD.t.slice(),s:0,y:+JD.y||0,j:0,lic:ty==='f'?1:0,nat:0,pr,rt:0,rc:0,rs:15,my:1,av:2,rv:[],rn:[],added:1,pfn:JD.pf,vw0:0,sub:{until:Date.now()+30*864e5,m:mon,reg:EXP[ty].reg}};
+  S.added.unshift(p);S.me={pid:id};save();JD={vil:null,t:[],y:5,u:'m2',cs:[],ty:'u',pf:0};toast(t('joined2'));go('pro-'+id);return}
+
+ if(b=c('[data-jt]')){keepJD();const d=b.dataset.jt;JD.t=JD.t.includes(d)?JD.t.filter(x=>x!==d):[...JD.t,d];b.setAttribute('aria-pressed',JD.t.includes(d));return}
+ if(c('[data-jall]')){keepJD();const r=RG[JD.vil||S.vil];JD.t=JD.t.length===r.d.length?[]:r.d.slice();render();return}
+ if(c('[data-reset]')){const l=S.lang;S={...structuredClone(DEF),lang:l};save();PD={c:'arx',when:1,bud:1};JD={vil:null,t:[],y:5,u:'m2',cs:[],ty:'u',pf:0};toast(t('reset_ok'));location.hash='#home';render(true);SV=S.vil;openSheet('loc');return}
+});
+const keepPD=()=>{const a=$('#pt'),b=$('#ptx');if(a)PD.title=a.value;if(b)PD.txt=b.value};
+const keepJD=()=>{const g=i=>$('#'+i)?.value;JD.name=g('jn')??JD.name;JD.stir=g('js')??JD.stir;JD.vil=g('jv')??JD.vil;JD.y=g('jy')??JD.y;JD.pr=g('jpr')??JD.pr;JD.u=g('ju')??JD.u};
+
+function bindView(){
+ const on=(id,ev,f)=>{const el=$('#'+id);if(el)el.addEventListener(ev,f)};
+ on('hs','submit',e=>{e.preventDefault();const q=$('#hq').value.trim();S.q=q;S.cat=q?guessCat(q):'';if(S.cat)S.q='';save();go('search')});
+ on('sf','submit',e=>{e.preventDefault();const q=$('#sq').value.trim();S.cat=q?guessCat(q):'';S.q=S.cat?'':q;save();render()});
+ on('cf','submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;const id=ARG;const m=S.chats[id]||(S.chats[id]=[{me:0,t:t('hello')}]);m.push({me:1,t:v});logC(id,'chat');{const pp=byId(id);if(pp)logView(pp,'chat')}save();render();$('#ci').focus();
+  setTimeout(()=>{const p=byId(id);if(!p)return;const r=t('reps');m.push({me:0,t:r[(m.length>>1)%r.length]});save();if(RT==='chat'&&ARG===id){render();$('#ci')?.focus()}},1300)});
+ on('pf','submit',e=>{e.preventDefault();keepPD();if(!(PD.title||'').trim()){toast(t('need_title'));$('#pt').focus();return}
+  const cand=pros().filter(p=>p.c===PD.c&&p.s&&tier(p)<3).sort((a,b)=>tier(a)-tier(b)||b.s-a.s).slice(0,4);const base=[3e6,2.5e7,8e7][PD.bud]||1e7;
+  const of=cand.map((p,i)=>({p:p.id,a:Math.round(base*(0.85+((p.s*7+i*13)%30)/100)/50000)*50000}));
+  S.ads.unshift({id:'ad'+Date.now(),c:PD.c,vil:S.vil,tum:S.tum,title:PD.title.trim(),when:PD.when,bud:PD.bud,txt:PD.txt||'',ts:Date.now(),of,pick:null});save();
+  PD={c:PD.c,when:1,bud:1};toast(t('posted',{n:of.length}));render(true)});
+ on('jv','change',()=>{keepJD();JD.t=[];render()});
+ on('jf','submit',e=>e.preventDefault());
+ on('wfi','change',async e=>{const fs=[...e.target.files].slice(0,6-WF.length);for(const f of fs){const u=await shrink(f);if(u)WF.push(u)}const th=$('#wth');if(th)th.innerHTML=WF.map(u=>`<img src="${u}" alt="">`).join('')});
+ on('wf','submit',e=>{e.preventDefault();const p=myP(),ti=$('#wt').value.trim();if(!ti||!WF.length){toast(t('w_need'));return}
+  p.works=p.works||[];p.works.unshift({id:'w'+Date.now(),c:WC,ti,ar:+$('#wa').value||0,yr:+$('#wy').value||0,d:$('#wd').value,tx:$('#wx').value.trim(),ph:WF.slice(),ts:Date.now()});p.j=(p.j||0)+1;WF=[];
+  try{save();localStorage.getItem(KEY)}catch(x){}toast(t('w_ok'));render()});
+ on('jpf','change',e=>{const fs=[...e.target.files];JD.pf=(JD.pf||0)+fs.length;const th=$('#jth');fs.forEach(f=>{const im=new Image();im.src=URL.createObjectURL(f);im.alt='';th.appendChild(im)});const sp=$('#jpfn');if(sp)sp.textContent=JD.pf});
+ on('av','change',()=>{AV=$('#av').value;const n=$('#an').value,c=$('#ac').value;render();$('#an').value=n;$('#ac').value=c});
+ on('af','submit',e=>{e.preventDefault();const n=$('#an').value.trim();if(!n){toast(t('f_name'));$('#an').focus();return}if(!$('#acs').checked){toast(t('consent'));return}
+  S.added.unshift({id:'ag-'+Date.now(),n,c:$('#ac').value,v:$('#av').value,t:[$('#ad').value],s:0,y:0,j:0,lic:0,nat:0,pr:null,rt:0,rc:0,rs:30,my:0,av:3,rv:[],rn:[],added:1});save();toast(t('added'));render()});
+ on('phf','change',e=>{const d=S.deals[ARG],cur=d.s.findIndex(x=>x<2),fs=[...e.target.files];d.ph[cur]=(d.ph[cur]||0)+fs.length;save();const th=$('#thumbs');fs.forEach(f=>{const im=new Image();im.src=URL.createObjectURL(f);im.alt='';th.appendChild(im)});setTimeout(()=>{const s=$$('.stg small')[cur];if(s)s.textContent=t('sts')[d.s[cur]]+' · 📷 '+d.ph[cur]},0)});}
+
+addEventListener('claude:export',e=>{if(RT==='search')e.detail.setRows('#app .grid',results().map(p=>({[t('f_name')]:dn(p),[t('f_kasb')]:catN(p.c),[t('p_area')]:area(p),[t('pts')]:p.s||'—',[t('p_price')]:price(p)})))});
+
+/* ================= boot ================= */
+function start(d){load(d);
+ if(!JD.vil)JD.vil=S.vil;AV=S.vil;
+ LANG=S.lang||((navigator.language||'').startsWith('ru')?'ru':'uz');
+ window.claude?.hot?.snapshot?.(()=>S);
+ addEventListener('hashchange',route);route();
+ if(!S.lang){FIRST=true;openSheet('lang')}else if(!verified())openSheet('myid')}
+const H=window.claude?.hot;
+H&&H.ready?H.ready(start):start(H?.data??null);
+}
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
