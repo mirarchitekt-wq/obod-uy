@@ -75,6 +75,22 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .hloc{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.1);color:#fff;border-radius:999px;min-height:40px;padding:0 14px 0 10px;font-weight:600;font-size:14.5px}
 .hart{display:block;min-width:0}
 .adw{position:relative}
+.ahd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.atabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px 4px;position:sticky;top:61px;z-index:5;background:var(--bg)}
+.atabs::-webkit-scrollbar{display:none}
+.atabs button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:42px;padding:0 14px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.atabs button[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.atabs .dot{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;padding:0 5px;margin-left:4px}
+.afl{display:flex;gap:8px;flex-wrap:wrap}.afl>*{flex:1 1 160px}.afl .btn{flex:0 0 auto}
+table.at td,table.at th{padding:9px 8px;vertical-align:top;border-bottom:1px solid var(--line);text-align:left}
+table.at th{font-size:13px;color:var(--mut);font-weight:600;white-space:nowrap}
+table.at .ain{min-height:42px;min-width:110px;font-size:15px}
+.adch{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:12px}
+.adch div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.adch i{display:block;width:100%;background:var(--brand);border-radius:6px 6px 0 0;min-height:2px}
+.adch span{font-size:11px;color:var(--mut)}
+.atg{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-size:15px}.atg input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brand)}
+.amaint{background:#FFF3D6;color:#6B4A00;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:600;font-size:14.5px}
 .adc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:22px;box-shadow:0 10px 30px rgb(0 0 0/.25);aspect-ratio:16/10;background:#0F4B4E}
 .adc::-webkit-scrollbar{display:none}
 .ads{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden;color:#fff;text-decoration:none;display:block}
@@ -552,13 +568,13 @@ function genBase(){const out=[];REG.forEach((r,ri)=>{const R=rng(ri*977+13),pick
 const BASE=genBase();
 
 /* ================= state ================= */
-const DEF={promo:[],adst:{},adoff:[],views:{},log:[],disp:[],shown:[],client:null,lang:null,vil:'nam',tum:'Chust tumani',cat:'',q:'',cert:0,sort:'near',fav:[],cmp:[],chats:{},deals:{},ads:[],added:[],me:null,rat:{},meet:{},exam:0,cred:0,open:[],ref:[],pass:{}};
+const DEF={ban:[],cban:[],mod:{},refd:[],cfg:{},adm:null,staff:[{n:'Bosh admin (siz)',r:'admin'},{n:'Dilnoza R.',r:'mod'},{n:'Akmal T.',r:'acc'},{n:'Sevara N.',r:'op'}],promo:[],adst:{},adoff:[],views:{},log:[],disp:[],shown:[],client:null,lang:null,vil:'nam',tum:'Chust tumani',cat:'',q:'',cert:0,sort:'near',fav:[],cmp:[],chats:{},deals:{},ads:[],added:[],me:null,rat:{},meet:{},exam:0,cred:0,open:[],ref:[],pass:{}};
 let S;
 const KEY='obod_s';
 const load=d=>{let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}S={...DEF,...(d&&d.vil?d:x||{})};S.pass=S.pass||{};if(!RG[S.vil])S.vil='nam'};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const pros=()=>[...S.added,...BASE];
-const byId=id=>pros().find(p=>p.id===id);
+const pros=()=>[...S.added,...BASE].filter(p=>!(S.ban||[]).includes(p.id)&&!((S.cfg||{}).newmod&&p.added&&!p.apr&&!(S.me&&S.me.pid===p.id)));
+const byId=id=>allPros().find(p=>p.id===id);
 const R0=()=>RG[S.vil];
 
 /* ================= formatting ================= */
@@ -663,7 +679,7 @@ V.deal=id=>{const p=byId(id);if(!p)return V.me();if(!hasP(p))return gate(p);cons
  const st=d.s,cur=st.findIndex(x=>x<2),allDone=cur===-1;
  return sub(backL('#pro-'+esc(id),dn(p)),`<h1>${esc(t('deal_t'))}</h1><p class="lead">${esc(dn(p))} · ${esc(catN(p.c))}</p>
  <div class="two" style="margin-top:14px"><div>
- <div class="box" style="margin-bottom:10px;background:var(--pan)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="note">${esc(t('comm'))}</span><b>${fmtN(d.amt*0.05)} ${esc(t('sum'))}</b></div><p class="ok" style="font-size:14px">${esc(t('comm_c'))}</p></div>
+ <div class="box" style="margin-bottom:10px;background:var(--pan)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="note">${esc(t('comm'))}</span><b>${fmtN(Math.round(d.amt*COM/100))} ${esc(t('sum'))}</b></div><p class="ok" style="font-size:14px">${esc(t('comm_c'))}</p></div>
  ${d.ok?'':`<div class="box"><label class="f" for="damt" style="margin-top:0">${esc(t('deal_amt'))}</label><input class="inp" id="damt" type="number" inputmode="numeric" min="100000" step="100000" value="${d.amt}"><p class="note" style="margin-top:8px">${esc(t('deal_note'))}</p><button class="btn a w" data-sign style="margin-top:12px">${ic('shield')}${esc(t('deal_go'))}</button></div>`}
  ${d.ok?`<p class="ok">${esc(t('phone'))}</p>`:''}
  ${t('stg').map((n,i)=>{const pc=[30,30,40][i],amt=Math.round(d.amt*pc/100);return `<div class="stg ${st[i]===2?'done':''}" style="${d.ok?'':'opacity:.55'}"><b>${pc}%</b><div><b style="font-size:15.5px">${esc(n)} · ${fmtN(amt)} ${esc(t('sum'))}</b><small>${esc(t('sts')[st[i]])}${d.ph[i]?` · 📷 ${d.ph[i]}`:''}</small></div>${d.ok&&i===cur?`<button class="btn sm ${st[i]?'a':''}" data-stg="${i}">${esc(st[i]?t('b_acc'):t('b_lock'))}</button>`:''}</div>`}).join('')}
@@ -720,11 +736,8 @@ V.me=()=>{const favs=S.fav.map(byId).filter(Boolean),deals=Object.entries(S.deal
  <div class="btns" style="margin-top:20px"><a class="btn o sm" href="#admin">${ic('grid')}${esc(t('adm'))}</a><button class="btn o sm" data-reset style="border-color:var(--bad);color:var(--bad)">${esc(t('reset'))}</button></div>
  </div></div>`)};
 
-V.admin=()=>{const all=pros();const rows=REG.map(r=>{const l=all.filter(p=>p.v===r.k),cov=r.d.filter(d=>l.some(p=>p.t.includes(d))).length;return{r,n:l.length,c:l.filter(p=>p.s).length,cov:Math.round(cov/r.d.length*100)}});
- return sub(backL('#me',t('me_t'))+`<h1>${esc(t('adm_t'))}</h1><p class="lead">${esc(t('adm_s'))}</p>`,`
- ${exSec()}${adAdmin()}<div class="kv" style="margin-top:14px"><div><span>${esc(t('st_pro'))}</span><b style="font-size:24px">${fmtN(all.length)}</b></div><div><span>${esc(t('st_cert'))}</span><b style="font-size:24px">${fmtN(all.filter(p=>p.s).length)}</b></div><div><span>${esc(t('st_dist'))}</span><b style="font-size:24px">${NDIST}</b></div><div><span>${esc(t('cov'))}</span><b style="font-size:24px">${Math.round(rows.reduce((a,x)=>a+x.cov*x.r.d.length,0)/NDIST)}%</b></div></div>
- <div class="two" style="margin-top:18px"><div class="box"><b>${esc(t('adm_log'))}</b><p class="note" style="margin-bottom:6px">${esc(t('adm_log_s'))}</p>${(S.log||[]).length?logList(S.log.slice(0,30),1):`<p class="note">${esc(t('log_e'))}</p>`}</div>
- <div class="box"><b>${esc(t('adm_disp'))}</b>${(S.disp||[]).length?(S.disp).map((d,i)=>{const p=byId(d.p);return p?`<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(d.cl)} → ${esc(p.n)}</b><small>${ftm(d.ts)} · ${esc(catN(p.c))}</small></div>${d.st?`<span class="ok">✓</span>`:`<button class="btn sm" data-res="${i}">${esc(t('adm_res'))}</button>`}</div>`:''}).join(''):`<p class="note" style="margin-top:6px">${esc(t('adm_disp_e'))}</p>`}</div></div>
+const admReg=()=>{const all=allPros();const rows=REG.map(r=>{const l=all.filter(p=>p.v===r.k),cov=r.d.filter(d=>l.some(p=>p.t.includes(d))).length;return{r,n:l.length,c:l.filter(p=>p.s).length,cov:Math.round(cov/r.d.length*100)}});
+ return (`<div class="kv" style="margin-top:0"><div><span>${esc(t('st_pro'))}</span><b style="font-size:24px">${fmtN(all.length)}</b></div><div><span>${esc(t('st_cert'))}</span><b style="font-size:24px">${fmtN(all.filter(p=>p.s).length)}</b></div><div><span>${esc(t('st_dist'))}</span><b style="font-size:24px">${NDIST}</b></div><div><span>${esc(t('cov'))}</span><b style="font-size:24px">${Math.round(rows.reduce((a,x)=>a+x.cov*x.r.d.length,0)/NDIST)}%</b></div></div>
  <div class="two" style="margin-top:18px"><div class="box"><b>${esc(t('cov'))}</b><p class="note" style="margin-bottom:8px">${esc(t('cov_s'))}</p>${rows.sort((a,b)=>a.cov-b.cov).map(x=>`<div class="bar"><span>${esc(x.r.n)}</span><i><b style="width:${x.cov}%;${x.cov<30?'background:var(--acc)':''}"></b></i><em>${x.cov}%</em></div>`).join('')}
  <div class="scroll" style="margin-top:12px"><table><tr><th>${esc(t('col_reg'))}</th><th>${esc(t('col_all'))}</th><th>${esc(t('col_cert'))}</th></tr>${REG.map(r=>{const x=rows.find(y=>y.r===r);return `<tr><td>${esc(r.n)}</td><td>${x.n}</td><td>${x.c}</td></tr>`}).join('')}</table></div></div>
  <div><form id="af" class="box" novalidate><b>${esc(t('add_t'))}</b>
@@ -737,6 +750,110 @@ V.admin=()=>{const all=pros();const rows=REG.map(r=>{const l=all.filter(p=>p.v==
  <div class="box" style="margin-top:12px"><b>${esc(t('rev_t'))}</b><table style="margin-top:6px">${t('rev').map(([a,b])=>`<tr><td>${esc(a)}</td><td style="text-align:right"><b>${esc(b)}</b></td></tr>`).join('')}<tr><td><b>${esc(t('rev_tot'))}</b></td><td></td></tr></table><p class="note" style="margin-top:6px">${esc(t('rev_n'))}</p></div>
  </div></div>`)};
 let AV='nam';
+/* ================= ADMIN ================= */
+Object.assign(L.uz,{A_t:'Boshqaruv paneli',A_login:'Admin kirishi',A_login_s:'Faqat platforma xodimlari uchun. Rolni tanlang va PIN kodni kiriting.',A_pin:'PIN kod',A_pin_demo:'Demo uchun PIN: 2026',A_in:'Kirish',A_out:'Chiqish',A_bad:"PIN noto'g'ri",A_role:'Rol',A_as:'{n} · {r}',
+A_tabs:{dash:'Umumiy',pro:'Ijrochilar',cli:'Mijozlar',mod:'Moderatsiya',pay:"To'lovlar",disp:'Nizolar va jurnal',price:'Narxlar',reg:"Hududlar",staff:'Xodimlar',set:'Sozlamalar'},
+A_roles:{admin:'Bosh admin',mod:'Moderator',acc:'Buxgalter',op:'Operator'},
+A_k_pro:'Ijrochilar',A_k_act:'Faol obuna',A_k_cli:'Mijozlar',A_k_rev:'Daromad (30 kun)',A_k_mod:'Moderatsiyada',A_k_disp:'Ochiq nizolar',A_src:'Daromad manbalari (30 kun)',A_src_k:{pass:'Mijoz 5 kunlik kirish',sub:'Ijrochi oylik obunasi',reg:"Ro'yxatdan o'tish",ad:'Reklama',com:'Shartnoma komissiyasi'},
+A_days:'Oxirgi 14 kun daromadi',A_last:"So'nggi harakatlar",A_q:'Qidirish: ism, ID, tuman',A_all:'Hammasi',A_st:'Holat',A_ok:'Faol',A_ban:'Bloklangan',A_exp:"Obuna tugagan",A_bl:'Bloklash',A_unbl:'Blokdan chiqarish',A_ext:'+30 kun',A_open:'Ochish',A_cert:'Sertifikat',A_shown:'{n} tadan {m} tasi ko\'rsatildi',
+A_cl_h:['Mijoz','Hudud','MyID','Kirishlar',"To'lagan",'Sana',''],A_pr_h:['Ijrochi','Yo\'nalish','Hudud','Ball','Obuna',''],
+A_m_works:'Portfolio ishlari',A_m_rev:'Sharhlar',A_m_ads:'Reklamalar',A_m_flag:'Avtofiltr: telefon yoki havola topildi',A_m_okb:'Tasdiqlash',A_m_rej:'Rad etish',A_m_empty:"Navbat bo'sh",A_m_done:"Ko'rib chiqildi",
+A_p_h:['Sana','Kim','Turi','Summa','Usul','Holat',''],A_p_ok:"To'langan",A_p_ref:'Qaytarilgan',A_p_rb:'Qaytarish',A_p_tot:'Jami tushum',A_p_reft:'Qaytarilgan',A_p_exp:'CSV yuklab olish',A_p_rq:'Qaytarish so\'rovlari',
+A_pr_t:'Narx va tariflarni tahrirlash',A_pr_s:"O'zgarishlar darhol ilovaga qo'llanadi.",A_pr_pass:'Mijoz: 5 kunlik kirish',A_pr_u:'Usta: oylik',A_pr_f:'Firma: oylik',A_pr_reg:"Bir martalik ro'yxat (usta / firma)",A_pr_ad:'Reklama (viloyat hafta/oy, respublika hafta/oy)',A_pr_com:'Shartnoma komissiyasi, %',A_save:'Saqlash',A_saved:'Saqlandi',A_def:'Boshlang\'ich narxlarga qaytarish',
+A_sf_t:'Xodimlar va rollar',A_sf_add:"Xodim qo'shish",A_sf_n:'Ism',A_perm:'Ruxsatlar',A_del:"O'chirish",
+A_set_t:'Platforma sozlamalari',A_set_maint:"Texnik ishlar rejimi (mijozlarga ogohlantirish chiqadi)",A_set_auto:"Avtomoderatsiya: telefon va havolalarni yashirish",A_set_new:"Yangi ijrochilar faqat admin tasdig'idan keyin ko'rinadi",A_set_sup:"Qo'llab-quvvatlash telefoni",A_set_rst:"Demo ma'lumotlarni tozalash",A_maint:"Platformada texnik ishlar olib borilmoqda. Ba'zi funksiyalar vaqtincha ishlamasligi mumkin.",
+A_noacc:"Bu bo'lim sizning rolingiz uchun yopiq",A_ty:{pass:'Kirish',sub:'Obuna',reg:"Ro'yxat",ad:'Reklama',com:'Komissiya'}});
+Object.assign(L.ru,{A_t:'Панель управления',A_login:'Вход для админа',A_login_s:'Только для сотрудников платформы. Выберите роль и введите PIN.',A_pin:'PIN-код',A_pin_demo:'PIN для демо: 2026',A_in:'Войти',A_out:'Выйти',A_bad:'Неверный PIN',A_role:'Роль',
+A_tabs:{dash:'Обзор',pro:'Исполнители',cli:'Клиенты',mod:'Модерация',pay:'Платежи',disp:'Споры и журнал',price:'Цены',reg:'Регионы',staff:'Сотрудники',set:'Настройки'},
+A_roles:{admin:'Главный админ',mod:'Модератор',acc:'Бухгалтер',op:'Оператор'},
+A_k_pro:'Исполнители',A_k_act:'Активные подписки',A_k_cli:'Клиенты',A_k_rev:'Доход (30 дней)',A_k_mod:'На модерации',A_k_disp:'Открытые споры',A_src:'Источники дохода (30 дней)',A_src_k:{pass:'Доступ клиента на 5 дней',sub:'Подписка исполнителей',reg:'Регистрация',ad:'Реклама',com:'Комиссия по договорам'},
+A_days:'Доход за 14 дней',A_last:'Последние действия',A_q:'Поиск: имя, ID, район',A_all:'Все',A_st:'Статус',A_ok:'Активен',A_ban:'Заблокирован',A_exp:'Подписка истекла',A_bl:'Заблокировать',A_unbl:'Разблокировать',A_ext:'+30 дней',A_open:'Открыть',A_cert:'Сертификат',A_shown:'Показано {m} из {n}',
+A_cl_h:['Клиент','Регион','MyID','Доступы','Оплатил','Дата',''],A_pr_h:['Исполнитель','Направление','Регион','Балл','Подписка',''],
+A_m_works:'Работы портфолио',A_m_rev:'Отзывы',A_m_ads:'Реклама',A_m_flag:'Автофильтр: найден телефон или ссылка',A_m_okb:'Одобрить',A_m_rej:'Отклонить',A_m_empty:'Очередь пуста',A_m_done:'Проверено',
+A_p_h:['Дата','Кто','Тип','Сумма','Способ','Статус',''],A_p_ok:'Оплачено',A_p_ref:'Возвращено',A_p_rb:'Вернуть',A_p_tot:'Всего поступлений',A_p_reft:'Возвращено',A_p_exp:'Скачать CSV',A_p_rq:'Запросы на возврат',
+A_pr_t:'Редактирование цен и тарифов',A_pr_s:'Изменения сразу применяются в приложении.',A_pr_pass:'Клиент: доступ на 5 дней',A_pr_u:'Мастер: в месяц',A_pr_f:'Фирма: в месяц',A_pr_reg:'Разовая регистрация (мастер / фирма)',A_pr_ad:'Реклама (регион неделя/месяц, вся страна неделя/месяц)',A_pr_com:'Комиссия по договору, %',A_save:'Сохранить',A_saved:'Сохранено',A_def:'Вернуть исходные цены',
+A_sf_t:'Сотрудники и роли',A_sf_add:'Добавить сотрудника',A_sf_n:'Имя',A_perm:'Доступ',A_del:'Удалить',
+A_set_t:'Настройки платформы',A_set_maint:'Режим техработ (клиенты видят предупреждение)',A_set_auto:'Автомодерация: скрывать телефоны и ссылки',A_set_new:'Новые исполнители видны только после одобрения',A_set_sup:'Телефон поддержки',A_set_rst:'Очистить демо-данные',A_maint:'На платформе идут технические работы. Некоторые функции могут временно не работать.',
+A_noacc:'Этот раздел закрыт для вашей роли',A_ty:{pass:'Доступ',sub:'Подписка',reg:'Регистрация',ad:'Реклама',com:'Комиссия'}});
+const PERM={admin:['dash','pro','cli','mod','pay','disp','price','reg','staff','set'],mod:['dash','pro','mod','disp'],acc:['dash','pay','price'],op:['dash','pro','cli','disp']};
+let DEFP=null,COM=5;
+const applyCfg=()=>{DEFP=DEFP||JSON.parse(JSON.stringify({PP,EXP,ADP}));const c=S.cfg||{};Object.assign(PP,DEFP.PP,c.pp||{});['u','f'].forEach(k=>{EXP[k].reg=(c.exp&&c.exp[k]&&c.exp[k].reg)||DEFP.EXP[k].reg;EXP[k].m=Object.assign({},DEFP.EXP[k].m,(c.exp&&c.exp[k]&&c.exp[k].m)||{})});['one','all'].forEach(k=>ADP[k]=Object.assign({},DEFP.ADP[k],(c.adp||{})[k]||{}));COM=c.com??5};
+const allPros=()=>[...S.added,...BASE];
+const banned=p=>(S.ban||[]).includes(p.id);
+const CLN=["Aziz","Dilnoza","Jasur","Malika","Otabek","Nilufar","Sardor","Zarina","Bekzod","Kamola","Rustam","Feruza","Shohruh","Madina","Ulug'bek","Laylo","Sherzod","Gulnora","Farrux","Sabina"],CLF=['Karimov','Yusupova','Tursunov','Rahimova','Ergashev','Qodirova','Nazarov','Sobirova','Xolmatov','Aliyeva'];
+let ADB=null;const admDB=()=>{if(ADB)return ADB;let h=20261218;const R=()=>(h=(h*1103515245+12345)%2147483648)/2147483648,now=Date.now(),pk=a=>a[Math.floor(R()*a.length)];
+ const cl=Array.from({length:140},(_,i)=>{const r=pk(REG);return{id:'c'+(1000+i),n:pk(CLN)+' '+pk(CLF),v:r.k,d:pk(r.d),ok:R()<.93?1:0,pass:Math.floor(R()*4),ts:now-Math.floor(R()*90)*864e5}});cl.forEach(c=>c.sp=c.pass*(15000+Math.floor(R()*4)*10000));
+ const tx=[];const all=BASE;const PM3=['Click','Payme','Uzcard / Humo'];
+ for(let i=0;i<260;i++){const ty=R()<.45?'pass':R()<.55?'sub':R()<.4?'reg':R()<.5?'ad':'com';const ts=now-Math.floor(R()*30*864e5);let who,sum;
+  if(ty==='pass'){const c=pk(cl),k=pk(CATK);who=c.n;sum=PP[k]}else if(ty==='ad'){who=pk(['Zamin Qurilish','Ravon Loyiha','Baland Kran Servis',"Ko'shk Interyer",'Mustahkam Tom']);sum=pk([ADP.one.w,ADP.one.m,ADP.all.w])}
+  else{const p=pk(all),f=FIRM.includes(p.c)?'f':'u';who=p.n;sum=ty==='sub'?mFee(f,p.c):ty==='reg'?EXP[f].reg:Math.round((5+R()*120)*1e6*COM/100/1000)*1000}
+  tx.push({id:'t'+(5000+i),ts,who,ty,sum,pm:pk(PM3),rq:R()<.03?1:0})}
+ const rv=[];BASE.slice(0,400).forEach((p,i)=>{if(i%37===0)rv.push({id:'r'+i,pid:p.id,a:RVN[i%RVN.length],tx:i%74===0?"Yaxshi usta, to'g'ridan-to'g'ri qo'ng'iroq qiling: +998 90 123 45 67":RV[i%RV.length],ts:now-i*36e5,st:p.rt?Math.max(3,Math.round(p.rt)):4})});
+ const wk=BASE.filter(p=>p.s).slice(0,6).map((p,i)=>({id:'dw'+i,pid:p.id,c:p.c,ti:[ "2 qavatli uy, g'isht","Oshxona plitkasi","Tom yopish 180 m²","Hammom ta'miri","Uy loyihasi 3D","Fasad suvoq"][i],tx:i===2?'Batafsil: t.me/usta_tom':'',ts:now-i*5e6}));
+ return ADB={cl,tx,rv,wk}};
+const flagT=s=>/(\+?998[\s-]?\d{2}|\b\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b|t\.me\/|https?:\/\/|instagram|@[a-z0-9_]{4,})/i.test(s||'');
+const txAll=()=>{const db=admDB(),l=[...db.tx];
+ Object.entries(S.pass||{}).forEach(([c,u])=>l.push({id:'tp'+c,ts:u-5*864e5,who:(S.client&&S.client.n)||'Mijoz',ty:'pass',sum:PP[c],pm:'Click'}));
+ (S.added||[]).forEach(p=>{if(p.sub){l.push({id:'tr'+p.id,ts:p.sub.until-30*864e5,who:p.n,ty:'reg',sum:p.sub.reg||0,pm:'Payme'});l.push({id:'ts'+p.id,ts:p.sub.until-30*864e5,who:p.n,ty:'sub',sum:p.sub.m||0,pm:'Payme'})}});
+ (S.promo||[]).forEach(a=>l.push({id:'ta'+a.id,ts:a.ts,who:a.b,ty:'ad',sum:a.sum,pm:'Click'}));
+ return l.sort((a,b)=>b.ts-a.ts)};
+const isRef=x=>(S.refd||[]).includes(x.id);
+let AT='dash',AQ='',AF='',ACF='';
+const admTab=k=>t('A_tabs')[k];
+const admKPI=()=>{const now=Date.now(),db=admDB(),tx=txAll().filter(x=>now-x.ts<30*864e5&&!isRef(x)),all=allPros(),act=all.filter(p=>live(p)&&!banned(p)).length;
+ const by={};tx.forEach(x=>by[x.ty]=(by[x.ty]||0)+x.sum);const tot=Object.values(by).reduce((a,b)=>a+b,0);
+ const modN=admQueue().length,dispN=(S.disp||[]).filter(d=>!d.st).length;
+ const days=Array.from({length:14},(_,i)=>{const d0=new Date();d0.setHours(0,0,0,0);const s=d0.getTime()-(13-i)*864e5;return{d:new Date(s).getDate(),v:tx.filter(x=>x.ts>=s&&x.ts<s+864e5).reduce((a,x)=>a+x.sum,0)}}),mx=Math.max(1,...days.map(x=>x.v));
+ return `<div class="kv"><div><span>${esc(t('A_k_rev'))}</span><b style="font-size:22px">${(tot/1e6).toFixed(1).replace('.',',')} mln</b><small class="note">${esc(t('sum'))}</small></div><div><span>${esc(t('A_k_pro'))}</span><b style="font-size:22px">${fmtN(all.length)}</b></div><div><span>${esc(t('A_k_act'))}</span><b style="font-size:22px">${fmtN(act)}</b></div><div><span>${esc(t('A_k_cli'))}</span><b style="font-size:22px">${fmtN(db.cl.length+(S.client?1:0))}</b></div><div><span>${esc(t('A_k_mod'))}</span><b style="font-size:22px;${modN?'color:var(--acc)':''}">${modN}</b></div><div><span>${esc(t('A_k_disp'))}</span><b style="font-size:22px;${dispN?'color:var(--acc)':''}">${dispN}</b></div></div>
+ <div class="two" style="margin-top:16px"><div class="box"><b>${esc(t('A_days'))}</b><div class="adch">${days.map(x=>`<div title="${fmtN(x.v)}"><i style="height:${Math.round(x.v/mx*100)}%"></i><span>${x.d}</span></div>`).join('')}</div></div>
+ <div class="box"><b>${esc(t('A_src'))}</b>${Object.entries(t('A_src_k')).map(([k,n])=>{const v=by[k]||0;return `<div class="bar"><span>${esc(n)}</span><i><b style="width:${tot?Math.round(v/tot*100):0}%"></b></i><em>${fmtN(Math.round(v/1000))}k</em></div>`}).join('')}</div></div>
+ <div class="box" style="margin-top:16px"><b>${esc(t('A_last'))}</b>${(S.log||[]).length?logList(S.log.slice(0,8),1):`<p class="note">${esc(t('log_e'))}</p>`}</div>`};
+const admPros=()=>{const all=allPros(),q=AQ.toLowerCase();let l=all.filter(p=>(!AF||p.v===AF)&&(!ACF||p.c===ACF||(p.cs||[]).includes(ACF))&&(!q||(p.n+' '+p.id+' '+p.t.join(' ')).toLowerCase().includes(q)));const n=l.length;l=l.slice(0,60);
+ return `${admFilt(1)}<p class="note" style="margin:8px 0">${esc(t('A_shown',{n:fmtN(n),m:l.length}))}</p><div class="box scroll" style="padding:6px"><table class="at"><tr>${t('A_pr_h').map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${l.map(p=>{const b=banned(p),lv=live(p);return `<tr${b?' style="opacity:.55"':''}><td><b>${esc(p.n)}</b><br><small class="note">${esc(p.id)}${p.added?' · new':''}</small></td><td>${esc(catN(p.c))}</td><td>${esc(RG[p.v].n)}<br><small class="note">${esc(p.t[0]||'')}</small></td><td>${p.rt||'—'}${p.s?` · ${esc(t('A_cert'))}`:''}</td><td>${b?`<span style="color:var(--acc)">${esc(t('A_ban'))}</span>`:lv?esc(t('A_ok')):esc(t('A_exp'))}</td>
+ <td style="white-space:nowrap"><a class="btn sm o" href="#pro-${esc(p.id)}">${esc(t('A_open'))}</a> ${p.added?`<button class="btn sm" data-aext="${esc(p.id)}">${esc(t('A_ext'))}</button> `:''}<button class="btn sm ${b?'':'a'}" data-aban="${esc(p.id)}">${esc(b?t('A_unbl'):t('A_bl'))}</button></td></tr>`}).join('')}</table></div>`};
+const admFilt=cat=>`<div class="afl"><input class="inp" id="aq" type="search" placeholder="${esc(t('A_q'))}" value="${esc(AQ)}"><select class="inp" id="afv"><option value="">${esc(t('A_all'))}</option>${REG.map(r=>`<option value="${r.k}" ${AF===r.k?'selected':''}>${esc(r.n)}</option>`).join('')}</select>${cat?`<select class="inp" id="afc"><option value="">${esc(t('A_all'))}</option>${CATK.map(c=>`<option value="${c}" ${ACF===c?'selected':''}>${esc(catN(c))}</option>`).join('')}</select>`:''}</div>`;
+const admCli=()=>{const db=admDB(),q=AQ.toLowerCase();let l=[...(S.client?[{id:'me',n:S.client.n,v:S.vil,d:S.tum,ok:1,pass:Object.keys(S.pass||{}).length,sp:Object.keys(S.pass||{}).reduce((a,c)=>a+PP[c],0),ts:S.client.ts||Date.now()}]:[]),...db.cl].filter(c=>(!AF||c.v===AF)&&(!q||(c.n+' '+c.id+' '+c.d).toLowerCase().includes(q)));const n=l.length;l=l.slice(0,60);
+ return `${admFilt(0)}<p class="note" style="margin:8px 0">${esc(t('A_shown',{n:fmtN(n),m:l.length}))}</p><div class="box scroll" style="padding:6px"><table class="at"><tr>${t('A_cl_h').map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${l.map(c=>{const b=(S.cban||[]).includes(c.id);return `<tr${b?' style="opacity:.55"':''}><td><b>${esc(c.n)}</b><br><small class="note">${esc(c.id)}</small></td><td>${esc(RG[c.v].n)}<br><small class="note">${esc(c.d)}</small></td><td>${c.ok?'✓':'—'}</td><td>${c.pass}</td><td>${fmtN(c.sp)}</td><td>${ftm(c.ts).split(' ')[0]}</td><td><button class="btn sm ${b?'':'a'}" data-acban="${esc(c.id)}">${esc(b?t('A_unbl'):t('A_bl'))}</button></td></tr>`}).join('')}</table></div>`};
+const admQueue=()=>{const db=admDB(),M=S.mod||{},q=[];
+ allPros().filter(p=>p.added).forEach(p=>(p.works||[]).forEach(w=>q.push({k:'w',id:w.id,pid:p.id,ti:w.ti,tx:w.tx,ph:w.ph,ts:w.ts})));
+ db.wk.forEach(w=>q.push({k:'w',...w}));db.rv.forEach(r=>{if(flagT(r.tx)||r.st<4)q.push({k:'r',id:r.id,pid:r.pid,ti:r.a+' · '+'★'.repeat(r.st),tx:r.tx,ts:r.ts})});
+ (S.promo||[]).filter(a=>a.st==='mod').forEach(a=>q.push({k:'a',id:a.id,pid:a.pid,ti:a.b+': '+a.ti,tx:a.tx,ts:a.ts}));
+ return q.filter(x=>!M[x.id])};
+const admMod=()=>{const q=admQueue(),M=S.mod||{};const g=k=>q.filter(x=>x.k===k);
+ const row=x=>{const p=byId(x.pid)||{},fl=flagT(x.tx);return `<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(x.ti)}</b><small>${esc(p.n||'')} · ${p.c?esc(catN(p.c)):''} · ${ftm(x.ts)}</small>${x.tx?`<p style="font-size:14px;margin-top:4px">${esc(x.tx)}</p>`:''}${x.ph&&x.ph.length?`<div style="display:flex;gap:6px;margin-top:6px">${x.ph.slice(0,4).map(u=>`<img src="${u}" alt="" style="height:52px;border-radius:8px">`).join('')}</div>`:''}${fl?`<p class="note" style="color:var(--acc);margin-top:4px">⚠ ${esc(t('A_m_flag'))}</p>`:''}</div>
+ <div style="display:grid;gap:6px"><button class="btn sm a" data-amok="${esc(x.k+'|'+x.id)}">${esc(t('A_m_okb'))}</button><button class="btn sm" data-amrej="${esc(x.k+'|'+x.id)}">${esc(t('A_m_rej'))}</button></div></div>`};
+ const sec=(k,n)=>`<div class="box" style="margin-top:14px"><b>${esc(n)} · ${g(k).length}</b>${g(k).map(row).join('')||`<p class="note" style="margin-top:6px">${esc(t('A_m_empty'))}</p>`}</div>`;
+ return sec('w',t('A_m_works'))+sec('r',t('A_m_rev'))+sec('a',t('A_m_ads'))+`<p class="note" style="margin-top:10px">${esc(t('A_m_done'))}: ${Object.keys(M).length}</p>`+adAdmin()};
+const admPay=()=>{const l=txAll(),q=AQ.toLowerCase(),f=l.filter(x=>!q||(x.who+' '+x.id).toLowerCase().includes(q)),tot=l.filter(x=>!isRef(x)).reduce((a,x)=>a+x.sum,0),rf=l.filter(isRef).reduce((a,x)=>a+x.sum,0),rq=l.filter(x=>x.rq&&!isRef(x));
+ return `<div class="kv"><div><span>${esc(t('A_p_tot'))}</span><b style="font-size:22px">${fmtN(tot)}</b></div><div><span>${esc(t('A_p_reft'))}</span><b style="font-size:22px">${fmtN(rf)}</b></div><div><span>${esc(t('A_p_rq'))}</span><b style="font-size:22px;${rq.length?'color:var(--acc)':''}">${rq.length}</b></div></div>
+ <div class="afl" style="margin-top:12px"><input class="inp" id="aq" type="search" placeholder="${esc(t('A_q'))}" value="${esc(AQ)}"><button class="btn o" data-acsv type="button">${esc(t('A_p_exp'))}</button></div>
+ <div class="box scroll" style="padding:6px;margin-top:10px"><table class="at"><tr>${t('A_p_h').map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${f.slice(0,80).map(x=>{const r=isRef(x);return `<tr${x.rq&&!r?' style="background:var(--tint)"':''}><td>${ftm(x.ts)}</td><td>${esc(x.who)}</td><td>${esc(t('A_ty')[x.ty])}</td><td><b>${fmtN(x.sum)}</b></td><td>${esc(x.pm)}</td><td>${r?`<span style="color:var(--acc)">${esc(t('A_p_ref'))}</span>`:esc(t('A_p_ok'))}</td><td>${r||x.ty==='com'?'':`<button class="btn sm" data-aref="${esc(x.id)}">${esc(t('A_p_rb'))}</button>`}</td></tr>`}).join('')}</table></div>`};
+const admDisp=()=>`<div class="two"><div class="box"><b>${esc(t('adm_disp'))}</b>${(S.disp||[]).length?(S.disp).map((d,i)=>{const p=byId(d.p);return p?`<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(d.cl)} → ${esc(p.n)}</b><small>${ftm(d.ts)} · ${esc(catN(p.c))}</small></div>${d.st?`<span class="ok">✓</span>`:`<button class="btn sm" data-res="${i}">${esc(t('adm_res'))}</button>`}</div>`:''}).join(''):`<p class="note" style="margin-top:6px">${esc(t('adm_disp_e'))}</p>`}</div>
+ <div class="box"><b>${esc(t('adm_log'))}</b><p class="note" style="margin-bottom:6px">${esc(t('adm_log_s'))}</p>${(S.log||[]).length?logList(S.log.slice(0,40),1):`<p class="note">${esc(t('log_e'))}</p>`}</div></div>`;
+const nIn=(id,v)=>`<input class="inp ain" id="${id}" type="number" min="0" step="1000" inputmode="numeric" value="${v}">`;
+const admPrice=()=>`<div class="box"><b style="font-size:17px">${esc(t('A_pr_t'))}</b><p class="note" style="margin:4px 0 12px">${esc(t('A_pr_s'))}</p>
+ <div class="scroll"><table class="at"><tr><th></th><th>${esc(t('A_pr_pass'))}</th><th>${esc(t('A_pr_u'))}</th><th>${esc(t('A_pr_f'))}</th></tr>${CATK.map(c=>`<tr><td><b>${esc(catN(c))}</b></td><td>${nIn('pp_'+c,PP[c])}</td><td>${nIn('eu_'+c,EXP.u.m[c])}</td><td>${nIn('ef_'+c,EXP.f.m[c])}</td></tr>`).join('')}</table></div>
+ <label class="f">${esc(t('A_pr_reg'))}</label><div class="afl">${nIn('rg_u',EXP.u.reg)}${nIn('rg_f',EXP.f.reg)}</div>
+ <label class="f">${esc(t('A_pr_ad'))}</label><div class="afl">${nIn('ad_ow',ADP.one.w)}${nIn('ad_om',ADP.one.m)}${nIn('ad_aw',ADP.all.w)}${nIn('ad_am',ADP.all.m)}</div>
+ <label class="f" for="a_com">${esc(t('A_pr_com'))}</label><input class="inp ain" id="a_com" type="number" min="0" max="30" step="0.5" value="${COM}" style="max-width:140px">
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn a" data-apsave type="button">${esc(t('A_save'))}</button><button class="btn o" data-apdef type="button">${esc(t('A_def'))}</button></div></div>${exSec()}`;
+const admStaff=()=>{const st=S.staff||[];const R=t('A_roles');return `<div class="two"><div class="box"><b style="font-size:17px">${esc(t('A_sf_t'))}</b>${st.map((x,i)=>`<div class="stg" style="grid-template-columns:minmax(0,1fr) auto"><div><b style="font-size:15px">${esc(x.n)}</b><small>${esc(R[x.r])}</small></div>${i?`<button class="btn sm" data-asdel="${i}">${esc(t('A_del'))}</button>`:''}</div>`).join('')}
+ <form id="asf" class="afl" style="margin-top:12px" novalidate><input class="inp" id="asn" placeholder="${esc(t('A_sf_n'))}"><select class="inp" id="asr">${Object.entries(R).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><button class="btn a">${esc(t('A_sf_add'))}</button></form></div>
+ <div class="box scroll"><b>${esc(t('A_perm'))}</b><table class="at" style="margin-top:8px"><tr><th></th>${Object.values(R).map(n=>`<th>${esc(n)}</th>`).join('')}</tr>${Object.keys(t('A_tabs')).map(k=>`<tr><td>${esc(admTab(k))}</td>${Object.keys(R).map(r=>`<td style="text-align:center">${PERM[r].includes(k)?'✓':'—'}</td>`).join('')}</tr>`).join('')}</table></div></div>`};
+const tg=(k,n)=>`<label class="atg"><input type="checkbox" data-acfg="${k}" ${(S.cfg||{})[k]?'checked':''}><span>${esc(n)}</span></label>`;
+const admSet=()=>`<div class="box"><b style="font-size:17px">${esc(t('A_set_t'))}</b>${tg('maint',t('A_set_maint'))}${tg('auto',t('A_set_auto'))}${tg('newmod',t('A_set_new'))}
+ <label class="f" for="asup">${esc(t('A_set_sup'))}</label><div class="afl"><input class="inp" id="asup" value="${esc((S.cfg||{}).sup||'+998 71 200 00 00')}"><button class="btn a" data-asup type="button">${esc(t('A_save'))}</button></div>
+ <button class="btn o" data-reset type="button" style="margin-top:18px">${esc(t('A_set_rst'))}</button></div>`;
+const admLogin=()=>sub(backL('#me',t('me_t'))+`<h1>${esc(t('A_login'))}</h1><p class="lead">${esc(t('A_login_s'))}</p>`,`<form id="alf" class="box" style="max-width:440px;margin-top:14px" novalidate>
+ <label class="f">${esc(t('A_role'))}</label><div class="chips">${Object.entries(t('A_roles')).map(([k,n])=>`<button class="chip" type="button" data-arole="${k}" aria-pressed="${ARL===k}">${esc(n)}</button>`).join('')}</div>
+ <label class="f" for="apin">${esc(t('A_pin'))}</label><input class="inp" id="apin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" style="max-width:200px">
+ <p class="note" style="margin-top:6px">${esc(t('A_pin_demo'))}</p><button class="btn a w" style="margin-top:14px">${esc(t('A_in'))}</button></form>`);
+let ARL='admin';
+V.admin=()=>{if(!S.adm)return admLogin();const role=S.adm.r,tabs=PERM[role];if(!tabs.includes(AT))AT='dash';
+ const body={dash:admKPI,pro:admPros,cli:admCli,mod:admMod,pay:admPay,disp:admDisp,price:admPrice,reg:admReg,staff:admStaff,set:admSet}[AT]();
+ return sub(`<div class="ahd"><div><h1>${esc(t('A_t'))}</h1><p class="note">${esc(S.adm.n)} · ${esc(t('A_roles')[role])}</p></div><button class="btn o sm" data-aout type="button">${esc(t('A_out'))}</button></div>
+ <nav class="atabs" aria-label="${esc(t('A_t'))}">${tabs.map(k=>`<button type="button" data-atab="${k}" aria-current="${AT===k}">${esc(admTab(k))}${k==='mod'&&admQueue().length?` <span class="dot">${admQueue().length}</span>`:''}${k==='disp'&&(S.disp||[]).filter(d=>!d.st).length?` <span class="dot">${(S.disp||[]).filter(d=>!d.st).length}</span>`:''}</button>`).join('')}</nav>`,`<div style="margin-top:14px">${body}</div>`)};
+
 
 Object.assign(L.uz,{w_t:'Portfolio va ishlarim',w_s:"Har bir yo'nalish uchun alohida bo'lim. Ish joylash shu yo'nalish obunasi to'langandan keyin ochiladi.",w_none:"Ishlarni joylash uchun avval usta yoki firma sifatida ro'yxatdan o'ting.",w_open:'Ochiq',w_lock:"Yopiq: {p} so'm/oy",w_unlock:"{p} so'm to'lab ochish",w_add:"Ish qo'shish",w_ti:'Ish nomi',w_ti_ph:"Masalan: 2 qavatli uy, Chust",w_ar:'Maydon, m²',w_yr:'Yil',w_ds:'Tuman',w_tx:'Tavsif',w_tx_ph:"Nima qilindi, material, muddat…",w_ph:"Rasmlar (oldin / keyin), 6 tagacha",w_go:"Ishni joylash",w_ok:"Ish joylandi va moderatsiyaga yuborildi",w_need:"Ish nomini yozing va kamida 1 ta rasm qo'shing",w_cnt:'{n} ta ish',w_e:"Bu yo'nalishda hali ish yo'q.",w_del:"O'chirish",w_mod:"Moderator rasmlarda telefon, manzil yoki boshqa birovning ishi yo'qligini tekshiradi.",dir_t:"Yo'nalishni ochish",dir_s:"Shu yo'nalishda ish joylash va mijozlarga ko'rinish uchun oylik obuna. Keyingi oylarda umumiy oylik to'lovingizga qo'shiladi.",dir_go:"{p} so'm to'lash",dir_ok:"Yo'nalish ochildi: endi ish joylashingiz mumkin",w_link:'Portfolio va ishlarim'});
 Object.assign(L.ru,{w_t:'Портфолио и мои работы',w_s:'Отдельный раздел для каждого направления. Размещение работ открывается после оплаты подписки на это направление.',w_none:'Чтобы размещать работы, сначала зарегистрируйтесь как мастер или фирма.',w_open:'Открыто',w_lock:'Закрыто: {p} сум/мес',w_unlock:'Открыть за {p} сум',w_add:'Добавить работу',w_ti:'Название работы',w_ti_ph:'Например: двухэтажный дом, Чуст',w_ar:'Площадь, м²',w_yr:'Год',w_ds:'Район',w_tx:'Описание',w_tx_ph:'Что сделано, материалы, сроки…',w_ph:'Фото (до / после), до 6',w_go:'Разместить работу',w_ok:'Работа размещена и отправлена на модерацию',w_need:'Укажите название и добавьте хотя бы 1 фото',w_cnt:'Работ: {n}',w_e:'В этом направлении пока нет работ.',w_del:'Удалить',w_mod:'Модератор проверяет, что на фото нет телефона, адреса или чужих работ.',dir_t:'Открыть направление',dir_s:'Ежемесячная подписка, чтобы размещать работы в этом направлении и быть видимым клиентам. Со следующего месяца добавляется к общей сумме.',dir_go:'Оплатить {p} сум',dir_ok:'Направление открыто: можно размещать работы',w_link:'Портфолио и мои работы'});
@@ -815,7 +932,7 @@ const adAdmin=()=>{const l=S.promo||[],D=AD_DEMO(),off=S.adoff||[];const inc=l.f
 const adKeep=()=>{const a=$('#adti'),x=$('#adtx'),u=$('#advu');if(a)AD.ti=a.value;if(x)AD.tx=x.value;if(u)AD.vurl=u.value.trim()};
 const shrink=f=>new Promise(r=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);r(c.toDataURL('image/jpeg',.7))};im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
 const workCard=(w,own)=>`<div class="box" style="margin-top:10px"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><b>${esc(w.ti)}</b><p class="note">${[w.ar?w.ar+' m²':'',w.yr||'',w.d?shortD(w.d):''].filter(Boolean).map(esc).join(' · ')}</p></div>${own?`<button class="lnk" data-wdel="${esc(w.id)}" style="color:var(--bad)">${esc(t('w_del'))}</button>`:''}</div>${w.tx?`<p style="font-size:14.5px;margin-top:6px">${esc(w.tx)}</p>`:''}<div class="thumbs">${(w.ph||[]).map(u=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)?`<img src="${u}" alt="" style="width:110px;height:84px">`:'').join('')}</div></div>`;
-const worksPub=p=>{const ws=p.works||[];if(!ws.length)return '';const cs=[...new Set(ws.map(w=>w.c))];return cs.map(c=>`<p style="font-weight:700;margin-top:12px">${esc(catN(c))} <span class="note">· ${esc(t('w_cnt',{n:ws.filter(w=>w.c===c).length}))}</span></p>${ws.filter(w=>w.c===c).map(w=>workCard(w,0)).join('')}`).join('')};
+const worksPub=p=>{const ws=(p.works||[]).filter(w=>(S.mod||{})[w.id]!=='rej');if(!ws.length)return '';const cs=[...new Set(ws.map(w=>w.c))];return cs.map(c=>`<p style="font-weight:700;margin-top:12px">${esc(catN(c))} <span class="note">· ${esc(t('w_cnt',{n:ws.filter(w=>w.c===c).length}))}</span></p>${ws.filter(w=>w.c===c).map(w=>workCard(w,0)).join('')}`).join('')};
 V.works=()=>{const p=myP();if(!p)return sub(`<h1>${esc(t('w_t'))}</h1>`,`<div class="empty">${ic('camera')}<p>${esc(t('w_none'))}</p><a class="btn a" href="#join" style="margin-top:12px">${esc(t('join_b'))}</a></div>`);
  const ty=p.ty||'u',own=p.cs||[p.c],r=RG[p.v],ws=p.works||[];if(!WC)WC=own[0];
  const tabs=CATK.map(c=>{const o=own.includes(c);return `<button class="cat" data-wc="${c}" aria-pressed="${WC===c}" style="${o?'':'opacity:.75'}"><i>${ic(c)}</i><span>${esc(catN(c))}<small>${o?esc(t('w_open'))+' · '+esc(t('w_cnt',{n:ws.filter(w=>w.c===c).length})):esc(t('w_lock',{p:fmtN(mFee(ty,c))}))}</small></span></button>`}).join('');
@@ -845,7 +962,7 @@ let RT='home',ARG='';
 function route(){const h=(location.hash||'#home').slice(1);const i=h.indexOf('-');RT=i<0?h:h.slice(0,i);ARG=i<0?'':h.slice(i+1);if(!V[RT]){RT='home';ARG=''}render(true)}
 function render(top){
  document.documentElement.lang=LANG;
- $('#app').innerHTML=V[RT](ARG);
+ $('#app').innerHTML=((S.cfg||{}).maint&&RT!=='admin'?`<div class="wrap"><p class="amaint">⚠ ${esc(t('A_maint'))}</p></div>`:'')+V[RT](ARG);
  const nav=[['home','home',t('nav_home')],['search','search',t('nav_search')],['post','plus',t('nav_post')],['chats','chat',t('nav_chats')],['me','user',t('nav_me')]];
  const cur=({pro:'search',compare:'search',chat:'chats',deal:'me',join:'me',admin:'me',works:'me'})[RT]||RT;
  const nC=Object.keys(S.chats).length;
@@ -912,6 +1029,20 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if(b=c('[data-pass]')){if(!verified()){openSheet('myid');return}PASSC=b.dataset.pass;openSheet('pass');return}
  if(b=c('[data-pm]')){PM=b.dataset.pm;sheet('pass');return}
  if(c('[data-close]')){closeSheet();return}
+ if(b=c('[data-atab]')){AT=b.dataset.atab;AQ='';AF='';ACF='';render(true);return}
+ if(b=c('[data-arole]')){ARL=b.dataset.arole;$$('[data-arole]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(c('[data-aout]')){S.adm=null;save();render(true);return}
+ if(b=c('[data-aban]')){S.ban=S.ban||[];const id=b.dataset.aban;S.ban=S.ban.includes(id)?S.ban.filter(x=>x!==id):[...S.ban,id];save();render();return}
+ if(b=c('[data-acban]')){S.cban=S.cban||[];const id=b.dataset.acban;S.cban=S.cban.includes(id)?S.cban.filter(x=>x!==id):[...S.cban,id];save();render();return}
+ if(b=c('[data-aext]')){const p=byId(b.dataset.aext);if(p){const base=Math.max(Date.now(),(p.sub&&p.sub.until)||0);if(p.added){p.sub=p.sub||{};p.sub.until=base+30*864e5}else{S.ext=S.ext||{};S.ext[p.id]=(S.ext[p.id]||base)+30*864e5}save();toast(t('A_saved'));render()}return}
+ if(b=c('[data-amok],[data-amrej]')){const ok=b.hasAttribute('data-amok'),[k,id]=(b.dataset.amok||b.dataset.amrej).split('|');S.mod=S.mod||{};S.mod[id]=ok?'ok':'rej';if(k==='a'){const a=(S.promo||[]).find(x=>x.id===id);if(a)a.st=ok?'on':'rej'}if(k==='w'){const p=allPros().find(p=>(p.works||[]).some(w=>w.id===id));if(p&&ok)p.apr=1}save();render();return}
+ if(b=c('[data-aref]')){S.refd=S.refd||[];if(!S.refd.includes(b.dataset.aref))S.refd.push(b.dataset.aref);save();toast(t('A_p_ref'));render();return}
+ if(c('[data-acsv]')){const rows=[['id','date','who','type','sum','method','status'],...txAll().map(x=>[x.id,ftm(x.ts),x.who,x.ty,x.sum,x.pm,isRef(x)?'refunded':'paid'])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='obod-tolovlar.csv';a.click();return}
+ if(c('[data-apsave]')){const v=id=>Math.max(0,+$('#'+id).value||0);const cfg=S.cfg=S.cfg||{};cfg.pp={};cfg.exp={u:{m:{},reg:v('rg_u')},f:{m:{},reg:v('rg_f')}};CATK.forEach(k=>{cfg.pp[k]=v('pp_'+k);cfg.exp.u.m[k]=v('eu_'+k);cfg.exp.f.m[k]=v('ef_'+k)});cfg.adp={one:{w:v('ad_ow'),m:v('ad_om')},all:{w:v('ad_aw'),m:v('ad_am')}};cfg.com=Math.min(30,+$('#a_com').value||0);applyCfg();ADB=null;save();toast(t('A_saved'));render();return}
+ if(c('[data-apdef]')){const cfg=S.cfg=S.cfg||{};delete cfg.pp;delete cfg.exp;delete cfg.adp;delete cfg.com;applyCfg();ADB=null;save();toast(t('A_saved'));render();return}
+ if(b=c('[data-asdel]')){S.staff.splice(+b.dataset.asdel,1);save();render();return}
+ if(b=c('[data-acfg]')){S.cfg=S.cfg||{};S.cfg[b.dataset.acfg]=b.checked?1:0;save();toast(t('A_saved'));return}
+ if(c('[data-asup]')){S.cfg=S.cfg||{};S.cfg.sup=$('#asup').value.trim();save();toast(t('A_saved'));return}
  if(c('[data-adbuyl]')){if(myP()){e.preventDefault();openSheet('adbuy');return}toast(t('ad_only'));return}
  if(c('[data-adbuy]')){if(!myP()){toast(t('ad_only'));location.hash='#join';return}openSheet('adbuy');return}
  if(b=c('[data-adreg]')){adKeep();AD.reg=b.dataset.adreg;sheet('adbuy');return}
@@ -980,6 +1111,10 @@ const keepJD=()=>{const g=i=>$('#'+i)?.value;JD.name=g('jn')??JD.name;JD.stir=g(
 
 function bindView(){
  const on=(id,ev,f)=>{const el=$('#'+id);if(el)el.addEventListener(ev,f)};
+ on('alf','submit',e=>{e.preventDefault();if($('#apin').value!=='2026'){toast(t('A_bad'));$('#apin').focus();return}const sf=(S.staff||[]).find(x=>x.r===ARL);S.adm={r:ARL,n:sf?sf.n:t('A_roles')[ARL],ts:Date.now()};AT='dash';save();render(true)});
+ on('asf','submit',e=>{e.preventDefault();const n=$('#asn').value.trim();if(!n){$('#asn').focus();return}S.staff=S.staff||[];S.staff.push({n,r:$('#asr').value});save();render()});
+ on('aq','input',e=>{AQ=e.target.value;clearTimeout(window._aqt);window._aqt=setTimeout(()=>{const pos=e.target.selectionStart;render();const q=$('#aq');if(q){q.focus();q.setSelectionRange(pos,pos)}},250)});
+ on('afv','change',e=>{AF=e.target.value;render()});on('afc','change',e=>{ACF=e.target.value;render()});
  on('hs','submit',e=>{e.preventDefault();const q=$('#hq').value.trim();S.q=q;S.cat=q?guessCat(q):'';if(S.cat)S.q='';save();go('search')});
  on('sf','submit',e=>{e.preventDefault();const q=$('#sq').value.trim();S.cat=q?guessCat(q):'';S.q=S.cat?'':q;save();render()});
  on('cf','submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;const id=ARG;const m=S.chats[id]||(S.chats[id]=[{me:0,t:t('hello')}]);m.push({me:1,t:v});logC(id,'chat');{const pp=byId(id);if(pp)logView(pp,'chat')}save();render();$('#ci').focus();
@@ -1004,7 +1139,7 @@ function bindView(){
 addEventListener('claude:export',e=>{if(RT==='search')e.detail.setRows('#app .grid',results().map(p=>({[t('f_name')]:dn(p),[t('f_kasb')]:catN(p.c),[t('p_area')]:area(p),[t('pts')]:p.s||'—',[t('p_price')]:price(p)})))});
 
 /* ================= boot ================= */
-function start(d){load(d);
+function start(d){load(d);applyCfg();
  if(!JD.vil)JD.vil=S.vil;AV=S.vil;
  LANG=S.lang||((navigator.language||'').startsWith('ru')?'ru':'uz');
  window.claude?.hot?.snapshot?.(()=>S);
