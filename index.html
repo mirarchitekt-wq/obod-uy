@@ -731,7 +731,7 @@ V.chats=()=>{const ids=Object.keys(S.chats).filter(byId).sort((a,b)=>lastAt(b)-l
 
 V.chat=id=>{const p=byId(id);if(!p)return V.chats();if((S.ban||[]).includes(p.id))return V.pro(id);if(!hasP(p))return gate(p);const m=S.chats[id]||[{me:0,t:t('hello')}];if(S.chats[id]&&(S.rd[id]||0)<m.length){S.rd[id]=m.length;save()}
  return sub(backL('#chats',t('chats_t')),`<a class="pc" href="#pro-${esc(p.id)}" style="margin-bottom:10px;box-shadow:none">${avatar(p)}<div><b>${esc(dn(p))}</b><small>${esc(catN(p.c))} · ${esc(t('resp',{n:p.rs}))}</small></div><div>${ic('chev')}</div></a>
- ${verified()?`<p class="note" style="margin-bottom:8px;display:flex;gap:6px;align-items:center"><span style="color:var(--ok)">${ic('shield')}</span>${esc(t('id_seen'))}</p>`:''}<button class="lnk" data-help style="margin-bottom:8px;display:flex;gap:6px;align-items:center;font-size:14px">${ic('help')}${esc(t('hp_chat'))}</button>${secTip()}<div class="chat" id="chatbox">${m.map((x,i)=>`<div class="msg ${x.me?'me':''}">${esc(x.t)}${x.at?`<small>${esc(hm(x.at))}${x.me?` <span class="tick${m.slice(i+1).some(y=>!y.me)?' rd':''}" aria-label="${esc(t(m.slice(i+1).some(y=>!y.me)?'read':'sent'))}">${m.slice(i+1).some(y=>!y.me)?'✓✓':'✓'}</span>`:''}</small>`:''}</div>`).join('')}<div class="typing" id="typing" hidden>${esc(t('typing'))}</div></div>
+ ${verified()?`<p class="note" style="margin-bottom:8px;display:flex;gap:6px;align-items:center"><span style="color:var(--ok);flex:none;display:flex">${ic('shield')}</span><span>${esc(t('id_seen'))}</span></p>`:''}<button class="lnk" data-help style="margin-bottom:8px;display:flex;gap:6px;align-items:center;font-size:14px">${ic('help')}${esc(t('hp_chat'))}</button>${secTip()}<div class="chat" id="chatbox">${m.map((x,i)=>`<div class="msg ${x.me?'me':''}">${esc(x.t)}${x.at?`<small>${esc(hm(x.at))}${x.me?` <span class="tick${m.slice(i+1).some(y=>!y.me)?' rd':''}" aria-label="${esc(t(m.slice(i+1).some(y=>!y.me)?'read':'sent'))}">${m.slice(i+1).some(y=>!y.me)?'✓✓':'✓'}</span>`:''}</small>`:''}</div>`).join('')}<div class="typing" id="typing" hidden>${esc(t('typing'))}</div></div>
  <form class="cform" id="cf"><input class="inp" id="ci" placeholder="${esc(t('chat_ph'))}" autocomplete="off"><button class="btn" aria-label="${esc(t('send'))}">${esc(t('send'))}</button></form>
  `)};
 
@@ -1449,9 +1449,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spon],[dat
 const admExpire=k=>{secEv(k==='sc_idle'?'ev_aidle':'ev_aout',S.adm.n);S.adm=null;A2=null;save();toast(t(k));if(RT==='admin')render(true)};
 setInterval(()=>{if(!S||!S.adm)return;const n=Date.now();if(n-S.adm.ts>8*36e5)return admExpire('sc_sesx');if(cfgOn('sidle')&&n-LACT>10*60e3)admExpire('sc_idle')},20e3);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){HID=Date.now()}else if(HID&&Date.now()-HID>2*60e3&&SEC().pin){showLock()}});
+function secLog(){const s=SEC();if(verified()){const last=s.ulog[0];if(!last||Date.now()-last.at>30*60e3){s.ulog.unshift({d:devN(),at:Date.now()});s.ulog=s.ulog.slice(0,20);save()}}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-idend]'))setTimeout(secLog,50)});
 function secBoot(){const s=SEC();for(const k of ['s2fa','sidle','sfilt','srate'])if((S.cfg||{})[k]===undefined){S.cfg=S.cfg||{};S.cfg[k]=1}
  if(S.adm&&Date.now()-S.adm.ts>8*36e5){S.adm=null}
- if(verified()){const last=s.ulog[0];if(!last||Date.now()-last.at>30*60e3){s.ulog.unshift({d:devN(),at:Date.now()});s.ulog=s.ulog.slice(0,20)}}
+ secLog();
  save();if(s.pin)showLock()}
 
 /* ================= boot ================= */
