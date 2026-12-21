@@ -901,11 +901,12 @@ let ADB=null;const admDB=()=>{if(ADB)return ADB;let h=20261218;const R=()=>(h=(h
  const wk=BASE.filter(p=>p.s).slice(0,6).map((p,i)=>({id:'dw'+i,pid:p.id,c:p.c,ti:[ "2 qavatli uy, g'isht","Oshxona plitkasi","Tom yopish 180 m²","Hammom ta'miri","Uy loyihasi 3D","Fasad suvoq"][i],tx:i===2?'Batafsil: t.me/usta_tom':'',ts:now-i*5e6}));
  return ADB={cl,tx,rv,wk}};
 const flagT=s=>/(\+?998[\s-]?\d{2}|\b\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b|t\.me\/|https?:\/\/|instagram|@[a-z0-9_]{4,})/i.test(s||'');
-const txAll=()=>{const db=admDB(),l=[...db.tx];
- Object.entries(S.pass||{}).forEach(([c,u])=>l.push({id:'tp'+c,ts:u-5*864e5,who:(S.client&&S.client.n)||'Mijoz',ty:'pass',sum:PP[c],pm:'Click'}));
- (S.added||[]).forEach(p=>{if(p.sub){l.push({id:'tr'+p.id,ts:p.sub.until-30*864e5,who:p.n,ty:'reg',sum:p.sub.reg||0,pm:'Payme'});l.push({id:'ts'+p.id,ts:p.sub.until-30*864e5,who:p.n,ty:'sub',sum:p.sub.m||0,pm:'Payme'})}});
- (S.promo||[]).forEach(a=>l.push({id:'ta'+a.id,ts:a.ts,who:a.b,ty:'ad',sum:a.sum,pm:'Click'}));
- return l.sort((a,b)=>b.ts-a.ts)};
+const txLegacy=()=>{const l=[];Object.entries(S.pass||{}).forEach(([c,u])=>l.push({id:'tp'+c,ts:u-5*864e5,who:(S.client&&S.client.n)||'Mijoz',ty:'pass',sum:PP[c],pm:'Click',c}));
+ (S.added||[]).forEach(p=>{if(p.sub){l.push({id:'tr'+p.id,ts:p.sub.until-30*864e5,who:p.n,ty:'reg',sum:p.sub.reg||0,pm:'Payme',pid:p.id});l.push({id:'ts'+p.id,ts:p.sub.until-30*864e5,who:p.n,ty:'sub',sum:p.sub.m||0,pm:'Payme',pid:p.id})}});
+ (S.promo||[]).forEach(a=>l.push({id:'ta'+a.id,ts:a.ts,who:a.b,ty:'ad',sum:a.sum,pm:'Click',ad:a.id}));return l};
+const txInit=()=>{if(!S.txm){S.tx=txLegacy();S.txm=1}S.tx=S.tx||[]};
+const addTx=o=>{txInit();const x=Object.assign({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:Date.now(),pm:PM||'Click'},o);x.sum=Math.max(0,Math.round(+x.sum||0));S.tx.unshift(x);return x};
+const txAll=()=>{txInit();const db=admDB();return [...db.tx,...S.tx].sort((a,b)=>b.ts-a.ts)};
 const isRef=x=>(S.refd||[]).includes(x.id);
 let AT='dash',AQ='',AF='',ACF='';
 const admTab=k=>t('A_tabs')[k];
@@ -1231,7 +1232,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if(b=c('[data-acban]')){S.cban=S.cban||[];const id=b.dataset.acban;S.cban=S.cban.includes(id)?S.cban.filter(x=>x!==id):[...S.cban,id];save();render();return}
  if(b=c('[data-aext]')){const p=byId(b.dataset.aext);if(p){const base=Math.max(Date.now(),(p.sub&&p.sub.until)||0);if(p.added){p.sub=p.sub||{};p.sub.until=base+30*864e5}else{S.ext=S.ext||{};S.ext[p.id]=(S.ext[p.id]||base)+30*864e5}save();toast(t('A_saved'));render()}return}
  if(b=c('[data-amok],[data-amrej]')){const ok=b.hasAttribute('data-amok'),[k,id]=(b.dataset.amok||b.dataset.amrej).split('|');S.mod=S.mod||{};S.mod[id]=ok?'ok':'rej';if(k==='a'){const a=(S.promo||[]).find(x=>x.id===id);if(a)a.st=ok?'on':'rej'}if(k==='w'){const p=allPros().find(p=>(p.works||[]).some(w=>w.id===id));if(p&&ok)p.apr=1}save();render();return}
- if(b=c('[data-aref]')){S.refd=S.refd||[];if(!S.refd.includes(b.dataset.aref))S.refd.push(b.dataset.aref);save();toast(t('A_p_ref'));render();return}
+ if(b=c('[data-aref]')){S.refd=S.refd||[];const rid=b.dataset.aref;if(!S.refd.includes(rid)){S.refd.push(rid);const x=txAll().find(y=>y.id===rid);if(x&&x.ty==='pass'&&x.c&&S.pass&&S.pass[x.c]){S.pass[x.c]-=5*864e5;if(S.pass[x.c]<=Date.now())delete S.pass[x.c]}if(x&&x.ty==='ad'&&x.ad){const a=(S.promo||[]).find(z=>z.id===x.ad);if(a)a.st='off'}if(x&&x.ty==='sub'&&x.pid&&!x.c){const p=(S.added||[]).find(z=>z.id===x.pid);if(p&&p.sub)p.sub.until-=30*864e5}}save();toast(t('A_p_ref'));render();return}
  if(c('[data-acsv]')){const rows=[['id','date','who','type','sum','method','status'],...txAll().map(x=>[x.id,ftm(x.ts),x.who,x.ty,x.sum,x.pm,isRef(x)?'refunded':'paid'])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='obod-tolovlar.csv';a.click();return}
  if(c('[data-apsave]')){const v=id=>{const el=$('#'+id),x=el.value.trim();const n=x===''||isNaN(+x)?+el.defaultValue:+x;return Math.max(0,Math.round(n||0))};const cfg=S.cfg=S.cfg||{};cfg.pp={};cfg.exp={u:{m:{},reg:v('rg_u')},f:{m:{},reg:v('rg_f')}};CATK.forEach(k=>{cfg.pp[k]=v('pp_'+k);cfg.exp.u.m[k]=v('eu_'+k);cfg.exp.f.m[k]=v('ef_'+k)});cfg.adp={one:{w:v('ad_ow'),m:v('ad_om')},all:{w:v('ad_aw'),m:v('ad_am')}};cfg.com=Math.min(30,+$('#a_com').value||0);applyCfg();ADB=null;save();toast(t('A_saved'));render();return}
  if(c('[data-apdef]')){const cfg=S.cfg=S.cfg||{};delete cfg.pp;delete cfg.exp;delete cfg.adp;delete cfg.com;applyCfg();ADB=null;save();toast(t('A_saved'));render();return}
@@ -1246,12 +1247,12 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if(b=c('[data-adpm]')){adKeep();PM=b.dataset.adpm;sheet('adbuy');return}
  if(c('[data-adgo]')){adKeep();if(!(AD.ti||'').trim()){toast(t('ad_need'));$('#adti').focus();return}const p=myP(),sum=ADP[AD.reg][AD.per];
   S.promo=S.promo||[];S.promo.unshift({id:'ad'+Date.now(),pid:p.id,b:p.n,ti:AD.ti.trim(),tx:(AD.tx||'').trim(),img:AD.img||'',vurl:/^https:\/\//.test(AD.vurl||'')?AD.vurl:'',vid:/^https:/.test(AD.vurl||'')?1:0,sc:Math.floor(Math.random()*5),reg:AD.reg==='all'?'all':p.v,per:AD.per,sum,st:'mod',ts:Date.now(),until:Date.now()+(AD.per==='w'?7:30)*864e5});
-  AD={reg:'one',per:'m',img:'',vurl:''};save();closeSheet();toast(t('ad_ok'));render();return}
+  addTx({ty:'ad',sum,who:p.n,ad:S.promo[0].id});AD={reg:'one',per:'m',img:'',vurl:''};save();closeSheet();toast(t('ad_ok'));render();return}
  if(b=c('[data-adok]')){const a=(S.promo||[]).find(x=>x.id===b.dataset.adok);if(a){a.st='on';save();render()}return}
  if(b=c('[data-adoff]')){const id=b.dataset.adoff,a=(S.promo||[]).find(x=>x.id===id);if(a)a.st='off';else{S.adoff=S.adoff||[];S.adoff.push(id)}save();render();return}
  if(b=c('[data-adon]')){const id=b.dataset.adon,a=(S.promo||[]).find(x=>x.id===id);if(a)a.st='on';else S.adoff=(S.adoff||[]).filter(x=>x!==id);save();render();return}
  if(b=c('[data-adc]')){S.adst=S.adst||{};const s=S.adst[b.dataset.adc]=S.adst[b.dataset.adc]||{v:0,c:0};s.c++;save()}
- if(c('[data-passgo]')){S.pass[PASSC]=Date.now()+5*864e5;save();closeSheet();toast(t('pass_ok'));render();return}
+ if(c('[data-passgo]')){const n0=Date.now();S.pass[PASSC]=Math.max(n0,S.pass[PASSC]||0)+5*864e5;addTx({ty:'pass',sum:PP[PASSC],c:PASSC,who:(S.client&&S.client.n)||'Mijoz'});save();closeSheet();toast(t('pass_ok'));render();return}
  if(c('[data-loc]')){SV=S.vil;openSheet('loc');return}
  if(b=c('[data-sv]')){SV=b.dataset.sv||null;const lq=$('#lq');if(lq)lq.value='';sheet('loc');$('#shb').scrollTop=0;return}
  if(b=c('[data-pt]')){const[v,d]=b.dataset.pt.split('|');S.vil=v;S.tum=d;save();closeSheet();toast('📍 '+locName());render();if(!verified())openSheet('myid');return}
@@ -1289,9 +1290,9 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
  if(b=c('[data-wc]')){WC=b.dataset.wc;WF=[];render();return}
  if(b=c('[data-dir]')){DIRC=b.dataset.dir;openSheet('dir');return}
  if(b=c('[data-pm3]')){PM=b.dataset.pm3;sheet('dir');return}
- if(c('[data-dirgo]')){const p=myP();if(p){p.cs=p.cs||[p.c];if(!p.cs.includes(DIRC))p.cs.push(DIRC);const f=mFee(p.ty||'u',DIRC);p.sub=p.sub||{until:Date.now()+30*864e5,m:0,reg:0};p.sub.m+=f;WC=DIRC;save();closeSheet();toast(t('dir_ok'));render()}return}
+ if(c('[data-dirgo]')){const p=myP();if(p){p.cs=p.cs||[p.c];if(!p.cs.includes(DIRC))p.cs.push(DIRC);const f=mFee(p.ty||'u',DIRC);p.sub=p.sub||{until:Date.now()+30*864e5,m:0,reg:0};p.sub.m+=f;addTx({ty:'sub',sum:f,who:p.n,pid:p.id,c:DIRC});WC=DIRC;save();closeSheet();toast(t('dir_ok'));render()}return}
  if(b=c('[data-wdel]')){const p=myP();if(p){p.works=(p.works||[]).filter(w=>w.id!==b.dataset.wdel);p.j=Math.max(0,p.j-1);save();render()}return}
- if(c('[data-renew]')){const p=byId(S.me&&S.me.pid);if(p&&p.sub){p.sub.until=Math.max(Date.now(),p.sub.until)+30*864e5;save();toast(t('sub_ok'));render()}return}
+ if(c('[data-renew]')){const p=byId(S.me&&S.me.pid);if(p&&p.sub){p.sub.until=Math.max(Date.now(),p.sub.until)+30*864e5;addTx({ty:'sub',sum:p.sub.m||0,who:p.n,pid:p.id});save();toast(t('sub_ok'));render()}return}
  if(c('[data-jgo]')){keepJD();const ty=JD.ty||'u';
   if(!(JD.name||'').trim()){toast(t('f_name'));$('#jn').focus();return}
   if(ty==='f'&&!/^\d{9}$/.test(JD.stir||'')){toast(t('need_stir'));$('#js').focus();return}
@@ -1300,7 +1301,7 @@ document.addEventListener('click',e=>{const c=s=>e.target.closest(s);let b;
   if(!JD.pf){toast(t('need_pf'));return}
   const id='me-'+Date.now(),pr=+JD.pr>0?{a:+JD.pr,u:JD.u}:null,mon=JD.cs.reduce((a,c)=>a+mFee(ty,c),0);
   const p={id,n:JD.name.trim(),c:JD.cs[0],cs:JD.cs.slice(),ty,stir:JD.stir||'',v:JD.vil||S.vil,t:JD.t.slice(),s:0,y:+JD.y||0,j:0,lic:ty==='f'?1:0,nat:0,pr,rt:0,rc:0,rs:15,my:1,av:2,rv:[],rn:[],added:1,pfn:JD.pf,vw0:0,sub:{until:Date.now()+30*864e5,m:mon,reg:EXP[ty].reg}};
-  S.added.unshift(p);S.me={pid:id};save();JD={vil:null,t:[],y:5,u:'m2',cs:[],ty:'u',pf:0};toast(t('joined2'));go('pro-'+id);return}
+  S.added.unshift(p);S.me={pid:id};addTx({ty:'reg',sum:p.sub.reg,who:p.n,pid:id});addTx({ty:'sub',sum:mon,who:p.n,pid:id});save();JD={vil:null,t:[],y:5,u:'m2',cs:[],ty:'u',pf:0};toast(t('joined2'));go('pro-'+id);return}
 
  if(b=c('[data-jt]')){keepJD();const d=b.dataset.jt;JD.t=JD.t.includes(d)?JD.t.filter(x=>x!==d):[...JD.t,d];b.setAttribute('aria-pressed',JD.t.includes(d));return}
  if(c('[data-jall]')){keepJD();const r=RG[JD.vil||S.vil];JD.t=JD.t.length===r.d.length?[]:r.d.slice();render();return}
@@ -1560,7 +1561,7 @@ function start(d){load(d);applyCfg();
  if(!JD.vil)JD.vil=S.vil;AV=S.vil;
  LANG=S.lang||((navigator.language||'').startsWith('ru')?'ru':'uz');
  window.claude?.hot?.snapshot?.(()=>S);
- addEventListener('hashchange',route);route();secBoot();
+ try{txInit();save()}catch(e){}addEventListener('hashchange',route);route();secBoot();
  if(!S.lang){FIRST=true;openSheet('lang')}else if(!verified())openSheet('myid')}
 const H=window.claude?.hot;
 H&&H.ready?H.ready(start):start(H?.data??null);
