@@ -630,12 +630,17 @@ const BASE=genBase();
 const DEF={ban:[],cban:[],mod:{},refd:[],cfg:{},adm:null,staff:[{n:'Bosh admin (siz)',r:'admin'},{n:'Dilnoza R.',r:'mod'},{n:'Akmal T.',r:'acc'},{n:'Sevara N.',r:'op'}],promo:[],adst:{},adoff:[],views:{},log:[],disp:[],shown:[],client:null,lang:null,vil:'nam',tum:'Chust tumani',cat:'',q:'',cert:0,sort:'near',fav:[],cmp:[],chats:{},deals:{},ads:[],added:[],me:null,rat:{},meet:{},exam:0,cred:0,open:[],ref:[],pass:{}};
 let S;const RTO={};let RSW=0;
 const KEY='obod_s';
-const load=d=>{let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}S={...DEF,...(d&&d.vil?d:x||{})};S.pass=S.pass||{};if(!S.rd){S.rd={};for(const k in S.chats)S.rd[k]=S.chats[k].length}if(!RG[S.vil])S.vil='nam'};
+const load=d=>{let x=null;try{x=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(x&&typeof x==='object'&&Object.keys(x).length>2&&x._sg!==sealOf(x))x=sanitize(x);S={...DEF,...(d&&d.vil?d:x||{})};S.pass=S.pass||{};if(!S.rd){S.rd={};for(const k in S.chats)S.rd[k]=S.chats[k].length}if(!RG[S.vil])S.vil='nam'};
 const unr=id=>{const m=S.chats[id]||[];let n=0;for(let i=(S.rd||{})[id]||0;i<m.length;i++)if(!m[i].me)n++;return n};
 const nUnr=()=>Object.keys(S.chats).filter(byId).filter(id=>unr(id)>0).length;
 const hm=ts=>{if(!ts)return '';const d=new Date(ts),n=new Date();const p=x=>String(x).padStart(2,'0');return d.toDateString()===n.toDateString()?p(d.getHours())+':'+p(d.getMinutes()):p(d.getDate())+'.'+p(d.getMonth()+1)};
 const lastAt=id=>{const m=S.chats[id]||[];for(let i=m.length-1;i>=0;i--)if(m[i].at)return m[i].at;return 0};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const h53=(str,seed)=>{let a=0xdeadbeef^seed,b=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const DSK=()=>{let k=null;try{k=localStorage.getItem('obod_k')}catch(e){}if(!k||k.length<32){const a=new Uint8Array(24);(self.crypto||{getRandomValues:x=>x.map(()=>Math.random()*256|0)}).getRandomValues(a);k=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('obod_k',k)}catch(e){}}return k};
+const sealOf=o=>{const c=Object.assign({},o);delete c._sg;const str=DSK()+'|'+JSON.stringify(c);return h53(str,11)+'.'+h53(str,97)};
+let TAMPER=0;
+const sanitize=x=>{TAMPER=1;x.pass={};if(x.client)x.client.ok=0;const n=Date.now();(x.added||[]).forEach(p=>{if(p.sub&&p.sub.until>n+31*864e5)p.sub.until=n+30*864e5});if(x.cfg)['pp','exp','adp','com','s2fa','sidle','sfilt','srate'].forEach(k=>delete x.cfg[k]);x.adm=null;if(x.sec){x.sec.pin=null}return x};
+const save=()=>{try{S._sg=sealOf(S);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const pros=()=>[...S.added,...BASE].filter(p=>!(S.ban||[]).includes(p.id)&&!((S.cfg||{}).newmod&&p.added&&!p.apr&&!(S.me&&S.me.pid===p.id)));
 const byId=id=>allPros().find(p=>p.id===id);
 const R0=()=>RG[S.vil];
@@ -988,7 +993,7 @@ const admSet=()=>`<div class="box"><b style="font-size:17px">${esc(t('A_set_t'))
  <button class="btn o" data-reset type="button" style="margin-top:18px">${esc(t('A_set_rst'))}</button></div>`;
 const admLogin0=()=>sub(backL('#me',t('me_t'))+`<h1>${esc(t('A_login'))}</h1><p class="lead">${esc(t('A_login_s'))}</p>`,`<form id="alf" class="box" style="max-width:440px;margin-top:14px" novalidate>
  <label class="f">${esc(t('A_role'))}</label><div class="chips">${Object.entries(t('A_roles')).map(([k,n])=>`<button class="chip" type="button" data-arole="${k}" aria-pressed="${ARL===k}">${esc(n)}</button>`).join('')}</div>
- <label class="f" for="apin">${esc(t('A_pin'))}</label><input class="inp" id="apin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" style="max-width:200px">
+ <label class="f" for="apin">${esc(t('A_pin'))}</label><input class="inp" id="apin" type="password" ${SEC().ah?'maxlength="64" autocomplete="current-password" style="max-width:280px"':'inputmode="numeric" maxlength="6" autocomplete="off" style="max-width:200px"'}>
  ${DEMO()?`<p class="note" style="margin-top:6px">${esc(t('A_pin_demo'))}</p>`:''}<button class="btn a w" style="margin-top:14px">${esc(t('A_in'))}</button></form>`);
 let ARL='admin';
 V.admin=()=>{if(!S.adm)return admLogin();const role=S.adm.r,tabs=PERM[role];if(!tabs.includes(AT))AT='dash';
@@ -1444,7 +1449,14 @@ au:{aban:"Block / unblock builder",acban:"Block / unblock client",acfg:"Setting 
 pv_t:"Privacy policy",pv_upd:"Last updated: 19 December 2026",pv:[["What we collect","Via MyID: full name, phone, date of birth, passport (masked only), face check result. For firms: tax ID (STIR) and director details. App use: job posts, chats, support requests, payment history."],["Why","To verify identity, fight fraud, connect clients and builders, resolve disputes and record payments. Personal data is never sold or shared for advertising."],["Who sees it","A builder sees only the client's \"MyID verified\" badge. Phone numbers open to both sides only after the client picks a builder. Nobody sees the full passport."],["Face image","The camera image is used only during the check and is not stored."],["Where it is stored","Encrypted on servers in Uzbekistan (Law on Personal Data). Card data stays with Click/Payme; Obod.uy does not store it."],["How long","While the account is active. Contact and payment logs are kept for the legal period to resolve disputes."],["Your rights","In Account > Security you can download your data or delete your account completely."],["Security","App PIN lock, spam and fraud protection, two-step staff sign-in and a log of every admin action."],["Contact","Questions? Use the in-app \"Help\" button."]]});
 
 const SECH=s=>{let h=2166136261;for(const ch of 'obod.uy|'+s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
-const ADM_H='1iz51i9';
+Object.assign(L.uz,{sc_tamper:"Ilova ma'lumotlari tashqaridan o'zgartirilgani aniqlandi. Xavfsizlik uchun kirishlar bekor qilindi, MyID qayta so'raladi.",ev_tamper:"Ma'lumotlarni soxtalashtirishga urinish",sc_apw_t:"Admin paroli",sc_apw_s:"Hozir demo PIN ishlatilmoqda. Kamida 10 belgili, harf va raqamli parol qo'ying.",sc_apw_on:"Shaxsiy parol o'rnatilgan. Demo PIN endi ishlamaydi.",sc_apw_b:"Saqlash",sc_apw_weak:"Parol kamida 10 belgi, harf va raqam bo'lishi kerak",sc_apw_ok:"Admin paroli o'zgartirildi"});
+Object.assign(L.ru,{sc_tamper:"Обнаружено постороннее изменение данных приложения. Доступы отменены, MyID будет запрошен снова.",ev_tamper:"Попытка подделки данных",sc_apw_t:"Пароль администратора",sc_apw_s:"Сейчас используется демо-PIN. Задайте пароль: не менее 10 символов, буквы и цифры.",sc_apw_on:"Личный пароль установлен. Демо-PIN больше не работает.",sc_apw_b:"Сохранить",sc_apw_weak:"Пароль: не менее 10 символов, буквы и цифры",sc_apw_ok:"Пароль администратора изменён"});
+Object.assign(L.en,{sc_tamper:"Outside changes to app data were detected. Access was revoked for safety and MyID will be asked again.",ev_tamper:"Data tampering attempt",sc_apw_t:"Admin password",sc_apw_s:"The demo PIN is in use. Set a password of at least 10 characters with letters and digits.",sc_apw_on:"A personal password is set. The demo PIN no longer works.",sc_apw_b:"Save",sc_apw_weak:"Use at least 10 characters with letters and digits",sc_apw_ok:"Admin password changed"});
+if(L.uz.au)L.uz.au.apw='Admin parolini almashtirish';if(L.ru.au)L.ru.au.apw='Смена пароля администратора';if(L.en.au)L.en.au.apw='Admin password change';
+const ADM_H='1iz51i9',ADM_P='5668ec9f7174c4f8ccc9103cecf115d1d7062f7a81627866971ddf30916f825f';
+const pbk=async(pw,salt)=>{const c=self.crypto&&crypto.subtle;if(!c)return 'x'+SECH(salt+pw);const k=await c.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);const b=await c.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:210000},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const admOk=async v=>{const s=SEC();if(s.ah)return (await pbk(v,s.ah.s))===s.ah.h;const h=await pbk(v,'obod.uy-adm');return h===ADM_P||(h[0]==='x'&&SECH(v)===ADM_H)};
+const rnd6=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return String(100000+a[0]%900000)};
 let A2=null,SPM=0,SDEL=0,LACT=Date.now(),HID=0;
 const SEC=()=>S.sec||(S.sec={ev:[],au:[],ulog:[],rl:{},fail:[],lk:0,pin:null,pt:0,pw:0});
 const secEv=(k,x)=>{const s=SEC();s.ev.unshift({k,x:x||'',at:Date.now()});s.ev=s.ev.slice(0,200);save()};
@@ -1493,18 +1505,18 @@ const adm2fa=()=>sub(backL('#me',t('me_t'))+`<h1>${esc(t('sc_2fa_t'))}</h1><p cl
  <div class="btns" style="margin-top:14px"><button class="btn a">${esc(t('sc_confirm'))}</button><button class="btn o" type="button" data-a2back>${esc(t('sc_back'))}</button></div></form>`);
 const admLogin=()=>A2?adm2fa():admLogin0();
 const admIn=r=>{const sf=(S.staff||[]).find(x=>x.r===r);S.adm={r,n:sf?sf.n:t('A_roles')[r],ts:Date.now()};A2=null;AT='dash';LACT=Date.now();secEv('ev_ain',t('A_roles')[r]);secAu('ain');save();render(true)};
-const secAdmPin=()=>{const s=SEC(),n=Date.now();if(s.lk>n){toast(t('sc_alock',{n:Math.ceil((s.lk-n)/60000)}));return}
- const v=$('#apin').value;if(SECH(v)!==ADM_H){s.fail=(s.fail||[]).filter(x=>n-x<15*60e3);s.fail.push(n);secEv('ev_afail',t('A_roles')[ARL]);
+let APB=0;const secAdmPin=async()=>{const s=SEC(),n=Date.now();if(s.lk>n){toast(t('sc_alock',{n:Math.ceil((s.lk-n)/60000)}));return}if(APB)return;
+ const v=$('#apin').value;APB=1;let ok=false;try{ok=await admOk(v)}finally{APB=0}if(!ok){s.fail=(s.fail||[]).filter(x=>n-x<15*60e3);s.fail.push(n);secEv('ev_afail',t('A_roles')[ARL]);
   if(s.fail.length>=5){s.lk=n+15*60e3;s.fail=[];secEv('ev_alock','15 min');toast(t('sc_alock',{n:15}))}else toast(t('sc_aleft',{n:5-s.fail.length}));
   save();$('#apin').value='';$('#apin').focus();return}
  s.fail=[];save();
- if(cfgOn('s2fa')){A2={r:ARL,code:String(Math.floor(100000+Math.random()*900000)),exp:n+5*60e3,tr:3};render(true);setTimeout(()=>{const i=$('#a2c');i&&i.focus()},50)}else admIn(ARL)};
+ if(cfgOn('s2fa')){A2={r:ARL,code:rnd6(),exp:n+5*60e3,tr:3};render(true);setTimeout(()=>{const i=$('#a2c');i&&i.focus()},50)}else admIn(ARL)};
 
 /* admin: security tab */
 const admSec=()=>{const s=SEC(),n=Date.now(),d1=x=>n-x.at<864e5;const ev=s.ev||[],au=s.au||[];
  const kp=[[t('sa_fail'),ev.filter(x=>d1(x)&&(x.k==='ev_afail'||x.k==='ev_2fail'||x.k==='ev_ulock')).length],[t('sa_lock'),ev.filter(x=>d1(x)&&x.k==='ev_alock').length],[t('sa_blk'),ev.filter(x=>x.k==='ev_rate'||x.k==='ev_card'||x.k==='ev_link').length],[t('sa_ses'),t('sa_ses_v',{n:Math.max(1,Math.round((n-((S.adm&&S.adm.ts)||n))/60000))})]];
  const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td style="white-space:nowrap">${c}</td></tr>`;
- return `<div class="sckpi">${kp.map(([a,b])=>`<div class="box"><small class="note">${esc(a)}</small><b style="display:block;font-size:22px;margin-top:4px">${esc(String(b))}</b></div>`).join('')}</div>
+ return `<form id="apwf" class="box" style="margin-bottom:12px" autocomplete="off"><b>${esc(t('sc_apw_t'))}</b><p class="note" style="margin:4px 0 8px">${esc(t(s.ah?'sc_apw_on':'sc_apw_s'))}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apw1" type="password" autocomplete="new-password" minlength="10" style="max-width:260px" aria-label="${esc(t('sc_apw_t'))}"><button class="btn a">${esc(t('sc_apw_b'))}</button></div></form><div class="sckpi">${kp.map(([a,b])=>`<div class="box"><small class="note">${esc(a)}</small><b style="display:block;font-size:22px;margin-top:4px">${esc(String(b))}</b></div>`).join('')}</div>
  <div class="box" style="margin-top:12px"><b style="font-size:17px">${esc(t('sa_set'))}</b>${tg('s2fa',t('sa_2fa'))}${tg('sidle',t('sa_idle'))}${tg('sfilt',t('sa_filt'))}${tg('srate',t('sa_rate'))}</div>
  <div class="box" style="margin-top:12px"><b style="font-size:17px">${esc(t('sa_audit'))}</b><div class="scroll"><table class="sctb"><tbody>${au.slice(0,40).map(x=>row(esc((t('au')[x.k]||(x.k==='ain'?t('ev_ain'):x.k==='aout'?t('ev_aout'):x.k))+(x.x?' · '+x.x:'')),esc(x.n+(x.r?' ('+t('A_roles')[x.r]+')':'')),esc(dtm(x.at)))).join('')||`<tr><td class="note">${esc(t('sa_none'))}</td></tr>`}</tbody></table></div></div>
  <div class="box" style="margin-top:12px"><b style="font-size:17px">${esc(t('sa_ev'))}</b><div class="scroll"><table class="sctb"><tbody>${ev.slice(0,40).map(x=>row(esc(t(x.k)),esc(x.x),esc(dtm(x.at)))).join('')||`<tr><td class="note">${esc(t('sa_none'))}</td></tr>`}</tbody></table></div><button class="btn o sm" type="button" data-sclr style="margin-top:10px">${esc(t('sa_clr'))}</button></div>
@@ -1516,6 +1528,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f||!f.id)return;
   if(cfgOn('sfilt')){const v=i.value,m=maskCard(v);if(m!==v){i.value=m;secEv('ev_card','chat');setTimeout(()=>toast(t('sc_card')),30)}else if(RISK.test(v)||LINK.test(v)){secEv('ev_link',v.slice(0,60));setTimeout(()=>toast(t(LINK.test(v)?'sc_link':'sc_risk')),30)}}return}
  if(f.id==='pf'){if(!rateOk('ad')){e.preventDefault();e.stopPropagation()}return}
  if(f.id==='alf'){e.preventDefault();e.stopPropagation();secAdmPin();return}
+ if(f.id==='apwf'){e.preventDefault();e.stopPropagation();const v=$('#apw1').value;if(v.length<10||!/[a-zA-Z]/.test(v)||!/\d/.test(v)){toast(t('sc_apw_weak'));return}const a=new Uint8Array(16);crypto.getRandomValues(a);const salt=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');pbk(v,salt).then(h=>{SEC().ah={s:salt,h};secAu('apw');save();toast(t('sc_apw_ok'));render()});return}
  if(f.id==='a2f'){e.preventDefault();e.stopPropagation();if(!A2)return;const v=($('#a2c').value||'').trim();
   if(Date.now()>A2.exp){A2=null;toast(t('sc_2fa_exp'));render(true);return}
   if(v!==A2.code){A2.tr--;secEv('ev_2fail',t('A_roles')[A2.r]);if(A2.tr<=0){A2=null;toast(t('sc_2fa_exp'));render(true)}else{toast(t('sc_2fa_bad',{n:A2.tr}));$('#a2c').value='';$('#a2c').focus()}return}
@@ -1551,7 +1564,7 @@ setInterval(()=>{if(!S||!S.adm)return;const n=Date.now();if(n-S.adm.ts>8*36e5)re
 document.addEventListener('visibilitychange',()=>{if(document.hidden){HID=Date.now()}else if(HID&&Date.now()-HID>2*60e3&&SEC().pin){showLock()}});
 function secLog(){const s=SEC();if(verified()){const last=s.ulog[0];if(!last||Date.now()-last.at>30*60e3){s.ulog.unshift({d:devN(),at:Date.now()});s.ulog=s.ulog.slice(0,20);save()}}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-idend]'))setTimeout(secLog,50)});
-function secBoot(){const s=SEC();for(const k of ['s2fa','sidle','sfilt','srate'])if((S.cfg||{})[k]===undefined){S.cfg=S.cfg||{};S.cfg[k]=1}
+function secBoot(){const s=SEC();if(TAMPER){TAMPER=0;secEv('ev_tamper','');save();setTimeout(()=>toast(t('sc_tamper')),600)}for(const k of ['s2fa','sidle','sfilt','srate'])if((S.cfg||{})[k]===undefined){S.cfg=S.cfg||{};S.cfg[k]=1}
  if(S.adm&&Date.now()-S.adm.ts>8*36e5){S.adm=null}
  secLog();
  save();if(s.pin)showLock()}
