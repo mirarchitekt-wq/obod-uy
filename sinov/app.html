@@ -307,6 +307,8 @@ main,.sheet{overflow-wrap:anywhere}.at,.sctb,table{overflow-wrap:normal}
 .btn.a{background:var(--acb);border-color:var(--acb)}.hsearch button,.bnav a.plus svg,.bnav .dot,.tnav .dot,.atabs .dot,.ubadge,#helpfab .dot,.tks.new,.tag{background:var(--acb)}
 .atabs button[aria-current="true"],.stp,.av .vf{color:var(--on)}.star{color:var(--star)}
 .m3d .maplibregl-ctrl-group button{width:40px;height:40px}
+/* oyna ochiq: orqa fon qotadi */
+html.lk{overflow:hidden}.ov,#slock{overscroll-behavior:contain}.shb{overscroll-behavior:contain}
 </style>
 <style>#snbar{display:flex;gap:10px;align-items:center;justify-content:center;background:#F6D9C9;color:#4A1D0C;padding:6px 14px;font-size:13px;line-height:1.35;font-weight:600}
 #snbar button{flex:none;font:inherit;border:0;border-radius:10px;background:#8A2F10;color:#fff;padding:8px 12px;min-height:40px;cursor:pointer}body:has(#ov:not([hidden])) .toast{bottom:auto;top:calc(12px + env(safe-area-inset-top))}#helpfab{display:none!important}</style>
@@ -1160,7 +1162,7 @@ let DRX=null;const drx=()=>{if(DRX)return DRX;const set=new Set();REG.forEach(r=
 const dLoc=d=>{const m=d.match(/^(.*) (tumani|shahri)$/);if(LANG==='ru')return m?(m[2]==='tumani'?trl(m[1])+' район':'г. '+trl(m[1])):trl(d);if(LANG==='en')return m?m[1]+(m[2]==='tumani'?' district':' city'):d;return d};
 function locDom(root){if(LANG==='uz'||!root)return;const rx=drx(),w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('[data-noloc],.chatm,.msg'))return 2;return /[A-Za-z]/.test(n.nodeValue)?1:2}});const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{rx.lastIndex=0;if(!rx.test(n.nodeValue))return;const p=n.parentElement;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);rx.lastIndex=0;n.nodeValue=n.nodeValue.replace(rx,(_,a,b)=>a+dLoc(b))})}
-function render(top){if(!$('#helpfab')){const hb=document.createElement('button');hb.id='helpfab';hb.type='button';hb.setAttribute('data-help','');document.body.appendChild(hb)}
+function render(top){if(!$('#helpfab')){const hb=document.createElement('button');hb.id='helpfab';hb.type='button';hb.setAttribute('data-help','');hb.inert=document.documentElement.classList.contains('lk');document.body.appendChild(hb)}
  REG.forEach(r=>{r.nu=r.nu||r.n;r.n=(REGN[LANG]||{})[r.k]||r.nu});
  document.documentElement.lang=LANG;
  $('#app').innerHTML=((S.cfg||{}).maint&&RT!=='admin'?`<div class="wrap"><p class="amaint">⚠ ${esc(t('A_maint'))}</p></div>`:'')+V[RT](ARG);
@@ -1184,6 +1186,15 @@ const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
 
 /* ================= sheet (location / language) ================= */
 let SV=null,FIRST=false,PASSC='arx',PM='Click';
+const BGEL='header.top,#app,footer,#bnav,#cmpb,#helpfab,#ib';
+function lockBg(){const vis=x=>{const e=$(x);return !!e&&!e.hidden&&getComputedStyle(e).display!=='none'},ov=vis('#ov'),sl=vis('#slock'),on=ov||sl||vis('#ih'),h=document.documentElement;
+ if(on!==h.classList.contains('lk')){const w=innerWidth-h.clientWidth;h.classList.toggle('lk',on);h.style.paddingRight=on&&w>0?w+'px':''}
+ $$(BGEL).forEach(e=>{e.inert=on});const top=sl&&!FGM;$('#ov').inert=ov&&top;const l=$('#slock');if(l)l.inert=sl&&!top}
+new MutationObserver(lockBg).observe($('#ov'),{attributes:true,attributeFilter:['hidden']});
+addEventListener('load',()=>{const i=$('#ih');if(i)new MutationObserver(lockBg).observe(i,{attributes:true,attributeFilter:['style']})});
+document.addEventListener('touchmove',e=>{if(!document.documentElement.classList.contains('lk')||e.touches.length>1||!e.target.closest||e.target.closest('.m3d'))return;
+ for(let n=e.target;n&&!n.matches('#ov,#slock,#ih,body');n=n.parentElement){const c=getComputedStyle(n);if((/auto|scroll/.test(c.overflowY)&&n.scrollHeight>n.clientHeight)||(/auto|scroll/.test(c.overflowX)&&n.scrollWidth>n.clientWidth)||/^(TEXTAREA|INPUT|SELECT)$/.test(n.tagName))return}
+ if(e.cancelable)e.preventDefault()},{passive:false});
 function openSheet(kind){$('#ov').hidden=false;sheet(kind);setTimeout(()=>{($('#lq')||$('#shb button'))?.focus()},30)}
 const ONB=k=>!verified()&&['lang','role','loc','myid'].includes(k);
 function closeSheet(){camOff();if(!verified()&&['lang','role','loc'].includes(SK)){return}if(SK==='myid'&&!verified()){toast(t('id_need'));return}if(SK==='myid')IDD={};$('#ov').hidden=true;SV=null;SK='';RSW=0;if(!verified()&&S.lang)setTimeout(()=>{if($('#ov').hidden)openSheet(S.role?'myid':'role')},0)}
@@ -1500,13 +1511,13 @@ const maskCard=v=>v.replace(CARD,m=>{const d=m.replace(/\D/g,'');return d.length
 
 /* app lock overlay */
 const lockEl=()=>{let o=$('#slock');if(!o){o=document.createElement('div');o.id='slock';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o)}return o};
-const showLock=()=>{const s=SEC();if(!s.pin||FGM)return;const o=lockEl();o.hidden=false;o.style.zIndex='';$('#ov').style.zIndex='';const w=s.pw>Date.now()?Math.ceil((s.pw-Date.now())/1000):0;
+const showLock=()=>{const s=SEC();if(!s.pin||FGM)return;const o=lockEl();o.hidden=false;o.style.zIndex='';$('#ov').style.zIndex='';lockBg();const w=s.pw>Date.now()?Math.ceil((s.pw-Date.now())/1000):0;
  o.innerHTML=`<form class="slbox" id="slf" novalidate><div class="slic">${ic('lock')}</div><h2>${esc(t('sc_unlock_t'))}</h2><p class="note">${esc(t('sc_unlock_s'))}</p>
  <input class="inp slpin" id="slp" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN" ${w?'disabled':''}>
  <p class="slerr" id="sle" aria-live="polite">${w?esc(t('sc_unlock_wait',{n:w})):''}</p><button class="btn a w" ${w?'disabled':''}>${esc(t('sc_open'))}</button>
  <button class="lnk" type="button" data-slforgot style="margin-top:14px">${esc(t('sc_forgot'))}</button></form>`;
  if(w)setTimeout(()=>{if(!o.hidden)showLock()},Math.min(w,5)*1000);else setTimeout(()=>{const i=$('#slp');i&&i.focus()},50)};
-const hideLock=()=>{const o=$('#slock');$('#ov').style.zIndex='';if(o){o.hidden=true;o.innerHTML='';o.style.zIndex=''}};
+const hideLock=()=>{const o=$('#slock');$('#ov').style.zIndex='';if(o){o.hidden=true;o.innerHTML='';o.style.zIndex=''}lockBg()};
 
 /* kabinet box */
 const secBox=()=>{const s=SEC();const hist=(s.ulog||[]).slice(0,5);
@@ -1580,7 +1591,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-spon],[dat
  if(b.hasAttribute('data-sdel')){SDEL=1;render();return}
  if(b.hasAttribute('data-sdelno')){SDEL=0;render();return}
  if(b.hasAttribute('data-sdelyes')){SDEL=0;fresh(S.lang,1);SEC().ev.unshift({k:'ev_del',x:'',at:Date.now()});save();toast(t('sc_del_ok'));location.hash='#home';RT='home';ARG='';render(true);openSheet('role');return}
- if(b.hasAttribute('data-slforgot')){if(S.client)s.fg=S.client;S.client=null;IDD={};FGM=1;save();$('#slock').style.zIndex=1;$('#ov').style.zIndex=86;openSheet('myid');return}
+ if(b.hasAttribute('data-slforgot')){if(S.client)s.fg=S.client;S.client=null;IDD={};FGM=1;save();$('#slock').style.zIndex=1;$('#ov').style.zIndex=86;setTimeout(lockBg,0);openSheet('myid');return}
  if(b.hasAttribute('data-a2back')){A2=null;render(true);return}
  if(b.hasAttribute('data-sclr')){s.ev=[];save();render();return}
 });
